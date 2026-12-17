@@ -21,6 +21,24 @@
     .row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.balance{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#18221a,#141a21);border:1px solid #3a4c2c;border-radius:12px;padding:22px;margin-top:16px}.coin{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#17200b;font-size:32px;font-weight:900;flex:none}.amount{font-size:35px;font-weight:900;margin-top:6px}.amount span{font-size:12px;color:var(--lime)}
     .notice{padding:12px 14px;border:1px solid #465334;background:#1a2417;border-radius:8px;color:#d9e9c4;font-size:11px;line-height:1.6;margin-top:12px}.status{color:var(--muted);font-size:12px;line-height:1.7;min-height:20px}.list{display:grid;gap:8px}.item{padding:13px;border:1px solid var(--line);border-radius:9px;background:#10161d;font-size:11px;line-height:1.7}.item strong{color:#fff}.pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#27313c;color:#d5dde5;font-size:10px}.pill.pending{background:#3d351e;color:#ffe39b}.pill.approved{background:#203a26;color:#b8f0c3}.pill.rejected{background:#43272c;color:#ffb9b9}
     .hidden{display:none!important}.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{flex:1}.footer{padding:26px 9%;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px}
+
+    .catalog{padding:58px 9%;background:#0b0e12;border-bottom:1px solid var(--line)}
+    .catalog-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}
+    .skin-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .skin-card{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+    .skin-art{height:150px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 55%,#536b8b,#182332 55%,#10151b)}
+    .skin-art:before{content:"";width:75%;height:24px;border-radius:50% 12px 12px 50%;background:linear-gradient(90deg,#151b25,#a7c2dc,#293b54);transform:rotate(-13deg);box-shadow:0 12px 28px #0009}
+    .skin-art:after{content:"DEMO SKIN";position:absolute;right:10px;top:10px;font-size:9px;letter-spacing:1px;color:#fff9}
+    .skin-art.red{background:radial-gradient(circle at 50% 55%,#9a3b42,#30191f 58%,#10151b)}
+    .skin-art.red:before{background:linear-gradient(90deg,#28161a,#ff8585,#65242b)}
+    .skin-art.gold{background:radial-gradient(circle at 50% 55%,#8c713b,#342a19 58%,#10151b)}
+    .skin-art.gold:before{background:linear-gradient(90deg,#342817,#f0cf79,#80602b)}
+    .skin-art.violet{background:radial-gradient(circle at 50% 55%,#654c8c,#241a35 58%,#10151b)}
+    .skin-art.violet:before{background:linear-gradient(90deg,#21172d,#c6a4f4,#58407b)}
+    .skin-info{padding:15px}.skin-info strong{display:block;font-size:13px}.skin-info p{font-size:10px;color:var(--muted);margin:6px 0 13px}.skin-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}.skin-price{color:var(--lime);font-weight:800;font-size:13px}.fav{background:#27313c;color:#fff;border:1px solid #35404c;border-radius:7px;padding:8px 10px;font-size:10px;cursor:pointer}.fav.active{background:#394b23;border-color:#718d43;color:#e4ffb4}
+    @media(max-width:900px){.skin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.catalog{padding:45px 6%}.catalog-head{display:block}.skin-grid{grid-template-columns:1fr 1fr}.skin-art{height:115px}.skin-info{padding:11px}}
+
     .toast{position:fixed;right:18px;top:88px;z-index:8;max-width:min(390px,calc(100% - 36px));background:#26351b;border:1px solid #9bc94e;color:white;border-radius:10px;padding:15px;box-shadow:0 12px 35px #0009}
     @media(max-width:760px){.top{padding:0 5%}.hero,.section{padding:50px 6%}.grid{grid-template-columns:1fr}.footer{padding:22px 6%;flex-direction:column}.amount{font-size:29px}.card{padding:18px}.row{flex-direction:column;align-items:stretch}}
   </style>
@@ -41,6 +59,24 @@
   <p>Особистий кабінет із незалежним балансом, історією операцій та заявками на списання демомонет. Усі монети в цьому проєкті — лише тестові бали без грошової вартості.</p>
   <a class="btn" href="#account" style="display:inline-block;text-decoration:none;margin-top:18px">Відкрити кабінет ↓</a>
 </section>
+
+<section class="catalog" id="catalog">
+  <div class="catalog-head">
+    <div><small>КАТАЛОГ · DEMO</small><h2>Колекція скінів</h2><p class="muted">Вітрина для перегляду. Назви, оформлення та ціни умовні — це не пропозиція купівлі чи обміну предметів.</p></div>
+    <span class="pill">8 демо-карток</span>
+  </div>
+  <div class="skin-grid" id="skinGrid">
+    <article class="skin-card"><div class="skin-art"></div><div class="skin-info"><strong>AK-47 · Arctic Circuit</strong><p>Гвинтівка · Вигаданий дизайн</p><div class="skin-meta"><span class="skin-price">2 400 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+    <article class="skin-card"><div class="skin-art red"></div><div class="skin-info"><strong>AWP · Crimson Pulse</strong><p>Снайперська гвинтівка · Демо</p><div class="skin-meta"><span class="skin-price">3 800 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+    <article class="skin-card"><div class="skin-art gold"></div><div class="skin-info"><strong>USP-S · Golden Trace</strong><p>Пістолет · Вигаданий дизайн</p><div class="skin-meta"><span class="skin-price">1 150 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+    <article class="skin-card"><div class="skin-art violet"></div><div class="skin-info"><strong>M4A1-S · Violet Echo</strong><p>Гвинтівка · Демо</p><div class="skin-meta"><span class="skin-price">2 950 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+    <article class="skin-card"><div class="skin-art gold"></div><div class="skin-info"><strong>Glock-18 · Solar Flare</strong><p>Пістолет · Вигаданий дизайн</p><div class="skin-meta"><span class="skin-price">890 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+    <article class="skin-card"><div class="skin-art violet"></div><div class="skin-info"><strong>FAMAS · Night Bloom</strong><p>Гвинтівка · Демо</p><div class="skin-meta"><span class="skin-price">720 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+    <article class="skin-card"><div class="skin-art red"></div><div class="skin-info"><strong>Desert Eagle · Redline X</strong><p>Пістолет · Вигаданий дизайн</p><div class="skin-meta"><span class="skin-price">1 600 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+    <article class="skin-card"><div class="skin-art"></div><div class="skin-info"><strong>MP9 · Blue Shift</strong><p>Пістолет-кулемет · Демо</p><div class="skin-meta"><span class="skin-price">540 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+  </div>
+</section>
+
 <section class="section" id="account">
   <div class="grid">
     <div class="card">
@@ -170,6 +206,14 @@
       channel=supabase.channel("admin-demo-requests").on("postgres_changes",{event:"INSERT",schema:"public",table:"demo_requests"},payload=>{toast("Нова заявка: "+fmt(payload.new.amount)+" демобалів");loadAdmin();}).subscribe();
     }
   }
+
+
+  document.querySelectorAll(".fav").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const active=button.classList.toggle("active");
+      button.textContent=active?"★ В обраному":"☆ В обране";
+    });
+  });
 
   $("signInTab").onclick=()=>setMode("signin");$("signUpTab").onclick=()=>setMode("signup");
   $("authToggle").onclick=()=>{$("authCard").scrollIntoView({behavior:"smooth"});};
