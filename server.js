@@ -9,6 +9,7 @@ const port = Number(process.env.PORT || 10000);
 const SITE_URL = (process.env.PUBLIC_SITE_URL || "").replace(/\/$/, "");
 const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+const ADMIN_STEAM_ID = (process.env.ADMIN_STEAM_ID || "").trim();
 const STEAM_OPENID = "https://steamcommunity.com/openid/login";
 const nonceCache = new Map();
 const loginStates = new Map();
@@ -22,7 +23,7 @@ const types = {
 };
 
 function send(res, status, body, headers = {}) {
-  res.writeHead(status, { "cache-control": "no-store", "x-content-type-options": "nosniff", ...headers });
+  res.writeHead(status, { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", ...headers });
   res.end(body);
 }
 function cookieValue(req, name) {
@@ -38,8 +39,12 @@ function safeEqual(a, b) {
   return x.length === y.length && crypto.timingSafeEqual(x, y);
 }
 function authConfig(res) {
-  if (!SITE_URL || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-    send(res, 503, "Steam-вхід ще не налаштований на сервері. Адміністратор має додати змінні середовища Render.");
+  const missing = [];
+  if (!SITE_URL) missing.push("PUBLIC_SITE_URL");
+  if (!SUPABASE_URL) missing.push("SUPABASE_URL");
+  if (!SUPABASE_SERVICE_ROLE_KEY) missing.push("SUPABASE_SERVICE_ROLE_KEY");
+  if (missing.length) {
+    send(res, 503, "Steam-вхід не налаштовано. У Render → Environment додай змінні: " + missing.join(", ") + ". Збережи зміни та дочекайся перезапуску сервісу.");
     return false;
   }
   try {
@@ -106,6 +111,12 @@ async function findOrCreateSteamUser(steamId, telegramUsername) {
       })
     });
   }
+  if (/^\\d{17}$/.test(ADMIN_STEAM_ID) && steamId === ADMIN_STEAM_ID) {
+    user = await adminRequest("/auth/v1/admin/users/" + encodeURIComponent(user.id), {
+      method: "PUT",
+      body: JSON.stringify({ app_metadata: { ...(user.app_metadata || {}), role: "admin" } })
+    });
+  }
   return { user, email };
 }
 async function createSupabaseLoginLink(email) {
@@ -121,7 +132,7 @@ const server = http.createServer(async (req, res) => {
     const pathname = url.pathname;
 
     if (pathname === "/health") {
-      return send(res, 200, JSON.stringify({ ok: true, service: "labincoins" }), { "content-type": "application/json; charset=utf-8" });
+      return send(res, 200, JSON.stringify({ ok: true, service: "labincoins", adminSteamConfigured: /^\\d{17}$/.test(ADMIN_STEAM_ID) }), { "content-type": "application/json; charset=utf-8" });
     }
 
     if (pathname === "/auth/steam/start" && req.method === "POST") {
