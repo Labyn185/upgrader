@@ -11,6 +11,7 @@ const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 const STEAM_OPENID = "https://steamcommunity.com/openid/login";
 const nonceCache = new Map();
+const loginStates = new Map();
 const types = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
@@ -126,13 +127,14 @@ const server = http.createServer(async (req, res) => {
     if (pathname === "/auth/steam/start" && req.method === "POST") {
       if (!authConfig(res)) return;
       const body = await readBody(req);
-      let payload;
-      try { payload = JSON.parse(body); } catch { return send(res, 400, "Некоректний запит."); }
+      const payload = Object.fromEntries(new URLSearchParams(body));
       const telegram = String(payload.telegram_username || "").trim().replace(/^@/, "");
       if (!/^[A-Za-z0-9_]{5,32}$/.test(telegram)) {
         return send(res, 400, "Вкажи Telegram username: 5–32 символи, латинські літери, цифри або _.");
       }
       const state = crypto.randomBytes(24).toString("hex");
+      loginStates.set(state, { telegram, createdAt: Date.now() });
+      for (const [key, value] of loginStates) if (Date.now() - value.createdAt > 10 * 60 * 1000) loginStates.delete(key);
       const callback = new URL("/auth/steam/callback", SITE_URL);
       callback.searchParams.set("state", state);
       const realm = new URL("/", SITE_URL).toString();
@@ -143,7 +145,6 @@ const server = http.createServer(async (req, res) => {
       steam.searchParams.set("openid.realm", realm);
       steam.searchParams.set("openid.identity", "http://specs.openid.net/auth/2.0/identifier_select");
       steam.searchParams.set("openid.claimed_id", "http://specs.openid.net/auth/2.0/identifier_select");
-      steam.searchParams.set("labin_telegram", telegram);
       return send(res, 303, "", {
         location: steam.toString(),
         "set-cookie": "steam_oauth_state=" + state + "; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=600"
@@ -157,7 +158,10 @@ const server = http.createServer(async (req, res) => {
       const clearCookie = "steam_oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0";
       if (!state || !savedState || !safeEqual(state, savedState)) return send(res, 400, "Помилка перевірки запиту. Повернись на сайт і повтори вхід.", { "set-cookie": clearCookie });
 
-      const params = Object.fromEntries(url.searchParams.entries());
+      const loginState = loginStates.get(state);
+      if (!loginState || Date.now() - loginState.createdAt > 10 * 60 * 1000) return send(res, 400, "Сесія входу застаріла. Повтори вхід.", { "set-cookie": clearCookie });
+      loginStates.delete(state);
+      const params = Object.fromEntries([...url.searchParams.entries()].filter(([key]) => key.startsWith("openid.")));
       const claimed = params["openid.claimed_id"] || "";
       const identity = params["openid.identity"] || "";
       const expectedReturn = new URL("/auth/steam/callback", SITE_URL);
@@ -178,7 +182,8 @@ const server = http.createServer(async (req, res) => {
       nonceCache.set(nonce, Date.now());
       for (const [key, time] of nonceCache) if (Date.now() - time > 10 * 60 * 1000) nonceCache.delete(key);
 
-      const verify = new URLSearchParams(url.searchParams);
+      const verify = new URLSearchParams();
+      for (const [key, value] of url.searchParams.entries()) if (key.startsWith("openid.")) verify.set(key, value);
       verify.set("openid.mode", "check_authentication");
       const verifiedResponse = await fetch(STEAM_OPENID, {
         method: "POST",
@@ -190,7 +195,7 @@ const server = http.createServer(async (req, res) => {
         return send(res, 401, "Steam не підтвердив авторизацію. Спробуй ще раз.", { "set-cookie": clearCookie });
       }
 
-      const telegram = String(params.labin_telegram || "").trim();
+      const telegram = loginState.telegram;
       if (!/^[A-Za-z0-9_]{5,32}$/.test(telegram)) return send(res, 400, "Telegram username не пройшов перевірку.", { "set-cookie": clearCookie });
       const steamId = match[1];
       const { email } = await findOrCreateSteamUser(steamId, telegram);
