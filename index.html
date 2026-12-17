@@ -81,7 +81,7 @@
   <div class="grid">
     <div class="card">
       <small>ОСОБИСТИЙ КАБІНЕТ</small><h2>Мій баланс</h2>
-      <div id="signedOut" class="status">Увійди або створи акаунт, щоб переглянути особистий баланс.</div>
+      <div id="signedOut" class="status">Увійди через Steam, щоб переглянути особистий баланс.</div>
       <div id="accountContent" class="hidden">
         <div class="balance"><div class="coin">₵</div><div><small>ДОСТУПНО</small><div class="amount"><span id="balanceValue">0</span> <span>балів</span></div><div class="status" id="reservedValue">Зарезервовано в заявках: 0</div></div></div>
         <h3>Нова заявка на списання демобалів</h3>
@@ -93,15 +93,13 @@
       </div>
     </div>
     <div class="card" id="authCard">
-      <small id="authEyebrow">ВХІД / РЕЄСТРАЦІЯ</small><h2 id="authTitle">Увійти в акаунт</h2>
-      <div class="tabs"><button class="btn" id="signInTab">Вхід</button><button class="btn secondary" id="signUpTab">Реєстрація</button></div>
-      <form id="authForm">
-        <label class="field">Email<input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
-        <label class="field">Пароль<input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72" placeholder="Не менше 8 символів"></label>
-        <button class="btn" id="authSubmit" type="submit" style="width:100%">Увійти</button>
+      <small>STEAM · БЕЗПЕЧНИЙ ВХІД</small><h2>Увійти через Steam</h2>
+      <form id="steamForm">
+        <label class="field">Твій Telegram username<input id="telegramUsername" type="text" autocomplete="off" required minlength="5" maxlength="33" placeholder="@username"></label>
+        <button class="btn" id="steamSubmit" type="submit" style="width:100%">Продовжити через Steam</button>
       </form>
       <button class="btn secondary hidden" id="signOutBtn" style="width:100%;margin-top:12px">Вийти з акаунта</button>
-      <p id="authStatus" class="status" aria-live="polite">Реєстрація потребує підтвердження email, якщо воно ввімкнене в налаштуваннях проєкту.</p>
+      <p id="authStatus" class="status" aria-live="polite">Ми ніколи не просимо пароль Steam. Авторизація відбувається лише на офіційному сайті Steam.</p>
     </div>
   </div>
   <div id="adminCard" class="card hidden" style="margin-top:18px">
@@ -130,14 +128,13 @@
   const $ = (id) => document.getElementById(id);
   const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT") && SUPABASE_ANON_KEY.length > 30 && !SUPABASE_ANON_KEY.includes("YOUR_ANON");
   const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
-  let mode = "signin", currentUser = null, channel = null, toastTimer = null;
+  let currentUser = null, channel = null, toastTimer = null;
 
   function message(id, text, isError=false) { const el=$(id); el.textContent=text; el.style.color=isError?"#ffaaaa":""; }
   function toast(text) { const el=$("toast"); el.textContent=text; el.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add("hidden"),6500); }
   function fmt(value) { return Number(value||0).toLocaleString("uk-UA"); }
   function statusName(s) { return ({pending:"Очікує",approved:"Схвалено",rejected:"Відхилено"})[s]||s; }
   function el(tag, cls, text) { const node=document.createElement(tag); if(cls)node.className=cls; if(text!==undefined)node.textContent=text; return node; }
-  function setMode(next) { mode=next; $("authTitle").textContent=next==="signin"?"Увійти в акаунт":"Створити акаунт"; $("authSubmit").textContent=next==="signin"?"Увійти":"Зареєструватися"; $("signInTab").className=next==="signin"?"btn":"btn secondary"; $("signUpTab").className=next==="signup"?"btn":"btn secondary"; $("password").autocomplete=next==="signin"?"current-password":"new-password"; }
   function item(title, detail, status) { const box=el("div","item"); const head=el("div"); head.append(el("strong","",title)); if(status)head.append(el("span","pill "+status," "+statusName(status))); box.append(head,el("div","status",detail)); return box; }
 
   async function loadAccount() {
@@ -192,7 +189,7 @@
     $("authForm").classList.toggle("hidden",signed);
     $("signInTab").classList.toggle("hidden",signed);$("signUpTab").classList.toggle("hidden",signed);
     $("signOutBtn").classList.toggle("hidden",!signed);
-    $("userLabel").textContent=signed?(currentUser.email||"Акаунт"):"";
+    $("userLabel").textContent=signed?("Steam · "+(currentUser.user_metadata?.steam_id||"акаунт")):"";
     $("authToggle").classList.toggle("hidden",signed);
     $("headerSignOut").classList.toggle("hidden",!signed);
     $("adminToggle").classList.toggle("hidden",!signed || currentUser.app_metadata?.role!=="admin");
@@ -215,16 +212,20 @@
     });
   });
 
-  $("signInTab").onclick=()=>setMode("signin");$("signUpTab").onclick=()=>setMode("signup");
   $("authToggle").onclick=()=>{$("authCard").scrollIntoView({behavior:"smooth"});};
-  $("authForm").addEventListener("submit",async e=>{
-    e.preventDefault();if(!supabase)return;
-    message("authStatus","Зачекай…");
-    const email=$("email").value.trim(),password=$("password").value;
-    const result=mode==="signin"?await supabase.auth.signInWithPassword({email,password}):await supabase.auth.signUp({email,password});
-    if(result.error){message("authStatus",result.error.message,true);return;}
-    message("authStatus",mode==="signup"?"Акаунт створено. Перевір пошту, якщо потрібне підтвердження email.":"Вхід виконано.");
-    if(mode==="signup"&&!result.data.session)message("authStatus","Перевір пошту для підтвердження акаунта.");
+  $("steamForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const telegram=$("telegramUsername").value.trim().replace(/^@/,"");
+    if(!/^[A-Za-z0-9_]{5,32}$/.test(telegram)){message("authStatus","Вкажи коректний Telegram username (5–32 символи).",true);return;}
+    message("authStatus","Перенаправляємо на офіційний Steam…");
+    $("steamSubmit").disabled=true;
+    try{
+      const response=await fetch("/auth/steam/start",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({telegram_username:telegram})});
+      if(!response.ok)throw new Error(await response.text());
+      const target=response.headers.get("location");
+      if(!target)throw new Error("Сервер не повернув адресу Steam.");
+      window.location.assign(target);
+    }catch(error){message("authStatus",error.message||"Не вдалося почати вхід.",true);$("steamSubmit").disabled=false;}
   });
   $("signOutBtn").onclick=async()=>{await supabase.auth.signOut();};
   $("headerSignOut").onclick=async()=>{await supabase.auth.signOut();};
@@ -244,6 +245,14 @@
     message("adminStatus","Баланс демобалів оновлено.");$("deltaAmount").value="";$("adminNote").value="";
   };
   $("adminToggle").onclick=()=>$("adminCard").scrollIntoView({behavior:"smooth"});
+  if(configured) {
+    const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+    if(hash.get("steam_login")==="1" && hash.get("token_hash")) {
+      history.replaceState(null,"",location.pathname+location.search);
+      const {error}=await supabase.auth.verifyOtp({token_hash:hash.get("token_hash"),type:"magiclink"});
+      if(error) message("authStatus","Steam підтверджено, але сесію не вдалося створити: "+error.message,true);
+    }
+  }
   if(!configured){
     $("authSubmit").disabled=true;$("signUpTab").disabled=true;
     message("authStatus","Потрібно підключити Supabase: заповнити supabase-config.js за інструкцією SETUP.md.",true);
@@ -251,7 +260,7 @@
     const {data:{session}}=await supabase.auth.getSession();await onSession(session);
     supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>onSession(session),0);});
   }
-  setMode("signin");
+
 </script>
 </body>
 </html>
