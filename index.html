@@ -94,7 +94,7 @@
     </div>
     <div class="card" id="authCard">
       <small>STEAM · БЕЗПЕЧНИЙ ВХІД</small><h2>Увійти через Steam</h2>
-      <form id="steamForm">
+      <form id="steamForm" method="post" action="/auth/steam/start">
         <label class="field">Твій Telegram username<input id="telegramUsername" type="text" autocomplete="off" required minlength="5" maxlength="33" placeholder="@username"></label>
         <button class="btn" id="steamSubmit" type="submit" style="width:100%">Продовжити через Steam</button>
       </form>
@@ -186,8 +186,8 @@
     const signed=!!currentUser;
     $("signedOut").classList.toggle("hidden",signed);
     $("accountContent").classList.toggle("hidden",!signed);
-    $("authForm").classList.toggle("hidden",signed);
-    $("signInTab").classList.toggle("hidden",signed);$("signUpTab").classList.toggle("hidden",signed);
+    $("steamForm").classList.toggle("hidden",signed);
+
     $("signOutBtn").classList.toggle("hidden",!signed);
     $("userLabel").textContent=signed?("Steam · "+(currentUser.user_metadata?.steam_id||"акаунт")):"";
     $("authToggle").classList.toggle("hidden",signed);
@@ -213,19 +213,12 @@
   });
 
   $("authToggle").onclick=()=>{$("authCard").scrollIntoView({behavior:"smooth"});};
-  $("steamForm").addEventListener("submit",async e=>{
-    e.preventDefault();
+  $("steamForm").addEventListener("submit",e=>{
     const telegram=$("telegramUsername").value.trim().replace(/^@/,"");
-    if(!/^[A-Za-z0-9_]{5,32}$/.test(telegram)){message("authStatus","Вкажи коректний Telegram username (5–32 символи).",true);return;}
+    if(!/^[A-Za-z0-9_]{5,32}$/.test(telegram)){e.preventDefault();message("authStatus","Вкажи коректний Telegram username (5–32 символи).",true);return;}
+    $("telegramUsername").value=telegram;
     message("authStatus","Перенаправляємо на офіційний Steam…");
     $("steamSubmit").disabled=true;
-    try{
-      const response=await fetch("/auth/steam/start",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({telegram_username:telegram})});
-      if(!response.ok)throw new Error(await response.text());
-      const target=response.headers.get("location");
-      if(!target)throw new Error("Сервер не повернув адресу Steam.");
-      window.location.assign(target);
-    }catch(error){message("authStatus",error.message||"Не вдалося почати вхід.",true);$("steamSubmit").disabled=false;}
   });
   $("signOutBtn").onclick=async()=>{await supabase.auth.signOut();};
   $("headerSignOut").onclick=async()=>{await supabase.auth.signOut();};
@@ -254,7 +247,7 @@
     }
   }
   if(!configured){
-    $("authSubmit").disabled=true;$("signUpTab").disabled=true;
+    $("steamSubmit").disabled=true;
     message("authStatus","Потрібно підключити Supabase: заповнити supabase-config.js за інструкцією SETUP.md.",true);
   } else {
     const {data:{session}}=await supabase.auth.getSession();await onSession(session);
