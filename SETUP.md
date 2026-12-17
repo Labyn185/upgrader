@@ -17,7 +17,7 @@ Email-вхід більше не використовується. Steam-ака�
 
 - `PUBLIC_SITE_URL` — повна адреса сайту, наприклад `https://labinskins.onrender.com` (без слеша в кінці).
 - `SUPABASE_URL` — Project URL з Supabase.
-- `SUPABASE_SERVICE_ROLE_KEY` — секретний service_role/secret key з Supabase → Project Settings → API.
+- `SUPABASE_SERVICE_ROLE_KEY` — секретний legacy `service_role` JWT key з Supabase → Project Settings → API. Не використовуй publishable key.
 
 **Ніколи не додавай service role key у GitHub, HTML, JavaScript для браузера або повідомлення чату.** Він має бути тільки в Environment Variables Render. Після збереження Render перезапустить сервіс.
 
