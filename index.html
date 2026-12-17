@@ -1,32 +1,257 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e12"><title>LABINSKINS COINS</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');:root{--bg:#0b0e12;--panel:#141a21;--line:#28313c;--txt:#f2f5f8;--muted:#929eac;--lime:#c8f36b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,Arial,sans-serif}.top{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b0e12ed}.logo{font-weight:900;color:white;text-decoration:none;font-size:20px}.logo b{color:var(--lime)}nav{display:flex;gap:24px}nav a{color:var(--muted);text-decoration:none;font-size:12px}.btn,.cta{background:var(--lime);color:#111;border:0;border-radius:7px;padding:12px 17px;font-weight:800;font-size:11px;cursor:pointer}.hero{padding:90px 9%;background:radial-gradient(ellipse at 80% 50%,#526b2938,transparent 40%),linear-gradient(120deg,#10151b,#0b0e12)}small,.eyebrow{color:var(--lime);font-size:10px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(44px,7vw,76px);line-height:1;letter-spacing:-4px;margin:22px 0}.hero em{font-style:normal;color:var(--lime)}.hero p,.muted{max-width:480px;color:var(--muted);font-size:13px;line-height:1.8}.cta{display:inline-block;text-decoration:none;margin-top:20px}.section{padding:65px 9%;background:#10151b;border-block:1px solid var(--line)}h2{font-size:34px;margin:10px 0}.lookup{display:flex;gap:9px;max-width:520px;margin-top:20px}.lookup input,.dialog input,.dialog select{background:#121820;border:1px solid var(--line);border-radius:7px;padding:13px;color:white;width:100%;font:12px Inter}.lookup input{flex:1}.balance{margin-top:22px;padding:24px;display:flex;align-items:center;gap:20px;background:linear-gradient(120deg,#18221a,#141a21);border:1px solid #3a4c2c;border-radius:12px}.coin{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#17200b;font-size:34px;font-weight:900;flex:none}.amount{font-size:34px;font-weight:900;margin-top:5px}.amount span{font-size:13px;color:var(--lime)}.balance p{font-size:11px;color:var(--muted)}.history{margin-top:12px;border:1px solid var(--line);border-radius:9px;padding:14px;color:var(--muted);font-size:11px}.entry{padding:12px 0;border-bottom:1px solid var(--line)}.plus{color:var(--lime)}.minus{color:#ff8585}.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:18px;z-index:10}.hidden{display:none!important}.dialog{position:relative;background:#121820;border:1px solid var(--line);border-radius:13px;padding:28px;width:min(100%,500px);max-height:90vh;overflow:auto}.close{position:absolute;right:16px;top:10px;background:none;border:0;color:white;font-size:26px}.field{display:block;color:#bbc4cf;font-size:11px;margin:13px 0}.field input,.field select{margin-top:7px}.full{width:100%;margin-top:8px}.hint{font-size:10px;color:#8994a2;line-height:1.6}.log{max-height:170px;overflow:auto;color:var(--muted);font-size:11px}footer{padding:28px 9%;display:flex;justify-content:space-between;color:var(--muted);font-size:9px}@media(max-width:600px){.top{padding:0 5%}nav{display:none}.hero,.section{padding:55px 6%}.lookup{flex-direction:column}.balance{padding:17px;align-items:flex-start}.amount{font-size:27px}footer{padding:24px 6%;flex-direction:column}.dialog{padding:23px 18px}}
-</style></head><body>
-<header class="top"><a class="logo" href="#">LABIN<b>COINS</b></a><nav><a href="#balance" data-k="navBalance">Баланс</a><a href="#about" data-k="navAbout">О системе</a></nav><div style="display:flex;gap:8px"><button class="btn" id="language">EN</button><button class="btn" id="adminOpen" data-k="admin">Админ-панель</button></div></header>
-<section class="hero"><div class="eyebrow">LABINSKINS · COIN SYSTEM</div><h1 data-k="headline">Твой баланс.<br><em>Твои монеты.</em></h1><p data-k="intro">Проверяй баланс монет в демо-аккаунте. Администратор может начислять и списывать монеты.</p><a class="cta" href="#balance" data-k="check">Проверить баланс ↓</a><div style="margin-top:42px;color:#75808c;font-size:9px;letter-spacing:1px" data-k="demo">ДЕМО-ПРОЕКТ · БЕЗ РЕАЛЬНЫХ ПЛАТЕЖЕЙ</div></section>
-<section class="section" id="balance"><small data-k="cabinet">ЛИЧНЫЙ КАБИНЕТ</small><h2 data-k="myBalance">Мой баланс</h2><p class="muted" data-k="lookupHint">Введи SteamID64, чтобы посмотреть количество монет.</p><div class="lookup"><input id="steam" placeholder="SteamID64 (17 digits)"><button class="btn" id="lookup" data-k="lookup">Проверить</button></div><div class="balance" id="balanceCard"><div class="coin">₵</div><div><small data-k="available">ДОСТУПНЫЙ БАЛАНС</small><div class="amount">— <span data-k="coins">монет</span></div><p data-k="enterId">Введи SteamID64 для просмотра баланса.</p></div></div><h3 data-k="historyTitle">История операций</h3><div class="history" id="history" data-k="emptyHistory">История пока пуста.</div><div style="margin-top:28px;max-width:520px"><h3 data-k="withdrawTitle">Вывод монет</h3><p class="muted" data-k="withdrawHint">Отправь демо-заявку на вывод монет. Реальные деньги не переводятся.</p><div class="lookup"><input id="withdrawAmount" type="number" min="1" step="1" placeholder="Количество монет"><button class="btn" id="withdrawBtn" data-k="withdrawBtn">Вывести деньги</button></div><div class="history" id="withdrawStatus" data-k="withdrawStatus">Заявок пока нет.</div></div></section>
-<section class="section" id="about"><small data-k="aboutLabel">О СИСТЕМЕ</small><h2 data-k="aboutTitle">Как это работает</h2><p class="muted" data-k="aboutText">Администратор может начислять или списывать демо-монеты по SteamID64. Данные сохраняются только в этом браузере.</p></section><footer><b>LABINCOINS</b><span data-k="footer">Демонстрационный проект. Не связан с Valve или Steam.</span></footer>
-<div id="adminNotice" class="history hidden" style="position:fixed;right:18px;top:86px;z-index:30;max-width:min(420px,calc(100% - 36px));background:#26351b;border:1px solid #9bc94e;color:#f2f5f8;box-shadow:0 12px 35px #0009"><b>Нова заявка на виведення!</b><div id="adminNoticeText" style="margin-top:7px"></div><button class="btn" id="dismissNotice" style="margin-top:10px">Зрозуміло</button></div>\n<div class="modal hidden" id="modal"><div class="dialog"><button class="close" id="close">×</button><div id="login"><small data-k="adminAccess">ДЕМО-ДОСТУП АДМИНИСТРАТОРА</small><h2 data-k="loginTitle">Вход администратора</h2><label class="field"><span data-k="adminUsername">Имя администратора</span><input id="adminUsername" placeholder="admin" autocomplete="username"></label><input id="password" type="password" placeholder="Admin password"><button class="btn full" id="loginBtn" data-k="enter">Войти</button><p class="hint" data-k="security">Локальная демонстрация: пароль в JavaScript не является защитой.</p></div><div id="panel" class="hidden"><small data-k="manage">УПРАВЛЕНИЕ МОНЕТАМИ</small><h2 data-k="panelTitle">Админ-панель</h2><button class="btn" id="logout" data-k="logout">Выйти</button><label class="field">SteamID64<input id="target" placeholder="7656119XXXXXXXXXX"></label><label class="field"><span data-k="quantity">Количество монет</span><input id="quantity" type="number" min="1" step="1" placeholder="500"></label><label class="field"><span data-k="operation">Операция</span><select id="operation"><option value="add" data-k="add">＋ Начислить монеты</option><option value="sub" data-k="sub">－ Списать монеты</option></select></label><label class="field"><span data-k="note">Комментарий</span><input id="note" maxlength="120" placeholder="Bonus"></label><button class="btn full" id="apply" data-k="apply">Применить операцию</button><h3 data-k="recent">Последние операции</h3><div class="log" id="log">—</div><h3 data-k="withdrawRequests">Заявки на вывод</h3><div class="log" id="withdrawRequests">Заявок пока нет.</div><p class="hint" data-k="localOnly">Данные хранятся только в этом браузере и не синхронизируются между устройствами.</p></div></div></div>
-<script>
-const $=id=>document.getElementById(id),KEY="labinskins_coin_demo_v1",ADMIN="25102014LABIN",ADMIN_USER="admin";let lang="ru",viewed="",adminLoggedIn=false,lastNotifiedWithdrawal="";
-const D={
-ru:{navBalance:"Баланс",navAbout:"О системе",admin:"Админ-панель",headline:"Твой баланс.<br><em>Твои монеты.</em>",intro:"Проверяй баланс монет в демо-аккаунте. Администратор может начислять и списывать монеты.",check:"Проверить баланс ↓",demo:"ДЕМО-ПРОЕКТ · БЕЗ РЕАЛЬНЫХ ПЛАТЕЖЕЙ",cabinet:"ЛИЧНЫЙ КАБИНЕТ",myBalance:"Мой баланс",lookupHint:"Введи SteamID64, чтобы посмотреть количество монет.",lookup:"Проверить",available:"ДОСТУПНЫЙ БАЛАНС",coins:"монет",enterId:"Введи SteamID64 для просмотра баланса.",historyTitle:"История операций",emptyHistory:"История пока пуста.",aboutLabel:"О СИСТЕМЕ",aboutTitle:"Как это работает",aboutText:"Администратор может начислять или списывать демо-монеты по SteamID64. Данные сохраняются только в этом браузере.",footer:"Демонстрационный проект. Не связан с Valve или Steam.",withdrawTitle:"Вывод монет",withdrawHint:"Отправь демо-заявку на вывод монет. Реальные деньги не переводятся.",withdrawBtn:"Вывести деньги",withdrawStatus:"Заявок пока нет.",withdrawRequests:"Заявки на вывод",adminUsername:"Имя администратора",adminPassword:"Пароль",adminAccess:"ДЕМО-ДОСТУП АДМИНИСТРАТОРА",loginTitle:"Вход администратора",enter:"Войти",security:"Локальная демонстрация: пароль в JavaScript не является защитой.",manage:"УПРАВЛЕНИЕ МОНЕТАМИ",panelTitle:"Админ-панель",logout:"Выйти",quantity:"Количество монет",operation:"Операция",add:"＋ Начислить монеты",sub:"－ Списать монеты",note:"Комментарий",apply:"Применить операцию",recent:"Последние операции",localOnly:"Данные хранятся только в этом браузере и не синхронизируются между устройствами.",badId:"Неверный SteamID64: нужно 17 цифр, начинающихся с 7656119.",noHistory:"История пока пуста.",badPass:"Неверный пароль.",badAmount:"Укажи целое число монет больше нуля.",notEnough:"Недостаточно монет.",added:"Монеты начислены.",subtracted:"Монеты списаны.",amount:"монет"},
-en:{navBalance:"Balance",navAbout:"About",admin:"Admin panel",headline:"Your balance.<br><em>Your coins.</em>",intro:"Check the demo coin balance. An administrator can add or subtract demo coins.",check:"Check balance ↓",demo:"DEMO PROJECT · NO REAL PAYMENTS",cabinet:"PERSONAL ACCOUNT",myBalance:"My balance",lookupHint:"Enter your SteamID64 to view your coin balance.",lookup:"Check",available:"AVAILABLE BALANCE",coins:"coins",enterId:"Enter SteamID64 to view the balance.",historyTitle:"Transaction history",emptyHistory:"No history yet.",aboutLabel:"ABOUT THE SYSTEM",aboutTitle:"How it works",aboutText:"An administrator can add or subtract demo coins using a SteamID64. Data is stored only in this browser.",footer:"Demo project. Not affiliated with Valve or Steam.",withdrawTitle:"Withdraw coins",withdrawHint:"Submit a demo withdrawal request. No real money is transferred.",withdrawBtn:"Withdraw money",withdrawStatus:"No requests yet.",withdrawRequests:"Withdrawal requests",adminUsername:"Admin username",adminPassword:"Password",adminAccess:"ADMIN DEMO ACCESS",loginTitle:"Administrator login",enter:"Log in",security:"Local demo: a password in JavaScript is not real security.",manage:"COIN MANAGEMENT",panelTitle:"Admin panel",logout:"Log out",quantity:"Coin amount",operation:"Operation",add:"＋ Add coins",sub:"－ Subtract coins",note:"Note",apply:"Apply operation",recent:"Recent operations",localOnly:"Data is stored only in this browser and is not synced across devices.",badId:"Invalid SteamID64: enter 17 digits starting with 7656119.",noHistory:"No history yet.",badPass:"Incorrect password.",badAmount:"Enter a whole number of coins greater than zero.",notEnough:"Not enough coins.",added:"Coins added.",subtracted:"Coins subtracted.",amount:"coins"}};
-const t=k=>D[lang][k]||k,valid=id=>/^7656119\d{10}$/.test(id),fmt=n=>Number(n||0).toLocaleString(lang==="ru"?"ru-RU":"en-US"),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function read(){try{let s=JSON.parse(localStorage.getItem(KEY))||{};return{balances:s.balances||{},history:s.history||[],withdrawals:s.withdrawals||[]}}catch{return{balances:{},history:[],withdrawals:[]}}}function write(s){localStorage.setItem(KEY,JSON.stringify(s))}
-function render(id){let s=read(),v=+s.balances[id]||0;$("balanceCard").innerHTML='<div class="coin">₵</div><div><small>'+t("available")+'</small><div class="amount">'+fmt(v)+' <span>'+t("coins")+'</span></div><p>SteamID64: '+esc(id)+'</p></div>';let h=s.history.filter(x=>x.id===id).reverse();$("history").innerHTML=h.length?h.slice(0,15).map(x=>'<div class="entry"><b class="'+(x.delta>0?"plus":"minus")+'">'+(x.delta>0?"+":"−")+fmt(Math.abs(x.delta))+" "+t("amount")+'</b><br>'+esc(x.date)+(x.note?"<br>"+esc(x.note):"")+"</div>").join(""):t("noHistory")}
-function lookup(){let id=$("steam").value.trim();if(!valid(id)){alert(t("badId"));return}viewed=id;render(id);renderWithdrawStatus(id)}
-function log(){let h=read().history.slice().reverse();$("log").innerHTML=h.length?h.slice(0,20).map(x=>'<div class="entry"><b class="'+(x.delta>0?"plus":"minus")+'">'+(x.delta>0?"+":"−")+fmt(Math.abs(x.delta))+" "+t("amount")+'</b><br>'+esc(x.id)+" · "+esc(x.date)+(x.note?"<br>"+esc(x.note):"")+"</div>").join(""):t("noHistory")}
-function translate(){document.documentElement.lang=lang;document.querySelectorAll("[data-k]").forEach(e=>e.innerHTML=t(e.dataset.k));$("language").textContent=lang==="ru"?"EN":"RU";if(viewed)render(viewed);log()}
-$("language").onclick=()=>{lang=lang==="ru"?"en":"ru";translate()};$("lookup").onclick=lookup;$("steam").onkeydown=e=>{if(e.key==="Enter")lookup()};
-$("adminOpen").onclick=()=>{$("modal").classList.remove("hidden");$("login").classList.remove("hidden");$("panel").classList.add("hidden")};$("close").onclick=()=>$("modal").classList.add("hidden");$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.add("hidden")};
-function login(){if($("adminUsername").value.trim()===ADMIN_USER&&$("password").value===ADMIN){adminLoggedIn=true;$("login").classList.add("hidden");$("panel").classList.remove("hidden");$("password").value="";log();renderWithdrawals();lastNotifiedWithdrawal=read().withdrawals.slice(-1)[0]?.requestId||"";if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()}else alert(t("badPass"))}$("loginBtn").onclick=login;$("password").onkeydown=e=>{if(e.key==="Enter")login()};$("logout").onclick=()=>{adminLoggedIn=false;$("panel").classList.add("hidden");$("login").classList.remove("hidden")};
-$("apply").onclick=()=>{let id=$("target").value.trim(),n=Number($("quantity").value),delta=$("operation").value==="add"?n:-n;if(!valid(id))return alert(t("badId"));if(!Number.isSafeInteger(n)||n<1)return alert(t("badAmount"));let s=read(),v=+s.balances[id]||0;if(v+delta<0)return alert(t("notEnough"));s.balances[id]=v+delta;s.history.push({id,delta,note:$("note").value.trim(),date:new Date().toLocaleString(lang==="ru"?"ru-RU":"en-US")});write(s);$("target").value=$("quantity").value=$("note").value="";log();if(viewed===id)render(id);alert(t(delta>0?"added":"subtracted"))};
-function renderWithdrawStatus(id){let s=read(),items=s.withdrawals.filter(x=>x.id===id).slice().reverse();$("withdrawStatus").innerHTML=items.length?items.slice(0,5).map(x=>'<div class="entry">'+fmt(x.amount)+' '+t("coins")+' · '+esc(x.status)+'<br>'+esc(x.date)+'</div>').join(""):t("withdrawStatus")}
-function showWithdrawalNotice(r){$("adminNoticeText").textContent="SteamID64: "+r.id+" · "+r.amount+" "+t("coins");$("adminNotice").classList.remove("hidden");if("Notification" in window&&Notification.permission==="granted")new Notification("Нова заявка на вивід",{body:r.id+" · "+r.amount+" "+t("coins")})}\n$("dismissNotice").onclick=()=>$("adminNotice").classList.add("hidden");\nfunction renderWithdrawals(){let s=read(),items=s.withdrawals.slice().reverse();$("withdrawRequests").innerHTML=items.length?items.map(x=>'<div class="entry"><b>'+fmt(x.amount)+' '+t("coins")+'</b><br>SteamID64: '+esc(x.id)+'<br>'+esc(x.date)+' · '+esc(x.status)+(x.status==="pending"?' <button class="btn" style="padding:6px 9px;margin:5px 4px 0 0" data-approve="'+esc(x.requestId)+'">Принять</button><button class="btn" style="padding:6px 9px;margin-top:5px;background:#343c46;color:white" data-reject="'+esc(x.requestId)+'">Отклонить</button>':'')+'</div>').join(""):t("withdrawStatus");$("withdrawRequests").querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>decideWithdrawal(b.dataset.approve,"approved"));$("withdrawRequests").querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>decideWithdrawal(b.dataset.reject,"rejected"))}
-function decideWithdrawal(requestId,status){let s=read(),r=s.withdrawals.find(x=>x.requestId===requestId);if(!r||r.status!=="pending")return;if(status==="approved"){let balance=+s.balances[r.id]||0;if(balance<r.amount){alert(t("notEnough"));return}s.balances[r.id]=balance-r.amount;s.history.push({id:r.id,delta:-r.amount,note:"Demo withdrawal request approved",date:new Date().toLocaleString()})}r.status=status;r.updatedAt=new Date().toLocaleString();write(s);renderWithdrawals();if(viewed===r.id)render(r.id);renderWithdrawStatus(r.id)}
-$("withdrawBtn").onclick=()=>{let id=$("steam").value.trim(),amount=Number($("withdrawAmount").value);if(!valid(id))return alert(t("badId"));if(!Number.isSafeInteger(amount)||amount<1)return alert(t("badAmount"));let s=read();let balance=+s.balances[id]||0;let reserved=s.withdrawals.filter(x=>x.id===id&&x.status==="pending").reduce((sum,x)=>sum+(+x.amount||0),0);let available=balance-reserved;if(amount>available)return alert(lang==="ru"?"Недостаточно доступных монет с учётом активных заявок.":"Not enough available coins after pending requests.");s.withdrawals.push({requestId:"w"+Date.now()+Math.random().toString(36).slice(2,7),id,amount,status:"pending",date:new Date().toLocaleString()});write(s);$("withdrawAmount").value="";renderWithdrawStatus(id);if(adminLoggedIn){renderWithdrawals();lastNotifiedWithdrawal=s.withdrawals[s.withdrawals.length-1].requestId;showWithdrawalNotice(s.withdrawals[s.withdrawals.length-1])}alert(lang==="ru"?"Демо-заявка создана. Администратор увидит её в этом браузере.":"Demo request created. The admin can see it in this browser.")};
-window.addEventListener("storage",e=>{if(e.key===KEY){if(adminLoggedIn){let s=read(),latest=s.withdrawals[s.withdrawals.length-1];renderWithdrawals();if(latest&&latest.status==="pending"&&latest.requestId!==lastNotifiedWithdrawal){lastNotifiedWithdrawal=latest.requestId;showWithdrawalNotice(latest)}}if(viewed){render(viewed);renderWithdrawStatus(viewed)}}});
-translate();
-</script></body></html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e12">
+  <title>LABINCOINS — демо-баланс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#0b0e12;--panel:#141a21;--line:#28313c;--text:#f2f5f8;--muted:#929eac;--lime:#c8f36b;--red:#ff8585}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+    .top{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b0e12ed;z-index:4}
+    .logo{font-size:20px;font-weight:900;color:white;text-decoration:none}.logo b{color:var(--lime)}
+    .top-right{display:flex;gap:10px;align-items:center}.btn{border:0;border-radius:8px;padding:12px 17px;background:var(--lime);color:#111;font-size:12px;font-weight:800;cursor:pointer}.btn.secondary{background:#252e38;color:#eef2f5;border:1px solid #35404c}.btn.danger{background:#472b30;color:#ffd9d9}.btn:disabled{opacity:.5;cursor:not-allowed}
+    .hero{padding:86px 9%;background:radial-gradient(ellipse at 80% 50%,#526b2938,transparent 40%),linear-gradient(120deg,#10151b,#0b0e12)}
+    .eyebrow,small{color:var(--lime);font-size:10px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(42px,7vw,74px);line-height:1.02;letter-spacing:-3px;margin:20px 0}.hero em{font-style:normal;color:var(--lime)}.hero p,.muted{max-width:540px;color:var(--muted);font-size:13px;line-height:1.8}
+    .section{padding:58px 9%;background:#10151b;border-block:1px solid var(--line)}h2{font-size:30px;margin:10px 0 14px}h3{font-size:16px;margin:25px 0 10px}
+    .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:23px}.field{display:block;color:#bdc6d0;font-size:11px;margin:13px 0}.field input{display:block;width:100%;margin-top:7px;background:#0e141a;border:1px solid var(--line);border-radius:8px;padding:13px;color:white;font:13px Inter}
+    .row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.balance{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#18221a,#141a21);border:1px solid #3a4c2c;border-radius:12px;padding:22px;margin-top:16px}.coin{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#17200b;font-size:32px;font-weight:900;flex:none}.amount{font-size:35px;font-weight:900;margin-top:6px}.amount span{font-size:12px;color:var(--lime)}
+    .notice{padding:12px 14px;border:1px solid #465334;background:#1a2417;border-radius:8px;color:#d9e9c4;font-size:11px;line-height:1.6;margin-top:12px}.status{color:var(--muted);font-size:12px;line-height:1.7;min-height:20px}.list{display:grid;gap:8px}.item{padding:13px;border:1px solid var(--line);border-radius:9px;background:#10161d;font-size:11px;line-height:1.7}.item strong{color:#fff}.pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#27313c;color:#d5dde5;font-size:10px}.pill.pending{background:#3d351e;color:#ffe39b}.pill.approved{background:#203a26;color:#b8f0c3}.pill.rejected{background:#43272c;color:#ffb9b9}
+    .hidden{display:none!important}.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{flex:1}.footer{padding:26px 9%;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px}
+
+    .catalog{padding:58px 9%;background:#0b0e12;border-bottom:1px solid var(--line)}
+    .catalog-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}
+    .skin-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .skin-card{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+    .skin-art{height:150px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 55%,#536b8b,#182332 55%,#10151b)}
+    .skin-art:before{content:"";width:75%;height:24px;border-radius:50% 12px 12px 50%;background:linear-gradient(90deg,#151b25,#a7c2dc,#293b54);transform:rotate(-13deg);box-shadow:0 12px 28px #0009}
+    .skin-art:after{content:"DEMO SKIN";position:absolute;right:10px;top:10px;font-size:9px;letter-spacing:1px;color:#fff9}
+    .skin-art.red{background:radial-gradient(circle at 50% 55%,#9a3b42,#30191f 58%,#10151b)}
+    .skin-art.red:before{background:linear-gradient(90deg,#28161a,#ff8585,#65242b)}
+    .skin-art.gold{background:radial-gradient(circle at 50% 55%,#8c713b,#342a19 58%,#10151b)}
+    .skin-art.gold:before{background:linear-gradient(90deg,#342817,#f0cf79,#80602b)}
+    .skin-art.violet{background:radial-gradient(circle at 50% 55%,#654c8c,#241a35 58%,#10151b)}
+    .skin-art.violet:before{background:linear-gradient(90deg,#21172d,#c6a4f4,#58407b)}
+    .skin-info{padding:15px}.skin-info strong{display:block;font-size:13px}.skin-info p{font-size:10px;color:var(--muted);margin:6px 0 13px}.skin-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}.skin-price{color:var(--lime);font-weight:800;font-size:13px}.fav{background:#27313c;color:#fff;border:1px solid #35404c;border-radius:7px;padding:8px 10px;font-size:10px;cursor:pointer}.fav.active{background:#394b23;border-color:#718d43;color:#e4ffb4}
+    @media(max-width:900px){.skin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.catalog{padding:45px 6%}.catalog-head{display:block}.skin-grid{grid-template-columns:1fr 1fr}.skin-art{height:115px}.skin-info{padding:11px}}
+
+    .toast{position:fixed;right:18px;top:88px;z-index:8;max-width:min(390px,calc(100% - 36px));background:#26351b;border:1px solid #9bc94e;color:white;border-radius:10px;padding:15px;box-shadow:0 12px 35px #0009}
+    @media(max-width:760px){.top{padding:0 5%}.hero,.section{padding:50px 6%}.grid{grid-template-columns:1fr}.footer{padding:22px 6%;flex-direction:column}.amount{font-size:29px}.card{padding:18px}.row{flex-direction:column;align-items:stretch}}
+  </style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#">LABIN<b>COINS</b></a>
+  <div class="top-right">
+    <span id="userLabel" class="status"></span>
+    <button class="btn secondary hidden" id="adminToggle">Адмін</button>
+    <button class="btn secondary hidden" id="headerSignOut">Вийти</button>
+    <button class="btn" id="authToggle">Увійти</button>
+  </div>
+</header>
+<section class="hero">
+  <div class="eyebrow">LABINSKINS · DEMO COIN SYSTEM</div>
+  <h1>Твій баланс.<br><em>Твої демомонети.</em></h1>
+  <p>Особистий кабінет із незалежним балансом, історією операцій та заявками на списання демомонет. Усі монети в цьому проєкті — лише тестові бали без грошової вартості.</p>
+  <a class="btn" href="#account" style="display:inline-block;text-decoration:none;margin-top:18px">Відкрити кабінет ↓</a>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="catalog-head">
+    <div><small>КАТАЛОГ · DEMO</small><h2>Колекція скінів</h2><p class="muted">Вітрина для перегляду. Назви, оформлення та ціни умовні — це не пропозиція купівлі чи обміну предметів.</p></div>
+    <span class="pill">8 демо-карток</span>
+  </div>
+  <div class="skin-grid" id="skinGrid">
+    <article class="skin-card"><div class="skin-art"></div><div class="skin-info"><strong>AK-47 · Arctic Circuit</strong><p>Гвинтівка · Вигаданий дизайн</p><div class="skin-meta"><span class="skin-price">2 400 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+    <article class="skin-card"><div class="skin-art red"></div><div class="skin-info"><strong>AWP · Crimson Pulse</strong><p>Снайперська гвинтівка · Демо</p><div class="skin-meta"><span class="skin-price">3 800 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+    <article class="skin-card"><div class="skin-art gold"></div><div class="skin-info"><strong>USP-S · Golden Trace</strong><p>Пістолет · Вигаданий дизайн</p><div class="skin-meta"><span class="skin-price">1 150 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+    <article class="skin-card"><div class="skin-art violet"></div><div class="skin-info"><strong>M4A1-S · Violet Echo</strong><p>Гвинтівка · Демо</p><div class="skin-meta"><span class="skin-price">2 950 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+    <article class="skin-card"><div class="skin-art gold"></div><div class="skin-info"><strong>Glock-18 · Solar Flare</strong><p>Пістолет · Вигаданий дизайн</p><div class="skin-meta"><span class="skin-price">890 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+    <article class="skin-card"><div class="skin-art violet"></div><div class="skin-info"><strong>FAMAS · Night Bloom</strong><p>Гвинтівка · Демо</p><div class="skin-meta"><span class="skin-price">720 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+    <article class="skin-card"><div class="skin-art red"></div><div class="skin-info"><strong>Desert Eagle · Redline X</strong><p>Пістолет · Вигаданий дизайн</p><div class="skin-meta"><span class="skin-price">1 600 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+    <article class="skin-card"><div class="skin-art"></div><div class="skin-info"><strong>MP9 · Blue Shift</strong><p>Пістолет-кулемет · Демо</p><div class="skin-meta"><span class="skin-price">540 балів</span><button class="fav" type="button">☆ В обране</button></div></div></article>
+  </div>
+</section>
+
+<section class="section" id="account">
+  <div class="grid">
+    <div class="card">
+      <small>ОСОБИСТИЙ КАБІНЕТ</small><h2>Мій баланс</h2>
+      <div id="signedOut" class="status">Увійди або створи акаунт, щоб переглянути особистий баланс.</div>
+      <div id="accountContent" class="hidden">
+        <div class="balance"><div class="coin">₵</div><div><small>ДОСТУПНО</small><div class="amount"><span id="balanceValue">0</span> <span>балів</span></div><div class="status" id="reservedValue">Зарезервовано в заявках: 0</div></div></div>
+        <h3>Нова заявка на списання демобалів</h3>
+        <p class="muted">Це лише внутрішня демонстраційна операція. Вона не переводить гроші, предмети чи скіни.</p>
+        <div class="row"><label class="field" style="flex:2">Кількість балів<input id="requestAmount" type="number" min="1" max="1000000" step="1" placeholder="Наприклад, 100"></label><button class="btn" id="requestBtn">Створити заявку</button></div>
+        <div id="requestStatus" class="status" aria-live="polite"></div>
+        <h3>Мої заявки</h3><div id="myRequests" class="list"><div class="status">Поки немає заявок.</div></div>
+        <h3>Історія балів</h3><div id="myLedger" class="list"><div class="status">Поки немає операцій.</div></div>
+      </div>
+    </div>
+    <div class="card" id="authCard">
+      <small id="authEyebrow">ВХІД / РЕЄСТРАЦІЯ</small><h2 id="authTitle">Увійти в акаунт</h2>
+      <div class="tabs"><button class="btn" id="signInTab">Вхід</button><button class="btn secondary" id="signUpTab">Реєстрація</button></div>
+      <form id="authForm">
+        <label class="field">Email<input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
+        <label class="field">Пароль<input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72" placeholder="Не менше 8 символів"></label>
+        <button class="btn" id="authSubmit" type="submit" style="width:100%">Увійти</button>
+      </form>
+      <button class="btn secondary hidden" id="signOutBtn" style="width:100%;margin-top:12px">Вийти з акаунта</button>
+      <p id="authStatus" class="status" aria-live="polite">Реєстрація потребує підтвердження email, якщо воно ввімкнене в налаштуваннях проєкту.</p>
+    </div>
+  </div>
+  <div id="adminCard" class="card hidden" style="margin-top:18px">
+    <small>АДМІНІСТРУВАННЯ</small><h2>Заявки та демобали</h2>
+    <p class="muted">Адмін-доступ визначається серверною роллю акаунта, а не паролем у коді сайту.</p>
+    <h3>Нові заявки</h3><div id="adminRequests" class="list"><div class="status">Завантаження…</div></div>
+    <h3>Нарахувати або списати демобали</h3>
+    <div class="row">
+      <label class="field">ID акаунта<input id="targetUser" placeholder="UUID користувача"></label>
+      <label class="field">Зміна балансу (+ / −)<input id="deltaAmount" type="number" min="-1000000" max="1000000" step="1" placeholder="500 або -100"></label>
+    </div>
+    <label class="field">Коментар<input id="adminNote" maxlength="120" placeholder="Бонус за тестування"></label>
+    <button class="btn" id="adjustBtn">Застосувати зміну</button><div id="adminStatus" class="status" aria-live="polite"></div>
+  </div>
+</section>
+<section class="section">
+  <small>ПРО ПРОЄКТ</small><h2>Тільки демобали</h2>
+  <p class="muted">Цей сайт не продає й не обмінює предмети, не приймає платежі та не підтримує грошове виведення. Баланси й заявки зберігаються на сервері після підключення бази даних.</p>
+</section>
+<footer class="footer"><b>LABINCOINS</b><span>Демонстраційний проєкт. Не пов’язаний із Valve або Steam.</span></footer>
+<div id="toast" class="toast hidden" role="status"></div>
+<script type="module">
+  import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+  import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./supabase-config.js";
+
+  const $ = (id) => document.getElementById(id);
+  const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT") && SUPABASE_ANON_KEY.length > 30 && !SUPABASE_ANON_KEY.includes("YOUR_ANON");
+  const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
+  let mode = "signin", currentUser = null, channel = null, toastTimer = null;
+
+  function message(id, text, isError=false) { const el=$(id); el.textContent=text; el.style.color=isError?"#ffaaaa":""; }
+  function toast(text) { const el=$("toast"); el.textContent=text; el.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add("hidden"),6500); }
+  function fmt(value) { return Number(value||0).toLocaleString("uk-UA"); }
+  function statusName(s) { return ({pending:"Очікує",approved:"Схвалено",rejected:"Відхилено"})[s]||s; }
+  function el(tag, cls, text) { const node=document.createElement(tag); if(cls)node.className=cls; if(text!==undefined)node.textContent=text; return node; }
+  function setMode(next) { mode=next; $("authTitle").textContent=next==="signin"?"Увійти в акаунт":"Створити акаунт"; $("authSubmit").textContent=next==="signin"?"Увійти":"Зареєструватися"; $("signInTab").className=next==="signin"?"btn":"btn secondary"; $("signUpTab").className=next==="signup"?"btn":"btn secondary"; $("password").autocomplete=next==="signin"?"current-password":"new-password"; }
+  function item(title, detail, status) { const box=el("div","item"); const head=el("div"); head.append(el("strong","",title)); if(status)head.append(el("span","pill "+status," "+statusName(status))); box.append(head,el("div","status",detail)); return box; }
+
+  async function loadAccount() {
+    if(!currentUser)return;
+    const [balanceRes, requestsRes, ledgerRes] = await Promise.all([
+      supabase.from("demo_balances").select("amount").eq("user_id",currentUser.id).single(),
+      supabase.from("demo_requests").select("id,amount,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20),
+      supabase.from("demo_ledger").select("delta,note,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20)
+    ]);
+    if(balanceRes.error) throw balanceRes.error;
+    const requests=requestsRes.data||[], ledger=ledgerRes.data||[];
+    const reserved=requests.filter(x=>x.status==="pending").reduce((n,x)=>n+Number(x.amount),0);
+    $("balanceValue").textContent=fmt(Number(balanceRes.data.amount)-reserved);
+    $("reservedValue").textContent="Зарезервовано в заявках: "+fmt(reserved)+" балів";
+    const myRequests=$("myRequests"); myRequests.replaceChildren();
+    if(!requests.length)myRequests.append(el("div","status","Поки немає заявок."));
+    requests.forEach(r=>myRequests.append(item(fmt(r.amount)+" балів",new Date(r.created_at).toLocaleString("uk-UA"),r.status)));
+    const myLedger=$("myLedger"); myLedger.replaceChildren();
+    if(!ledger.length)myLedger.append(el("div","status","Поки немає операцій."));
+    ledger.forEach(x=>myLedger.append(item((x.delta>0?"+":"")+fmt(x.delta)+" балів",new Date(x.created_at).toLocaleString("uk-UA")+(x.note?" · "+x.note:""))));
+  }
+
+  async function loadAdmin() {
+    const {data,error}=await supabase.from("demo_requests").select("id,user_id,amount,status,created_at").order("created_at",{ascending:false}).limit(100);
+    if(error)throw error;
+    const list=$("adminRequests");list.replaceChildren();
+    if(!data.length)list.append(el("div","status","Нових заявок немає."));
+    data.forEach(r=>{
+      const box=item(fmt(r.amount)+" демобалів", "Акаунт: "+r.user_id+" · "+new Date(r.created_at).toLocaleString("uk-UA"),r.status);
+      if(r.status==="pending"){
+        const actions=el("div","row");
+        const approve=el("button","btn","Схвалити списання");approve.type="button";approve.onclick=()=>reviewRequest(r.id,"approved");
+        const reject=el("button","btn secondary","Відхилити");reject.type="button";reject.onclick=()=>reviewRequest(r.id,"rejected");
+        actions.append(approve,reject);box.append(actions);
+      }
+      list.append(box);
+    });
+  }
+
+  async function reviewRequest(id, decision) {
+    message("adminStatus","Обробка…");
+    const {error}=await supabase.rpc("admin_review_demo_request",{p_request_id:id,p_decision:decision});
+    if(error){message("adminStatus",error.message,true);return;}
+    message("adminStatus","Заявку оновлено.");await loadAdmin();await loadAccount();
+  }
+
+  async function onSession(session) {
+    currentUser=session?.user||null;
+    const signed=!!currentUser;
+    $("signedOut").classList.toggle("hidden",signed);
+    $("accountContent").classList.toggle("hidden",!signed);
+    $("authForm").classList.toggle("hidden",signed);
+    $("signInTab").classList.toggle("hidden",signed);$("signUpTab").classList.toggle("hidden",signed);
+    $("signOutBtn").classList.toggle("hidden",!signed);
+    $("userLabel").textContent=signed?(currentUser.email||"Акаунт"):"";
+    $("authToggle").classList.toggle("hidden",signed);
+    $("headerSignOut").classList.toggle("hidden",!signed);
+    $("adminToggle").classList.toggle("hidden",!signed || currentUser.app_metadata?.role!=="admin");
+    $("authCard").classList.toggle("hidden",signed);
+    $("adminCard").classList.toggle("hidden",!signed || currentUser.app_metadata?.role!=="admin");
+    if(channel){await supabase.removeChannel(channel);channel=null;}
+    if(!signed)return;
+    try{await loadAccount();}catch(e){message("authStatus","Не вдалося завантажити дані: "+e.message,true);}
+    if(currentUser.app_metadata?.role==="admin"){
+      try{await loadAdmin();}catch(e){message("adminStatus",e.message,true);}
+      channel=supabase.channel("admin-demo-requests").on("postgres_changes",{event:"INSERT",schema:"public",table:"demo_requests"},payload=>{toast("Нова заявка: "+fmt(payload.new.amount)+" демобалів");loadAdmin();}).subscribe();
+    }
+  }
+
+
+  document.querySelectorAll(".fav").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const active=button.classList.toggle("active");
+      button.textContent=active?"★ В обраному":"☆ В обране";
+    });
+  });
+
+  $("signInTab").onclick=()=>setMode("signin");$("signUpTab").onclick=()=>setMode("signup");
+  $("authToggle").onclick=()=>{$("authCard").scrollIntoView({behavior:"smooth"});};
+  $("authForm").addEventListener("submit",async e=>{
+    e.preventDefault();if(!supabase)return;
+    message("authStatus","Зачекай…");
+    const email=$("email").value.trim(),password=$("password").value;
+    const result=mode==="signin"?await supabase.auth.signInWithPassword({email,password}):await supabase.auth.signUp({email,password});
+    if(result.error){message("authStatus",result.error.message,true);return;}
+    message("authStatus",mode==="signup"?"Акаунт створено. Перевір пошту, якщо потрібне підтвердження email.":"Вхід виконано.");
+    if(mode==="signup"&&!result.data.session)message("authStatus","Перевір пошту для підтвердження акаунта.");
+  });
+  $("signOutBtn").onclick=async()=>{await supabase.auth.signOut();};
+  $("headerSignOut").onclick=async()=>{await supabase.auth.signOut();};
+  $("requestBtn").onclick=async()=>{
+    const amount=Number($("requestAmount").value);
+    if(!Number.isSafeInteger(amount)||amount<1||amount>1000000){message("requestStatus","Введи ціле число від 1 до 1 000 000.",true);return;}
+    const {error}=await supabase.rpc("create_demo_request",{p_amount:amount});
+    if(error){message("requestStatus",error.message,true);return;}
+    $("requestAmount").value="";message("requestStatus","Заявку створено. Це лише операція з демобалами.");
+    await loadAccount();
+  };
+  $("adjustBtn").onclick=async()=>{
+    const userId=$("targetUser").value.trim(),delta=Number($("deltaAmount").value),note=$("adminNote").value.trim();
+    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(userId)||!Number.isSafeInteger(delta)||delta===0||Math.abs(delta)>1000000){message("adminStatus","Перевір UUID та суму від -1 000 000 до 1 000 000 (не нуль).",true);return;}
+    const {error}=await supabase.rpc("admin_adjust_demo_balance",{p_user_id:userId,p_delta:delta,p_note:note});
+    if(error){message("adminStatus",error.message,true);return;}
+    message("adminStatus","Баланс демобалів оновлено.");$("deltaAmount").value="";$("adminNote").value="";
+  };
+  $("adminToggle").onclick=()=>$("adminCard").scrollIntoView({behavior:"smooth"});
+  if(!configured){
+    $("authSubmit").disabled=true;$("signUpTab").disabled=true;
+    message("authStatus","Потрібно підключити Supabase: заповнити supabase-config.js за інструкцією SETUP.md.",true);
+  } else {
+    const {data:{session}}=await supabase.auth.getSession();await onSession(session);
+    supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>onSession(session),0);});
+  }
+  setMode("signin");
+</script>
+</body>
+</html>
