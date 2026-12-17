@@ -93,7 +93,22 @@
 </section>
 <footer class="footer"><b>LABINCOINS</b><span>Демонстраційний проєкт. Не пов’язаний із Valve або Steam.</span></footer>
 <div id="toast" class="toast hidden" role="status"></div>
-<script type="module">
+<script>
+const translations={
+ru:{"Увійти":"Войти","Вийти":"Выйти","Адмін":"Админ","Твій акаунт.":"Твой аккаунт.","Твій баланс.":"Твой баланс.","Відкрити кабінет ↓":"Открыть кабинет ↓","ОСОБИСТИЙ КАБІНЕТ":"ЛИЧНЫЙ КАБИНЕТ","Мій баланс":"Мой баланс","ДОСТУПНО":"ДОСТУПНО","балів":"баллов","Нова заявка на списання демобалів":"Новая заявка на списание демобаллов","Кількість балів":"Количество баллов","Створити заявку":"Создать заявку","Мої заявки":"Мои заявки","Історія балів":"История баллов","Поки немає заявок.":"Пока нет заявок.","Поки немає операцій.":"Пока нет операций.","Увійти через Steam":"Войти через Steam","Твій Telegram username":"Твой Telegram username","Продовжити через Steam":"Продолжить через Steam","Панель адміністратора":"Панель администратора","Нові заявки":"Новые заявки","Завантаження…":"Загрузка…","Нарахувати або списати демобали":"Начислить или списать демобаллы","ID акаунта":"ID аккаунта","Зміна балансу (+ / −)":"Изменение баланса (+ / −)","Коментар":"Комментарий","Застосувати зміну":"Применить изменение","ПРО ПРОЄКТ":"О ПРОЕКТЕ","Тільки демобали":"Только демобаллы","Очікує":"Ожидает","Схвалено":"Одобрено","Відхилено":"Отклонено","Нових заявок немає.":"Новых заявок нет.","Схвалити списання":"Одобрить списание","Відхилити":"Отклонить","Заявку створено. Це лише операція з демобалами.":"Заявка создана. Это только операция с демобаллами.","Баланс демобалів оновлено.":"Баланс демобаллов обновлён."},
+en:{"Увійти":"Sign in","Вийти":"Sign out","Адмін":"Admin","Твій акаунт.":"Your account.","Твій баланс.":"Your balance.","Відкрити кабінет ↓":"Open account ↓","ОСОБИСТИЙ КАБІНЕТ":"ACCOUNT","Мій баланс":"My balance","ДОСТУПНО":"AVAILABLE","балів":"points","Нова заявка на списання демобалів":"New demo-point deduction request","Кількість балів":"Points amount","Створити заявку":"Create request","Мої заявки":"My requests","Історія балів":"Points history","Поки немає заявок.":"No requests yet.","Поки немає операцій.":"No activity yet.","Увійти через Steam":"Sign in with Steam","Твій Telegram username":"Your Telegram username","Продовжити через Steam":"Continue with Steam","Панель адміністратора":"Admin panel","Нові заявки":"New requests","Завантаження…":"Loading…","Нарахувати або списати демобали":"Add or deduct demo points","ID акаунта":"Account ID","Зміна балансу (+ / −)":"Balance adjustment (+ / −)","Коментар":"Note","Застосувати зміну":"Apply change","ПРО ПРОЄКТ":"ABOUT","Тільки демобали":"Demo points only","Очікує":"Pending","Схвалено":"Approved","Відхилено":"Rejected","Нових заявок немає.":"No new requests.","Схвалити списання":"Approve deduction","Відхилити":"Reject","Заявку створено. Це лише операція з демобалами.":"Request created. Demo points only.","Баланс демобалів оновлено.":"Demo-point balance updated."}
+};
+let language=localStorage.getItem("labincoins-language")||"en";
+function tr(value){return translations[language]?.[value]||value;}
+function applyLanguage(){
+ document.documentElement.lang=language==="ua"?"uk":language;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+ while((node=walker.nextNode())){if(node.parentElement?.closest("script,style"))continue;if(node.__sourceText===undefined)node.__sourceText=node.nodeValue;const raw=node.__sourceText,trim=raw.trim();if(trim)node.nodeValue=raw.replace(trim,tr(trim));}
+ document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(n=>{if(n.dataset.sourcePlaceholder===undefined)n.dataset.sourcePlaceholder=n.placeholder;n.placeholder=tr(n.dataset.sourcePlaceholder);});
+ document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===language));
+}
+</script>
+\n<script type="module">
   import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
   import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./supabase-config.js";
 
