@@ -25,12 +25,17 @@
 
     .toast{position:fixed;right:18px;top:88px;z-index:8;max-width:min(390px,calc(100% - 36px));background:#26351b;border:1px solid #9bc94e;color:white;border-radius:10px;padding:15px;box-shadow:0 12px 35px #0009}
     @media(max-width:760px){.top{padding:0 5%}.hero,.section{padding:50px 6%}.grid{grid-template-columns:1fr}.footer{padding:22px 6%;flex-direction:column}.amount{font-size:29px}.card{padding:18px}.row{flex-direction:column;align-items:stretch}}
+  
+    .language-switch{display:flex;gap:4px;align-items:center}
+    .lang-btn{background:#202832;color:#aeb9c5;border:1px solid #35404c;border-radius:6px;padding:8px 9px;font-size:10px;font-weight:800;cursor:pointer}
+    .lang-btn.active{background:var(--lime);color:#111;border-color:var(--lime)}
+
   </style>
 </head>
 <body>
 <header class="top">
   <a class="logo" href="#">LABIN<b>COINS</b></a>
-  <div class="top-right">
+  <div class="top-right"><div class="language-switch" aria-label="Language"><button class="lang-btn" data-lang="ua" type="button">UA</button><button class="lang-btn" data-lang="ru" type="button">RU</button><button class="lang-btn" data-lang="en" type="button">EN</button></div>
     <span id="userLabel" class="status"></span>
     <button class="btn secondary hidden" id="adminToggle">Адмін</button>
     <button class="btn secondary hidden" id="headerSignOut">Вийти</button>
@@ -97,11 +102,11 @@
   const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
   let currentUser = null, channel = null, toastTimer = null;
 
-  function message(id, text, isError=false) { const el=$(id); el.textContent=text; el.style.color=isError?"#ffaaaa":""; }
+  function message(id, text, isError=false) { const el=$(id); el.textContent=tr(text); el.style.color=isError?"#ffaaaa":""; }
   function toast(text) { const el=$("toast"); el.textContent=text; el.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add("hidden"),6500); }
-  function fmt(value) { return Number(value||0).toLocaleString("uk-UA"); }
-  function statusName(s) { return ({pending:"Очікує",approved:"Схвалено",rejected:"Відхилено"})[s]||s; }
-  function el(tag, cls, text) { const node=document.createElement(tag); if(cls)node.className=cls; if(text!==undefined)node.textContent=text; return node; }
+  function fmt(value) { return Number(value||0).toLocaleString(language==="en"?"en-US":language==="ru"?"ru-RU":"uk-UA"); }
+  function statusName(s) { return tr(({pending:"Очікує",approved:"Схвалено",rejected:"Відхилено"})[s]||s); }
+  function el(tag, cls, text) { const node=document.createElement(tag); if(cls)node.className=cls; if(text!==undefined)node.textContent=tr(text); return node; }
   function item(title, detail, status) { const box=el("div","item"); const head=el("div"); head.append(el("strong","",title)); if(status)head.append(el("span","pill "+status," "+statusName(status))); box.append(head,el("div","status",detail)); return box; }
 
   async function loadAccount() {
@@ -118,7 +123,7 @@
     $("reservedValue").textContent="Зарезервовано в заявках: "+fmt(reserved)+" балів";
     const myRequests=$("myRequests"); myRequests.replaceChildren();
     if(!requests.length)myRequests.append(el("div","status","Поки немає заявок."));
-    requests.forEach(r=>myRequests.append(item(fmt(r.amount)+" балів",new Date(r.created_at).toLocaleString("uk-UA"),r.status)));
+    requests.forEach(r=>myRequests.append(item(fmt(r.amount)+" балів",new Date(r.created_at).toLocaleString(language==="en"?"en-US":language==="ru"?"ru-RU":"uk-UA"),r.status)));
     const myLedger=$("myLedger"); myLedger.replaceChildren();
     if(!ledger.length)myLedger.append(el("div","status","Поки немає операцій."));
     ledger.forEach(x=>myLedger.append(item((x.delta>0?"+":"")+fmt(x.delta)+" балів",new Date(x.created_at).toLocaleString("uk-UA")+(x.note?" · "+x.note:""))));
@@ -172,6 +177,8 @@
   }
 
 
+  document.querySelectorAll(".lang-btn").forEach(btn=>btn.addEventListener("click",()=>{language=btn.dataset.lang;localStorage.setItem("labincoins-language",language);applyLanguage();}));
+  applyLanguage();
   $("authToggle").onclick=()=>{$("authCard").scrollIntoView({behavior:"smooth"});};
   $("steamForm").addEventListener("submit",e=>{
     const telegram=$("telegramUsername").value.trim().replace(/^@/,"");
