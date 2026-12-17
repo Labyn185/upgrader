@@ -1,0 +1,13 @@
+{
+  "name": "labincoins-render",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LABINCOINS demo website server for Render",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module"
+}
