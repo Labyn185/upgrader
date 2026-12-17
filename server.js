@@ -122,7 +122,7 @@ async function findOrCreateSteamUser(steamId, telegramUsername) {
 async function createSupabaseLoginLink(email) {
   return adminRequest("/auth/v1/admin/generate_link", {
     method: "POST",
-    body: JSON.stringify({ type: "magiclink", email, options: { redirectTo: SITE_URL + "/" } })
+    body: JSON.stringify({ type: "magiclink", email, redirect_to: SITE_URL + "/" })
   });
 }
 
@@ -213,7 +213,7 @@ const server = http.createServer(async (req, res) => {
       const steamId = match[1];
       const { email } = await findOrCreateSteamUser(steamId, telegram);
       const link = await createSupabaseLoginLink(email);
-      const tokenHash = link.properties?.hashed_token;
+      const tokenHash = link.hashed_token || link.properties?.hashed_token;
       if (!tokenHash) throw new Error("Supabase не повернув одноразовий токен входу.");
       return send(res, 303, "", {
         location: SITE_URL + "/#steam_login=1&token_hash=" + encodeURIComponent(tokenHash),
