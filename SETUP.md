@@ -15,9 +15,10 @@ Email-вхід більше не використовується. Steam-ака�
 
 У Render відкрий Web Service → **Environment** і додай:
 
-- `PUBLIC_SITE_URL` — повна адреса сайту, наприклад `https://labinskins.onrender.com` (без слеша в кінці).
+- `PUBLIC_SITE_URL` — повна адреса сайту, наприклад `https://labynskins.onrender.com` (без слеша в кінці).
 - `SUPABASE_URL` — Project URL з Supabase.
 - `SUPABASE_SERVICE_ROLE_KEY` — секретний legacy `service_role` JWT key з Supabase → Project Settings → API. Не використовуй publishable key.
+- `ADMIN_STEAM_ID` — твій 17-значний SteamID64. Саме цей Steam-акаунт отримає роль адміністратора під час входу. Це значення не є паролем, але змінна має залишатися в налаштуваннях Render.
 
 **Ніколи не додавай service role key у GitHub, HTML, JavaScript для браузера або повідомлення чату.** Він має бути тільки в Environment Variables Render. Після збереження Render перезапустить сервіс.
 
@@ -29,17 +30,10 @@ Telegram username зберігається як контакт, введений
 
 ## 4. Адміністратор
 
-Steam-користувач має внутрішню адресу виду `steam-STEAMID@users.labincoins.invalid`. Щоб призначити адміна, спочатку один раз увійди через Steam, потім у Supabase SQL Editor виконай запит, замінивши 17-значний SteamID на свій:
+У Render → Environment додай `ADMIN_STEAM_ID` зі своїм 17-значним SteamID64. Після збереження Render перезапустить сервер. Увійди через цей Steam-акаунт — сервер автоматично призначить йому роль `admin` у Supabase. Вийди та зайди знову, щоб оновити сесію. Лише цей SteamID отримає доступ до панелі адміністратора.
 
-```sql
-update auth.users
-set raw_app_meta_data =
-  coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
-where email = 'steam-ТВІЙ_STEAMID@users.labincoins.invalid';
-```
-
-Вийди та зайди знову, щоб оновити токен ролі. Нікому іншому не призначай роль admin.
-
+Не вставляй service role key у браузер, GitHub або чат. Не призначай admin іншим користувачам.
+ 
 ## 5. Перевірка
 
 Після деплою відкрий `/health` — сервер має повернути JSON з `"ok":true`. Потім перевір вхід через Steam. Якщо з'явиться помилка, надішли текст помилки або Render Logs; секретні ключі не надсилай.
