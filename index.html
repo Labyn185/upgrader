@@ -118,7 +118,7 @@ function applyLanguage(){
   const $ = (id) => document.getElementById(id);
   const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT") && SUPABASE_ANON_KEY.length > 30 && !SUPABASE_ANON_KEY.includes("YOUR_ANON");
   const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
-  let currentUser = null, channel = null, toastTimer = null;
+  let currentUser = null, channel = null, toastTimer = null, availableDemoPoints = 0;
 
   function message(id, text, isError=false) { const el=$(id); el.textContent=tr(text); el.style.color=isError?"#ffaaaa":""; }
   function toast(text) { const el=$("toast"); el.textContent=text; el.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add("hidden"),6500); }
@@ -137,7 +137,7 @@ function applyLanguage(){
     if(balanceRes.error) throw balanceRes.error;
     const requests=requestsRes.data||[], ledger=ledgerRes.data||[];
     const reserved=requests.filter(x=>x.status==="pending").reduce((n,x)=>n+Number(x.amount),0);
-    $("balanceValue").textContent=fmt(Number(balanceRes.data.amount)-reserved);
+    availableDemoPoints=Number(balanceRes.data.amount)-reserved;\n    $("balanceValue").textContent=fmt(availableDemoPoints);
     $("reservedValue").textContent="Зарезервовано в заявках: "+fmt(reserved)+" балів";
     const myRequests=$("myRequests"); myRequests.replaceChildren();
     if(!requests.length)myRequests.append(el("div","status","Поки немає заявок."));
@@ -222,7 +222,10 @@ function applyLanguage(){
   $("requestBtn").onclick=async()=>{
     const amount=Number($("requestAmount").value);
     if(!Number.isSafeInteger(amount)||amount<1||amount>1000000){message("requestStatus","Введи ціле число від 1 до 1 000 000.",true);return;}
+    if(amount>availableDemoPoints){message("requestStatus","Недостатньо доступних демобалів. Зменш суму заявки.",true);return;}
+    $("requestBtn").disabled=true;
     const {error}=await supabase.rpc("create_demo_request",{p_amount:amount});
+    $("requestBtn").disabled=false;
     if(error){message("requestStatus",error.message,true);return;}
     $("requestAmount").value="";message("requestStatus","Заявку створено. Це лише операція з демобалами.");
     await loadAccount();
