@@ -56,6 +56,9 @@
       <div id="signedOut" class="status">Увійди через Steam, щоб переглянути особистий баланс.</div>
       <div id="accountContent" class="hidden">
         <div class="balance"><div class="coin">₵</div><div><small>ДОСТУПНО</small><div class="amount"><span id="balanceValue">0</span> <span>балів</span></div><div class="status" id="reservedValue">Зарезервовано в заявках: 0</div></div></div>
+        <h3>Telegram username</h3>
+        <div class="row"><label class="field" style="flex:2">Мій Telegram username<input id="editTelegramUsername" type="text" minlength="5" maxlength="33" autocomplete="off" placeholder="@username"></label><button class="btn secondary" id="saveTelegramBtn" type="button">Зберегти</button></div>
+        <div id="telegramStatus" class="status" aria-live="polite"></div>
         <h3>Нова заявка на списання демобалів</h3>
         <p class="muted">Це лише внутрішня демонстраційна операція. Вона не переводить гроші або предмети.</p>
         <div class="row"><label class="field" style="flex:2">Кількість балів<input id="requestAmount" type="number" min="1" max="1000000" step="1" placeholder="Наприклад, 100"></label><button class="btn" id="requestBtn">Створити заявку</button></div>
@@ -176,6 +179,7 @@ function applyLanguage(){
     $("steamForm").classList.toggle("hidden",signed);
 
     $("signOutBtn").classList.toggle("hidden",!signed);
+    if(signed) $("editTelegramUsername").value=currentUser.user_metadata?.telegram_username ? "@"+String(currentUser.user_metadata.telegram_username).replace(/^@/,"") : "";
     $("userLabel").textContent=signed?("Steam · "+(currentUser.user_metadata?.steam_id||"акаунт")+(currentUser.app_metadata?.role==="admin"?" · ADMIN":"")):"";
     $("authToggle").classList.toggle("hidden",signed);
     $("headerSignOut").classList.toggle("hidden",!signed);
@@ -202,6 +206,17 @@ function applyLanguage(){
     message("authStatus","Перенаправляємо на офіційний Steam…");
     $("steamSubmit").disabled=true;
   });
+  $("saveTelegramBtn").onclick=async()=>{
+    const username=$("editTelegramUsername").value.trim().replace(/^@/,"");
+    if(!/^[A-Za-z0-9_]{5,32}$/.test(username)){message("telegramStatus","Вкажи username з 5–32 латинських літер, цифр або _.",true);return;}
+    $("saveTelegramBtn").disabled=true;
+    const {data,error}=await supabase.auth.updateUser({data:{telegram_username:username}});
+    $("saveTelegramBtn").disabled=false;
+    if(error){message("telegramStatus","Не вдалося зберегти: "+error.message,true);return;}
+    currentUser=data.user;
+    $("editTelegramUsername").value="@"+username;
+    message("telegramStatus","Telegram username збережено.");
+  };
   $("signOutBtn").onclick=async()=>{await supabase.auth.signOut();};
   $("headerSignOut").onclick=async()=>{await supabase.auth.signOut();};
   $("requestBtn").onclick=async()=>{
