@@ -111,7 +111,7 @@ async function findOrCreateSteamUser(steamId, telegramUsername) {
       })
     });
   }
-  if (/^\\d{17}$/.test(ADMIN_STEAM_ID) && steamId === ADMIN_STEAM_ID) {
+  if (/^\d{17}$/.test(ADMIN_STEAM_ID) && steamId === ADMIN_STEAM_ID) {
     user = await adminRequest("/auth/v1/admin/users/" + encodeURIComponent(user.id), {
       method: "PUT",
       body: JSON.stringify({ app_metadata: { ...(user.app_metadata || {}), role: "admin" } })
@@ -132,7 +132,7 @@ const server = http.createServer(async (req, res) => {
     const pathname = url.pathname;
 
     if (pathname === "/health") {
-      return send(res, 200, JSON.stringify({ ok: true, service: "labincoins", adminSteamConfigured: /^\\d{17}$/.test(ADMIN_STEAM_ID) }), { "content-type": "application/json; charset=utf-8" });
+      return send(res, 200, JSON.stringify({ ok: true, service: "labincoins", adminSteamConfigured: /^\d{17}$/.test(ADMIN_STEAM_ID) }), { "content-type": "application/json; charset=utf-8" });
     }
 
     if (pathname === "/auth/steam/start" && req.method === "POST") {
