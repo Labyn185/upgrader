@@ -31,6 +31,7 @@
   <div class="top-right">
     <span id="userLabel" class="status"></span>
     <button class="btn secondary hidden" id="adminToggle">Адмін</button>
+    <button class="btn secondary hidden" id="headerSignOut">Вийти</button>
     <button class="btn" id="authToggle">Увійти</button>
   </div>
 </header>
@@ -157,6 +158,7 @@
     $("signOutBtn").classList.toggle("hidden",!signed);
     $("userLabel").textContent=signed?(currentUser.email||"Акаунт"):"";
     $("authToggle").classList.toggle("hidden",signed);
+    $("headerSignOut").classList.toggle("hidden",!signed);
     $("adminToggle").classList.toggle("hidden",!signed || currentUser.app_metadata?.role!=="admin");
     $("authCard").classList.toggle("hidden",signed);
     $("adminCard").classList.toggle("hidden",!signed || currentUser.app_metadata?.role!=="admin");
@@ -181,6 +183,7 @@
     if(mode==="signup"&&!result.data.session)message("authStatus","Перевір пошту для підтвердження акаунта.");
   });
   $("signOutBtn").onclick=async()=>{await supabase.auth.signOut();};
+  $("headerSignOut").onclick=async()=>{await supabase.auth.signOut();};
   $("requestBtn").onclick=async()=>{
     const amount=Number($("requestAmount").value);
     if(!Number.isSafeInteger(amount)||amount<1||amount>1000000){message("requestStatus","Введи ціле число від 1 до 1 000 000.",true);return;}
