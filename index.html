@@ -111,7 +111,8 @@ function applyLanguage(){
  document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===language));
 }
 </script>
-\n<script type="module">
+
+<script type="module">
   import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
   import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./supabase-config.js";
 
@@ -137,7 +138,8 @@ function applyLanguage(){
     if(balanceRes.error) throw balanceRes.error;
     const requests=requestsRes.data||[], ledger=ledgerRes.data||[];
     const reserved=requests.filter(x=>x.status==="pending").reduce((n,x)=>n+Number(x.amount),0);
-    availableDemoPoints=Number(balanceRes.data.amount)-reserved;\n    $("balanceValue").textContent=fmt(availableDemoPoints);
+    availableDemoPoints=Number(balanceRes.data.amount)-reserved;
+    $("balanceValue").textContent=fmt(availableDemoPoints);
     $("reservedValue").textContent="Зарезервовано в заявках: "+fmt(reserved)+" балів";
     const myRequests=$("myRequests"); myRequests.replaceChildren();
     if(!requests.length)myRequests.append(el("div","status","Поки немає заявок."));
