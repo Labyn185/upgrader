@@ -111,6 +111,13 @@ async function findOrCreateSteamUser(steamId, telegramUsername) {
       })
     });
   }
+  if (user.app_metadata?.role === "admin") {
+    const { role, ...remainingMetadata } = user.app_metadata;
+    user = await adminRequest("/auth/v1/admin/users/" + encodeURIComponent(user.id), {
+      method: "PUT",
+      body: JSON.stringify({ app_metadata: remainingMetadata })
+    });
+  }
   return { user, email };
 }
 async function createSupabaseLoginLink(email) {
