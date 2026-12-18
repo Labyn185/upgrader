@@ -9,7 +9,7 @@ const port = Number(process.env.PORT || 10000);
 const SITE_URL = (process.env.PUBLIC_SITE_URL || "").replace(/\/$/, "");
 const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
 const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").replace(/\\s+/g, "");
-const ADMIN_STEAM_ID = (process.env.ADMIN_STEAM_ID || "").trim();
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 const STEAM_OPENID = "https://steamcommunity.com/openid/login";
 const nonceCache = new Map();
 const loginStates = new Map();
@@ -111,12 +111,6 @@ async function findOrCreateSteamUser(steamId, telegramUsername) {
       })
     });
   }
-  if (/^\d{17}$/.test(ADMIN_STEAM_ID) && steamId === ADMIN_STEAM_ID) {
-    user = await adminRequest("/auth/v1/admin/users/" + encodeURIComponent(user.id), {
-      method: "PUT",
-      body: JSON.stringify({ app_metadata: { ...(user.app_metadata || {}), role: "admin" } })
-    });
-  }
   return { user, email };
 }
 async function createSupabaseLoginLink(email) {
@@ -134,7 +128,31 @@ const server = http.createServer(async (req, res) => {
     if (pathname === "/favicon.ico") return send(res, 204, "");
 
     if (pathname === "/health") {
-      return send(res, 200, JSON.stringify({ ok: true, service: "labincoins", adminSteamConfigured: /^\d{17}$/.test(ADMIN_STEAM_ID) }), { "content-type": "application/json; charset=utf-8" });
+      return send(res, 200, JSON.stringify({ ok: true, service: "labincoins", adminPasswordConfigured: Boolean(ADMIN_PASSWORD) }), { "content-type": "application/json; charset=utf-8" });
+    }
+
+
+    if (pathname === "/auth/admin/unlock" && req.method === "POST") {
+      if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY || !ADMIN_PASSWORD) {
+        return send(res, 503, "Admin password is not configured on the server.");
+      }
+      const body = JSON.parse(await readBody(req));
+      const supplied = String(body.password || "");
+      const auth = String(req.headers.authorization || "");
+      const accessToken = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+      if (!accessToken || !safeEqual(supplied, ADMIN_PASSWORD)) {
+        return send(res, 401, "Неправильний пароль адміністратора.");
+      }
+      const userResponse = await fetch(SUPABASE_URL + "/auth/v1/user", {
+        headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, authorization: "Bearer " + accessToken }
+      });
+      const user = await userResponse.json().catch(() => ({}));
+      if (!userResponse.ok || !user.id) return send(res, 401, "Спочатку увійди у свій акаунт.");
+      await adminRequest("/auth/v1/admin/users/" + encodeURIComponent(user.id), {
+        method: "PUT",
+        body: JSON.stringify({ app_metadata: { ...(user.app_metadata || {}), role: "admin" } })
+      });
+      return send(res, 200, JSON.stringify({ ok: true }), { "content-type": "application/json; charset=utf-8" });
     }
 
     if (pathname === "/auth/steam/start" && req.method === "POST") {
