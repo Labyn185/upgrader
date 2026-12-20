@@ -204,6 +204,7 @@ document.querySelectorAll(".lang-btn").forEach(btn=>btn.addEventListener("click"
  language=btn.dataset.lang==="ru"?"ru":"en";
  localStorage.setItem("labincoins-language",language);
  applyLanguage();
+  location.reload();
 }));
 applyLanguage();
 </script>
@@ -253,7 +254,7 @@ applyLanguage();
     const reserved=requests.filter(x=>x.status==="pending").reduce((n,x)=>n+Number(x.amount),0);
     availableDemoPoints=Number(balanceRes.data.amount)-reserved;
     $("balanceValue").textContent=fmt(availableDemoPoints);
-    $("reservedValue").textContent="Зарезервовано в заявках: "+fmt(reserved)+" "+coinUnit();
+    $("reservedValue").textContent=(language==="ru"?"Зарезервировано в заявках: ":"Reserved in requests: ")+fmt(reserved)+" "+coinUnit();
     const myRequests=$("myRequests"); myRequests.replaceChildren();
     if(!requests.length)myRequests.append(el("div","status","Поки немає заявок."));
     requests.forEach(r=>myRequests.append(item(fmt(r.amount)+" "+coinUnit(),new Date(r.created_at).toLocaleString(language==="en"?"en-US":language==="ru"?"ru-RU":"uk-UA"),r.status)));
@@ -355,7 +356,7 @@ applyLanguage();
     if(currentUser.app_metadata?.role==="admin"){
       try{await loadAdmin();}catch(e){message("adminStatus",e.message,true);}
       channel=supabase.channel("admin-demo-requests")
-        .on("postgres_changes",{event:"INSERT",schema:"public",table:"demo_requests"},payload=>{toast("Нова заявка на списання: "+fmt(payload.new.amount)+" "+coinUnit());loadAdmin();})
+        .on("postgres_changes",{event:"INSERT",schema:"public",table:"demo_requests"},payload=>{toast((language==="ru"?"Новая заявка на списание: ":"New deduction request: ")+fmt(payload.new.amount)+" "+coinUnit());loadAdmin();})
         .on("postgres_changes",{event:"INSERT",schema:"public",table:"demo_topup_requests"},payload=>{toast("Нова заявка на додавання: "+fmt(payload.new.amount));loadAdmin();})
         .subscribe();
     }
