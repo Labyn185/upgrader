@@ -261,17 +261,22 @@ applyLanguage();
     $("steamForm").classList.toggle("hidden",signed);
 
     $("signOutBtn").classList.toggle("hidden",!signed);
+    let telegramProfile=null;
     if(signed) {
-      let telegram=currentUser.user_metadata?.telegram_username||"";
       const {data:profile,error:profileError}=await supabase.from("demo_profiles").select("telegram_username").eq("user_id",currentUser.id).maybeSingle();
       if(profileError) console.warn("Telegram profile lookup failed:",profileError.message);
-      if(!telegram && profile?.telegram_username) telegram=profile.telegram_username;
+      telegramProfile=profile;
+      // The saved database profile is canonical. Auth metadata can contain a
+      // username typed during a later Steam login and must not overwrite it.
+      const telegram=profile?.telegram_username || currentUser.user_metadata?.telegram_username || "";
       $("editTelegramUsername").value=telegram?"@"+String(telegram).replace(/^@/,""):"";
     }
-    if(signed && $("editTelegramUsername").value){
+    // Only initialize a profile from auth metadata when no profile exists yet.
+    // Existing profiles must not be rebound on every login.
+    if(signed && !telegramProfile?.telegram_username && $("editTelegramUsername").value){
       const savedName=String($("editTelegramUsername").value).replace(/^@/,"").toLowerCase();
       const {error:syncError}=await supabase.rpc("set_demo_telegram_username",{p_username:savedName});
-      if(syncError) message("telegramStatus","Не вдалося прив'язати Telegram username: "+syncError.message,true);
+      if(syncError) message("telegramStatus","Цей Telegram username вже прив'язаний до іншого акаунта. Увійди через свій попередній Steam-акаунт або вкажи інший username.",true);
     }
     $("userLabel").textContent=signed?("Steam · "+(currentUser.user_metadata?.steam_id||"акаунт")+(currentUser.app_metadata?.role==="admin"?" · ADMIN":"")):"";
     $("authToggle").classList.toggle("hidden",signed);
