@@ -63,6 +63,11 @@
         <p class="muted">Це лише внутрішня демонстраційна операція. Вона не переводить гроші або предмети.</p>
         <div class="row"><label class="field" style="flex:2">Кількість балів<input id="requestAmount" type="number" min="1" max="1000000" step="1" placeholder="Наприклад, 100"></label><button class="btn" id="requestBtn">Створити заявку</button></div>
         <div id="requestStatus" class="status" aria-live="polite"></div>
+        <h3>Заявка на додавання демобалів</h3>
+        <p class="muted">Вкажи кількість тестових балів. Адміністратор перегляне заявку; баланс зміниться лише після схвалення.</p>
+        <div class="row"><label class="field" style="flex:2">Кількість демобалів<input id="topupAmount" type="number" min="1" max="1000000" step="1" placeholder="Наприклад, 500"></label><button class="btn" id="topupRequestBtn" type="button">Запросити додавання</button></div>
+        <div id="topupRequestStatus" class="status" aria-live="polite"></div>
+        <h3>Мої заявки на додавання</h3><div id="myTopupRequests" class="list"><div class="status">Поки немає заявок.</div></div>
         <h3>Мої заявки</h3><div id="myRequests" class="list"><div class="status">Поки немає заявок.</div></div>
         <h3>Історія балів</h3><div id="myLedger" class="list"><div class="status">Поки немає операцій.</div></div>
       </div>
@@ -88,6 +93,7 @@
     <small>ADMIN CONTROL CENTER</small><h2>Панель адміністратора</h2>
     <p class="muted">Доступ захищено окремим паролем адміністратора. Усі дії з демобалами записуються в історію.</p>
     <h3>Нові заявки</h3><div id="adminRequests" class="list"><div class="status">Завантаження…</div></div>
+    <h3>Заявки на додавання демобалів</h3><div id="adminTopupRequests" class="list"><div class="status">Завантаження…</div></div>
     <h3>Нарахувати або списати демобали</h3>
     <div class="row">
       <label class="field">ID акаунта<input id="targetUser" placeholder="UUID користувача"></label>
@@ -108,6 +114,20 @@ const translations={
 ru:{"Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Личный кабинет, история операций и управление тестовыми баллами. Все баллы демонстрационные и не имеют денежной стоимости.","Увійди через Steam, щоб переглянути особистий баланс.":"Войди через Steam, чтобы посмотреть баланс.","Це лише внутрішня демонстраційна операція. Вона не переводить гроші або предмети.":"Это только внутренняя демонстрационная операция. Она не переводит деньги или предметы.","Ми ніколи не просимо пароль Steam. Авторизація відбувається лише на офіційному сайті Steam.":"Мы никогда не просим пароль Steam. Авторизация происходит только на официальном сайте Steam.","Вхід до панелі доступний тільки Steam-акаунту з роллю admin у Supabase. Усі дії з балами записуються в історію.":"Панель доступна только Steam-аккаунту с ролью admin в Supabase. Все операции с баллами записываются в историю.","Цей сайт не продає й не обмінює предмети, не приймає платежі та не підтримує грошове виведення. Баланси й заявки зберігаються на сервері після підключення бази даних.":"Сайт не продаёт и не обменивает предметы, не принимает платежи и не поддерживает вывод денег. Балансы и заявки хранятся на сервере после подключения базы данных.","Демонстраційний проєкт. Не пов’язаний із Valve або Steam.":"Демонстрационный проект. Не связан с Valve или Steam.","Увійти":"Войти","Вийти":"Выйти","Адмін":"Админ","Твій акаунт.":"Твой аккаунт.","Твій баланс.":"Твой баланс.","Відкрити кабінет ↓":"Открыть кабинет ↓","ОСОБИСТИЙ КАБІНЕТ":"ЛИЧНЫЙ КАБИНЕТ","Мій баланс":"Мой баланс","ДОСТУПНО":"ДОСТУПНО","балів":"баллов","Нова заявка на списання демобалів":"Новая заявка на списание демобаллов","Кількість балів":"Количество баллов","Створити заявку":"Создать заявку","Мої заявки":"Мои заявки","Історія балів":"История баллов","Поки немає заявок.":"Пока нет заявок.","Поки немає операцій.":"Пока нет операций.","Увійти через Steam":"Войти через Steam","Твій Telegram username":"Твой Telegram username","Продовжити через Steam":"Продолжить через Steam","Панель адміністратора":"Панель администратора","Нові заявки":"Новые заявки","Завантаження…":"Загрузка…","Нарахувати або списати демобали":"Начислить или списать демобаллы","ID акаунта":"ID аккаунта","Зміна балансу (+ / −)":"Изменение баланса (+ / −)","Коментар":"Комментарий","Застосувати зміну":"Применить изменение","ПРО ПРОЄКТ":"О ПРОЕКТЕ","Тільки демобали":"Только демобаллы","Очікує":"Ожидает","Схвалено":"Одобрено","Відхилено":"Отклонено","Нових заявок немає.":"Новых заявок нет.","Схвалити списання":"Одобрить списание","Відхилити":"Отклонить","Заявку створено. Це лише операція з демобалами.":"Заявка создана. Это только операция с демобаллами.","Баланс демобалів оновлено.":"Баланс демобаллов обновлён.","Зарезервовано в заявках: 0":"Зарезервировано в заявках: 0","балів":"баллов","Telegram username":"Telegram username","Мій Telegram username":"Мой Telegram username","Зберегти":"Сохранить","Збережено":"Сохранено","Заявку оновлено.":"Заявка обновлена.","Обробка…":"Обработка…","Не вдалося завантажити дані: ":"Не удалось загрузить данные: ","Вкажи коректний Telegram username (5–32 символи).":"Укажи корректный Telegram username (5–32 символа).","Перенаправляємо на офіційний Steam…":"Перенаправляем на официальный Steam…","Вкажи username з 5–32 латинських літер, цифр або _.":"Укажи username из 5–32 латинских букв, цифр или _.","Не вдалося зберегти: ":"Не удалось сохранить: ","Telegram username збережено.":"Telegram username сохранён.","Введи ціле число від 1 до 1 000 000.":"Введи целое число от 1 до 1 000 000.","Недостатньо доступних демобалів. Зменш суму заявки.":"Недостаточно доступных демобаллов. Уменьши сумму заявки.","Акаунт: ":"Аккаунт: ","Заявку оновлено.":"Заявка обновлена.","Перевір UUID та суму від -1 000 000 до 1 000 000 (не нуль).":"Проверь UUID и сумму от -1 000 000 до 1 000 000 (не ноль).","Зарезервовано в заявках: ":"Зарезервировано в заявках: ","Steam · акаунт":"Steam · аккаунт","Вийти з акаунта":"Выйти из аккаунта","Увійти через Steam":"Войти через Steam","Панель адміністратора":"Панель администратора","Нові заявки":"Новые заявки","Нарахувати або списати демобали":"Начислить или списать демобаллы","ID акаунта":"ID аккаунта","Зміна балансу (+ / −)":"Изменение баланса (+ / −)","Коментар":"Комментарий","Застосувати зміну":"Применить изменение","Мій Telegram username":"Мой Telegram username","ДОСТУПНО":"ДОСТУПНО","Заявка на списання демобалів":"Заявка на списание демобаллов","ПРО ПРОЄКТ":"О ПРОЕКТЕ","Тільки демобали":"Только демобаллы","LABINCOINS · STEAM ACCOUNT":"LABINCOINS · STEAM ACCOUNT","STEAM · БЕЗПЕЧНИЙ ВХІД":"STEAM · БЕЗОПАСНЫЙ ВХОД","ADMIN CONTROL CENTER":"ПАНЕЛЬ АДМИНИСТРАТОРА","Мій баланс":"Мой баланс","ДОСТУПНО":"ДОСТУПНО"},
 en:{"Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Account dashboard, activity history, and demo-point management. All points are for demonstration only and have no cash value.","Увійди через Steam, щоб переглянути особистий баланс.":"Sign in with Steam to view your balance.","Це лише внутрішня демонстраційна операція. Вона не переводить гроші або предмети.":"This is an internal demo operation only. It does not transfer money or items.","Ми ніколи не просимо пароль Steam. Авторизація відбувається лише на офіційному сайті Steam.":"We never ask for your Steam password. Authentication takes place only on the official Steam website.","Вхід до панелі доступний тільки Steam-акаунту з роллю admin у Supabase. Усі дії з балами записуються в історію.":"Only Steam accounts with the admin role in Supabase can access this panel. All point operations are recorded.","Цей сайт не продає й не обмінює предмети, не приймає платежі та не підтримує грошове виведення. Баланси й заявки зберігаються на сервері після підключення бази даних.":"This site does not sell or trade items, accept payments, or support cash withdrawals. Balances and requests are stored on the server when the database is connected.","Демонстраційний проєкт. Не пов’язаний із Valve або Steam.":"Demo project. Not affiliated with Valve or Steam.","Увійти":"Sign in","Вийти":"Sign out","Адмін":"Admin","Твій акаунт.":"Your account.","Твій баланс.":"Your balance.","Відкрити кабінет ↓":"Open account ↓","ОСОБИСТИЙ КАБІНЕТ":"ACCOUNT","Мій баланс":"My balance","ДОСТУПНО":"AVAILABLE","балів":"points","Нова заявка на списання демобалів":"New demo-point deduction request","Кількість балів":"Points amount","Створити заявку":"Create request","Мої заявки":"My requests","Історія балів":"Points history","Поки немає заявок.":"No requests yet.","Поки немає операцій.":"No activity yet.","Увійти через Steam":"Sign in with Steam","Твій Telegram username":"Your Telegram username","Продовжити через Steam":"Continue with Steam","Панель адміністратора":"Admin panel","Нові заявки":"New requests","Завантаження…":"Loading…","Нарахувати або списати демобали":"Add or deduct demo points","ID акаунта":"Account ID","Зміна балансу (+ / −)":"Balance adjustment (+ / −)","Коментар":"Note","Застосувати зміну":"Apply change","ПРО ПРОЄКТ":"ABOUT","Тільки демобали":"Demo points only","Очікує":"Pending","Схвалено":"Approved","Відхилено":"Rejected","Нових заявок немає.":"No new requests.","Схвалити списання":"Approve deduction","Відхилити":"Reject","Заявку створено. Це лише операція з демобалами.":"Request created. Demo points only.","Баланс демобалів оновлено.":"Demo-point balance updated.","Зарезервовано в заявках: 0":"Reserved in requests: 0","балів":"points","Telegram username":"Telegram username","Мій Telegram username":"My Telegram username","Зберегти":"Save","Збережено":"Saved","Заявку оновлено.":"Request updated.","Обробка…":"Processing…","Не вдалося завантажити дані: ":"Could not load data: ","Вкажи коректний Telegram username (5–32 символи).":"Enter a valid Telegram username (5–32 characters).","Перенаправляємо на офіційний Steam…":"Redirecting to official Steam…","Вкажи username з 5–32 латинських літер, цифр або _.":"Enter a username with 5–32 Latin letters, numbers, or underscores.","Не вдалося зберегти: ":"Could not save: ","Telegram username збережено.":"Telegram username saved.","Введи ціле число від 1 до 1 000 000.":"Enter a whole number from 1 to 1,000,000.","Недостатньо доступних демобалів. Зменш суму заявки.":"Not enough available demo points. Reduce the request amount.","Акаунт: ":"Account: ","Перевір UUID та суму від -1 000 000 до 1 000 000 (не нуль).":"Check the UUID and enter an amount from -1,000,000 to 1,000,000 (not zero).","Зарезервовано в заявках: ":"Reserved in requests: ","Steam · акаунт":"Steam · account","Вийти з акаунта":"Sign out","Увійти через Steam":"Sign in with Steam","Панель адміністратора":"Admin panel","Нові заявки":"New requests","Нарахувати або списати демобали":"Add or deduct demo points","ID акаунта":"Account ID","Зміна балансу (+ / −)":"Balance adjustment (+ / −)","Коментар":"Note","Застосувати зміну":"Apply change","Мій Telegram username":"My Telegram username","ДОСТУПНО":"AVAILABLE","Заявка на списання демобалів":"Demo-point deduction request","ПРО ПРОЄКТ":"ABOUT THE PROJECT","Тільки демобали":"Demo points only","LABINCOINS · STEAM ACCOUNT":"LABINCOINS · STEAM ACCOUNT","STEAM · БЕЗПЕЧНИЙ ВХІД":"STEAM · SECURE SIGN-IN","ADMIN CONTROL CENTER":"ADMIN CONTROL CENTER","Мій баланс":"My balance","ДОСТУПНО":"AVAILABLE"}
 };
+Object.assign(translations.ru,{
+"Заявка на додавання демобалів":"Заявка на добавление демобаллов",
+"Вкажи кількість тестових балів. Адміністратор перегляне заявку; баланс зміниться лише після схвалення.":"Укажи количество тестовых баллов. Администратор рассмотрит заявку; баланс изменится только после одобрения.",
+"Кількість демобалів":"Количество демобаллов","Запросити додавання":"Запросить начисление","Мої заявки на додавання":"Мои заявки на начисление",
+"Заявки на додавання демобалів":"Заявки на начисление демобаллов","Схвалити додавання":"Одобрить начисление",
+"Заявку на додавання створено. Баланс зміниться після схвалення.":"Заявка на начисление создана. Баланс изменится после одобрения."
+});
+Object.assign(translations.en,{
+"Заявка на додавання демобалів":"Request demo-point top-up",
+"Вкажи кількість тестових балів. Адміністратор перегляне заявку; баланс зміниться лише після схвалення.":"Enter the number of demo points. An administrator will review the request; your balance changes only after approval.",
+"Кількість демобалів":"Demo-point amount","Запросити додавання":"Request top-up","Мої заявки на додавання":"My top-up requests",
+"Заявки на додавання демобалів":"Demo-point top-up requests","Схвалити додавання":"Approve top-up",
+"Заявку на додавання створено. Баланс зміниться після схвалення.":"Top-up request submitted. Your balance changes after approval."
+});
 const savedLanguage=localStorage.getItem("labincoins-language");
 let language=(savedLanguage==="ru"||savedLanguage==="en")?savedLanguage:"en";
 function tr(value){return translations[language]?.[value]||value;}
@@ -144,13 +164,15 @@ applyLanguage();
 
   async function loadAccount() {
     if(!currentUser)return;
-    const [balanceRes, requestsRes, ledgerRes] = await Promise.all([
+    const [balanceRes, requestsRes, ledgerRes, topupsRes] = await Promise.all([
       supabase.from("demo_balances").select("amount").eq("user_id",currentUser.id).single(),
       supabase.from("demo_requests").select("id,amount,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20),
-      supabase.from("demo_ledger").select("delta,note,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20)
+      supabase.from("demo_ledger").select("delta,note,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20),
+      supabase.from("demo_topup_requests").select("id,amount,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20)
     ]);
     if(balanceRes.error) throw balanceRes.error;
-    const requests=requestsRes.data||[], ledger=ledgerRes.data||[];
+    if(topupsRes.error) throw topupsRes.error;
+    const requests=requestsRes.data||[], ledger=ledgerRes.data||[], topups=topupsRes.data||[];
     const reserved=requests.filter(x=>x.status==="pending").reduce((n,x)=>n+Number(x.amount),0);
     availableDemoPoints=Number(balanceRes.data.amount)-reserved;
     $("balanceValue").textContent=fmt(availableDemoPoints);
@@ -161,11 +183,17 @@ applyLanguage();
     const myLedger=$("myLedger"); myLedger.replaceChildren();
     if(!ledger.length)myLedger.append(el("div","status","Поки немає операцій."));
     ledger.forEach(x=>myLedger.append(item((x.delta>0?"+":"")+fmt(x.delta)+" балів",new Date(x.created_at).toLocaleString("uk-UA")+(x.note?" · "+x.note:""))));
+    const topupList=$("myTopupRequests");topupList.replaceChildren();
+    if(!topups.length)topupList.append(el("div","status","Поки немає заявок."));
+    topups.forEach(r=>topupList.append(item("+"+fmt(r.amount)+" демобалів",new Date(r.created_at).toLocaleString(language==="en"?"en-US":"ru-RU"),r.status)));
   }
 
   async function loadAdmin() {
-    const {data,error}=await supabase.from("demo_requests").select("id,user_id,amount,status,created_at").order("created_at",{ascending:false}).limit(100);
-    if(error)throw error;
+    const [{data,error},{data:topups, error:topupError}]=await Promise.all([
+      supabase.from("demo_requests").select("id,user_id,amount,status,created_at").order("created_at",{ascending:false}).limit(100),
+      supabase.from("demo_topup_requests").select("id,user_id,amount,status,created_at").order("created_at",{ascending:false}).limit(100)
+    ]);
+    if(error)throw error;if(topupError)throw topupError;
     const list=$("adminRequests");list.replaceChildren();
     if(!data.length)list.append(el("div","status","Нових заявок немає."));
     data.forEach(r=>{
@@ -178,11 +206,30 @@ applyLanguage();
       }
       list.append(box);
     });
+    const topupList=$("adminTopupRequests");topupList.replaceChildren();
+    if(!topups.length)topupList.append(el("div","status","Нових заявок немає."));
+    topups.forEach(r=>{
+      const box=item("+"+fmt(r.amount)+" демобалів","Акаунт: "+r.user_id+" · "+new Date(r.created_at).toLocaleString("uk-UA"),r.status);
+      if(r.status==="pending"){
+        const actions=el("div","row");
+        const approve=el("button","btn","Схвалити додавання");approve.type="button";approve.onclick=()=>reviewTopupRequest(r.id,"approved");
+        const reject=el("button","btn secondary","Відхилити");reject.type="button";reject.onclick=()=>reviewTopupRequest(r.id,"rejected");
+        actions.append(approve,reject);box.append(actions);
+      }
+      topupList.append(box);
+    });
   }
 
   async function reviewRequest(id, decision) {
     message("adminStatus","Обробка…");
     const {error}=await supabase.rpc("admin_review_demo_request",{p_request_id:id,p_decision:decision});
+    if(error){message("adminStatus",error.message,true);return;}
+    message("adminStatus","Заявку оновлено.");await loadAdmin();await loadAccount();
+  }
+
+  async function reviewTopupRequest(id, decision) {
+    message("adminStatus","Обробка…");
+    const {error}=await supabase.rpc("admin_review_demo_topup_request",{p_request_id:id,p_decision:decision});
     if(error){message("adminStatus",error.message,true);return;}
     message("adminStatus","Заявку оновлено.");await loadAdmin();await loadAccount();
   }
@@ -209,7 +256,10 @@ applyLanguage();
     try{await loadAccount();}catch(e){message("authStatus","Не вдалося завантажити дані: "+e.message,true);}
     if(currentUser.app_metadata?.role==="admin"){
       try{await loadAdmin();}catch(e){message("adminStatus",e.message,true);}
-      channel=supabase.channel("admin-demo-requests").on("postgres_changes",{event:"INSERT",schema:"public",table:"demo_requests"},payload=>{toast("Нова заявка: "+fmt(payload.new.amount)+" демобалів");loadAdmin();}).subscribe();
+      channel=supabase.channel("admin-demo-requests")
+        .on("postgres_changes",{event:"INSERT",schema:"public",table:"demo_requests"},payload=>{toast("Нова заявка на списання: "+fmt(payload.new.amount));loadAdmin();})
+        .on("postgres_changes",{event:"INSERT",schema:"public",table:"demo_topup_requests"},payload=>{toast("Нова заявка на додавання: "+fmt(payload.new.amount));loadAdmin();})
+        .subscribe();
     }
   }
 
@@ -263,6 +313,16 @@ applyLanguage();
     $("requestBtn").disabled=false;
     if(error){message("requestStatus",error.message,true);return;}
     $("requestAmount").value="";message("requestStatus","Заявку створено. Це лише операція з демобалами.");
+    await loadAccount();
+  };
+  $("topupRequestBtn").onclick=async()=>{
+    const amount=Number($("topupAmount").value);
+    if(!Number.isSafeInteger(amount)||amount<1||amount>1000000){message("topupRequestStatus","Введи ціле число від 1 до 1 000 000.",true);return;}
+    $("topupRequestBtn").disabled=true;
+    const {error}=await supabase.rpc("create_demo_topup_request",{p_amount:amount});
+    $("topupRequestBtn").disabled=false;
+    if(error){message("topupRequestStatus",error.message,true);return;}
+    $("topupAmount").value="";message("topupRequestStatus","Заявку на додавання створено. Баланс зміниться після схвалення.");
     await loadAccount();
   };
   $("adjustBtn").onclick=async()=>{
