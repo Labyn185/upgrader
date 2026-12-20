@@ -128,11 +128,49 @@ Object.assign(translations.en,{
 "Заявки на додавання демобалів":"Demo-point top-up requests","Схвалити додавання":"Approve top-up",
 "Заявку на додавання створено. Баланс зміниться після схвалення.":"Top-up request submitted. Your balance changes after approval."
 });
+Object.assign(translations.ru,{
+ "LABINCOINS — демо-баланс":"LABINCOINS — Coins",
+ "Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Личный кабинет, история операций и управление баллами. Баллы не имеют денежной стоимости.",
+ "Це лише внутрішня демонстраційна операція. Вона не переводить гроші або предмети.":"Это внутренняя операция с баллами сайта. Она не переводит деньги или предметы.",
+ "Нова заявка на списання демобалів":"Новая заявка на списание Coins",
+ "Заявка на додавання демобалів":"Заявка на начисление Coins",
+ "Кількість демобалів":"Количество Coins",
+ "ПРО ПРОЄКТ":"О ПРОЕКТЕ",
+ "Тільки демобали":"Только Coins",
+ "Заявки на додавання демобалів":"Заявки на начисление Coins",
+ "Нарахувати або списати демобали":"Начислить или списать Coins",
+ "Заявка на списання демобалів":"Заявка на списание Coins",
+ "Заявку створено. Це лише операція з демобалами.":"Заявка создана. Это внутренняя операция с Coins.",
+ "Баланс демобалів оновлено.":"Баланс Coins обновлён.",
+ "Недостатньо доступних демобалів. Зменш суму заявки.":"Недостаточно доступных Coins. Уменьши сумму заявки.",
+ "Усі дії з демобалами записуються в історію.":"Все операции с Coins записываются в историю.",
+ "Твій акаунт.":"Твой аккаунт.",
+ "Твій баланс.":"Твой баланс."
+});
+Object.assign(translations.en,{
+ "LABINCOINS — демо-баланс":"LABINCOINS — Coins",
+ "Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Account dashboard, activity history, and Coins balance. Coins have no cash value.",
+ "Це лише внутрішня демонстраційна операція. Вона не переводить гроші або предмети.":"This is an internal site-points operation. It does not transfer money or items.",
+ "Нова заявка на списання демобалів":"New Coins deduction request",
+ "Заявка на додавання демобалів":"Coins top-up request",
+ "Кількість демобалів":"Coins amount",
+ "ПРО ПРОЄКТ":"ABOUT THE PROJECT",
+ "Тільки демобали":"Coins only",
+ "Заявки на додавання демобалів":"Coins top-up requests",
+ "Нарахувати або списати демобали":"Add or deduct Coins",
+ "Заявка на списання демобалів":"Coins deduction request",
+ "Заявку створено. Це лише операція з демобалами.":"Request created. This is an internal Coins operation.",
+ "Баланс демобалів оновлено.":"Coins balance updated.",
+ "Недостатньо доступних демобалів. Зменш суму заявки.":"Not enough available Coins. Reduce the request amount.",
+ "Усі дії з демобалами записуються в історію.":"All Coins operations are recorded in the activity history.",
+ "Твій акаунт.":"Your account.",
+ "Твій баланс.":"Your balance."
+});
 const savedLanguage=localStorage.getItem("labincoins-language");
 let language=(savedLanguage==="ru"||savedLanguage==="en")?savedLanguage:"en";
 function tr(value){return translations[language]?.[value]||value;}
 function applyLanguage(){
- document.documentElement.lang=language==="ua"?"uk":language;
+ document.documentElement.lang=language;\n  document.title=language==="ru"?"LABINCOINS — Coins":"LABINCOINS — Coins";
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
  while((node=walker.nextNode())){if(node.parentElement?.closest("script,style"))continue;if(node.__sourceText===undefined)node.__sourceText=node.nodeValue;const raw=node.__sourceText,trim=raw.trim();if(trim)node.nodeValue=raw.replace(trim,tr(trim));}
  document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(n=>{if(n.dataset.sourcePlaceholder===undefined)n.dataset.sourcePlaceholder=n.placeholder;n.placeholder=tr(n.dataset.sourcePlaceholder);});
@@ -153,7 +191,7 @@ applyLanguage();
   const $ = (id) => document.getElementById(id);
   const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT") && SUPABASE_ANON_KEY.length > 30 && !SUPABASE_ANON_KEY.includes("YOUR_ANON");
   const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
-  let currentUser = null, channel = null, toastTimer = null, availableDemoPoints = 0;
+  let currentUser = null, channel = null, toastTimer = null, availableDemoPoints = 0;\n  const coinUnit=()=>language==="ru"?"Coins":"Coins";
 
   function message(id, text, isError=false) { const el=$(id); el.textContent=tr(text); el.style.color=isError?"#ffaaaa":""; }
   function toast(text) { const el=$("toast"); el.textContent=text; el.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add("hidden"),6500); }
@@ -190,16 +228,16 @@ applyLanguage();
     const reserved=requests.filter(x=>x.status==="pending").reduce((n,x)=>n+Number(x.amount),0);
     availableDemoPoints=Number(balanceRes.data.amount)-reserved;
     $("balanceValue").textContent=fmt(availableDemoPoints);
-    $("reservedValue").textContent="Зарезервовано в заявках: "+fmt(reserved)+" балів";
+    $("reservedValue").textContent="Зарезервовано в заявках: "+fmt(reserved)+" "+coinUnit();
     const myRequests=$("myRequests"); myRequests.replaceChildren();
     if(!requests.length)myRequests.append(el("div","status","Поки немає заявок."));
-    requests.forEach(r=>myRequests.append(item(fmt(r.amount)+" балів",new Date(r.created_at).toLocaleString(language==="en"?"en-US":language==="ru"?"ru-RU":"uk-UA"),r.status)));
+    requests.forEach(r=>myRequests.append(item(fmt(r.amount)+" "+coinUnit(),new Date(r.created_at).toLocaleString(language==="en"?"en-US":language==="ru"?"ru-RU":"uk-UA"),r.status)));
     const myLedger=$("myLedger"); myLedger.replaceChildren();
     if(!ledger.length)myLedger.append(el("div","status","Поки немає операцій."));
-    ledger.forEach(x=>myLedger.append(item((x.delta>0?"+":"")+fmt(x.delta)+" балів",new Date(x.created_at).toLocaleString("uk-UA")+(x.note?" · "+x.note:""))));
+    ledger.forEach(x=>myLedger.append(item((x.delta>0?"+":"")+fmt(x.delta)+" "+coinUnit(),new Date(x.created_at).toLocaleString("uk-UA")+(x.note?" · "+x.note:""))));
     const topupList=$("myTopupRequests");topupList.replaceChildren();
     if(!topups.length)topupList.append(el("div","status","Поки немає заявок."));
-    topups.forEach(r=>topupList.append(item("+"+fmt(r.amount)+" демобалів",new Date(r.created_at).toLocaleString(language==="en"?"en-US":"ru-RU"),r.status)));
+    topups.forEach(r=>topupList.append(item("+"+fmt(r.amount)+" "+coinUnit(),new Date(r.created_at).toLocaleString(language==="en"?"en-US":"ru-RU"),r.status)));
   }
 
   async function loadAdmin() {
@@ -216,7 +254,7 @@ applyLanguage();
     const list=$("adminRequests");list.replaceChildren();
     if(!data.length)list.append(el("div","status","Нових заявок немає."));
     data.forEach(r=>{
-      const box=item(fmt(r.amount)+" демобалів", telegramFor(r.user_id)+" · "+new Date(r.created_at).toLocaleString("uk-UA"),r.status);
+      const box=item(fmt(r.amount)+" "+coinUnit(), telegramFor(r.user_id)+" · "+new Date(r.created_at).toLocaleString("uk-UA"),r.status);
       if(r.status==="pending"){
         const actions=el("div","row");
         const approve=el("button","btn","Схвалити списання");approve.type="button";approve.onclick=()=>reviewRequest(r.id,"approved");
@@ -228,7 +266,7 @@ applyLanguage();
     const topupList=$("adminTopupRequests");topupList.replaceChildren();
     if(!topups.length)topupList.append(el("div","status","Нових заявок немає."));
     topups.forEach(r=>{
-      const box=item("+"+fmt(r.amount)+" демобалів",telegramFor(r.user_id)+" · "+new Date(r.created_at).toLocaleString("uk-UA"),r.status);
+      const box=item("+"+fmt(r.amount)+" "+coinUnit(),telegramFor(r.user_id)+" · "+new Date(r.created_at).toLocaleString("uk-UA"),r.status);
       if(r.status==="pending"){
         const actions=el("div","row");
         const approve=el("button","btn","Схвалити додавання");approve.type="button";approve.onclick=()=>reviewTopupRequest(r.id,"approved");
@@ -292,7 +330,7 @@ applyLanguage();
     if(currentUser.app_metadata?.role==="admin"){
       try{await loadAdmin();}catch(e){message("adminStatus",e.message,true);}
       channel=supabase.channel("admin-demo-requests")
-        .on("postgres_changes",{event:"INSERT",schema:"public",table:"demo_requests"},payload=>{toast("Нова заявка на списання: "+fmt(payload.new.amount));loadAdmin();})
+        .on("postgres_changes",{event:"INSERT",schema:"public",table:"demo_requests"},payload=>{toast("Нова заявка на списання: "+fmt(payload.new.amount)+" "+coinUnit());loadAdmin();})
         .on("postgres_changes",{event:"INSERT",schema:"public",table:"demo_topup_requests"},payload=>{toast("Нова заявка на додавання: "+fmt(payload.new.amount));loadAdmin();})
         .subscribe();
     }
