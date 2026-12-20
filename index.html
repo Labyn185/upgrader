@@ -328,7 +328,7 @@ applyLanguage();
   const $ = (id) => document.getElementById(id);
   const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT") && SUPABASE_ANON_KEY.length > 30 && !SUPABASE_ANON_KEY.includes("YOUR_ANON");
   const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
-  let currentUser = null, channel = null, toastTimer = null, availableDemoPoints = 0;
+  let currentUser = null, channel = null, toastTimer = null, requestExpiryTimer = null, availableDemoPoints = 0;
   const coinUnit=()=>language==="ru"?"монет":"Coins";
 
   function message(id, text, isError=false) { const el=$(id); el.textContent=tr(text); el.style.color=isError?"#ffaaaa":""; }
@@ -337,6 +337,12 @@ applyLanguage();
   function statusName(s) { return tr(({pending:"Очікує",approved:"Схвалено",rejected:"Відхилено"})[s]||s); }
   function el(tag, cls, text) { const node=document.createElement(tag); if(cls)node.className=cls; if(text!==undefined)node.textContent=tr(text); return node; }
   function item(title, detail, status) { const box=el("div","item"); const head=el("div"); head.append(el("strong","",title)); if(status)head.append(el("span","pill "+status," "+statusName(status))); box.append(head,el("div","status",detail)); return box; }
+  function scheduleRequestExpiry(rows) {
+    clearTimeout(requestExpiryTimer);
+    const expiries=(rows||[]).filter(r=>r.status!=="pending"&&r.reviewed_at).map(r=>new Date(r.reviewed_at).getTime()+30*60*1000).filter(t=>t>Date.now());
+    if(!expiries.length)return;
+    requestExpiryTimer=setTimeout(async()=>{try{await loadAccount();if(currentUser?.app_metadata?.role==="admin")await loadAdmin();}catch(e){console.error("Could not refresh expired requests",e);}},Math.max(1000,Math.min(...expiries)-Date.now()+250));
+  }
 
   async function ensureTelegramUsernameSaved() {
     const username=String($("editTelegramUsername").value||"").trim().replace(/^@/,"").toLowerCase();
@@ -358,12 +364,13 @@ applyLanguage();
       supabase.from("demo_balances").select("amount").eq("user_id",currentUser.id).single(),
       supabase.from("demo_requests").select("id,amount,status,created_at,reviewed_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20),
       supabase.from("demo_ledger").select("delta,note,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20),
-      supabase.from("demo_topup_requests").select("id,amount,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20)
+      supabase.from("demo_topup_requests").select("id,amount,status,created_at,reviewed_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20)
     ]);
     if(balanceRes.error) throw balanceRes.error;
     if(topupsRes.error) throw topupsRes.error;
     const visibleRequests=rows=>(rows||[]).filter(r=>r.status==="pending"||(r.reviewed_at&&Date.now()-new Date(r.reviewed_at).getTime()<30*60*1000));
     const requests=visibleRequests(requestsRes.data), ledger=ledgerRes.data||[], topups=visibleRequests(topupsRes.data);
+    scheduleRequestExpiry([...(requestsRes.data||[]),...(topupsRes.data||[])]);
     const reserved=requests.filter(x=>x.status==="pending").reduce((n,x)=>n+Number(x.amount),0);
     availableDemoPoints=Number(balanceRes.data.amount)-reserved;
     $("balanceValue").textContent=fmt(availableDemoPoints);
@@ -387,6 +394,7 @@ applyLanguage();
     if(error)throw error;if(topupError)throw topupError;
     const visibleRequests=rows=>(rows||[]).filter(r=>r.status==="pending"||(r.reviewed_at&&Date.now()-new Date(r.reviewed_at).getTime()<30*60*1000));
     const visibleDeductions=visibleRequests(data), visibleTopups=visibleRequests(topups);
+    scheduleRequestExpiry([...(data||[]),...(topups||[])]);
     const userIds=[...new Set([...visibleDeductions,...visibleTopups].map(r=>r.user_id))];
     const profileRes=userIds.length?await supabase.from("demo_profiles").select("user_id,telegram_username").in("user_id",userIds):{data:[],error:null};
     if(profileRes.error)throw profileRes.error;
