@@ -232,7 +232,8 @@ applyLanguage();
     }catch(error){$("adminLoginStatus").textContent=error.message;}
     finally{$("adminUnlockBtn").disabled=false;}
   };
-\n  $("authToggle").onclick=()=>{$("authCard").scrollIntoView({behavior:"smooth"});};
+
+  $("authToggle").onclick=()=>{$("authCard").scrollIntoView({behavior:"smooth"});};
   $("steamForm").addEventListener("submit",e=>{
     const telegram=$("telegramUsername").value.trim().replace(/^@/,"");
     if(!/^[A-Za-z0-9_]{5,32}$/.test(telegram)){e.preventDefault();message("authStatus","Вкажи коректний Telegram username (5–32 символи).",true);return;}
