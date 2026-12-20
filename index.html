@@ -337,6 +337,13 @@ applyLanguage();
   function statusName(s) { return tr(({pending:"Очікує",approved:"Схвалено",rejected:"Відхилено"})[s]||s); }
   function el(tag, cls, text) { const node=document.createElement(tag); if(cls)node.className=cls; if(text!==undefined)node.textContent=tr(text); return node; }
   function item(title, detail, status) { const box=el("div","item"); const head=el("div"); head.append(el("strong","",title)); if(status)head.append(el("span","pill "+status," "+statusName(status))); box.append(head,el("div","status",detail)); return box; }
+  let requestExpiryTimer=null;
+  function scheduleRequestExpiry(rows) {
+    clearTimeout(requestExpiryTimer);
+    const expiries=(rows||[]).filter(r=>r.status!=="pending"&&r.reviewed_at).map(r=>new Date(r.reviewed_at).getTime()+30*60*1000).filter(t=>t>Date.now());
+    if(!expiries.length)return;
+    requestExpiryTimer=setTimeout(async()=>{try{await loadAdmin();}catch(e){console.error("Could not refresh expired admin requests",e);}},Math.max(1000,Math.min(...expiries)-Date.now()+250));
+  }
 
   async function ensureTelegramUsernameSaved() {
     const username=String($("editTelegramUsername").value||"").trim().replace(/^@/,"").toLowerCase();
@@ -380,18 +387,21 @@ applyLanguage();
 
   async function loadAdmin() {
     const [{data,error},{data:topups, error:topupError}]=await Promise.all([
-      supabase.from("demo_requests").select("id,user_id,amount,status,created_at").order("created_at",{ascending:false}).limit(100),
-      supabase.from("demo_topup_requests").select("id,user_id,amount,status,created_at").order("created_at",{ascending:false}).limit(100)
+      supabase.from("demo_requests").select("id,user_id,amount,status,created_at,reviewed_at").order("created_at",{ascending:false}).limit(100),
+      supabase.from("demo_topup_requests").select("id,user_id,amount,status,created_at,reviewed_at").order("created_at",{ascending:false}).limit(100)
     ]);
     if(error)throw error;if(topupError)throw topupError;
-    const userIds=[...new Set([...(data||[]),...(topups||[])].map(r=>r.user_id))];
+    const visibleRequests=rows=>(rows||[]).filter(r=>r.status==="pending"||(r.reviewed_at&&Date.now()-new Date(r.reviewed_at).getTime()<30*60*1000));
+    const visibleDeductions=visibleRequests(data), visibleTopups=visibleRequests(topups);
+    scheduleRequestExpiry([...(data||[]),...(topups||[])]);
+    const userIds=[...new Set([...visibleDeductions,...visibleTopups].map(r=>r.user_id))];
     const profileRes=userIds.length?await supabase.from("demo_profiles").select("user_id,telegram_username").in("user_id",userIds):{data:[],error:null};
     if(profileRes.error)throw profileRes.error;
     const telegramByUser=new Map((profileRes.data||[]).map(p=>[p.user_id,p.telegram_username]));
     const telegramFor=(userId)=>{const name=telegramByUser.get(userId);return name?"@"+name:"Telegram не вказано";};
     const list=$("adminRequests");list.replaceChildren();
-    if(!data.length)list.append(el("div","status","Нових заявок немає."));
-    data.forEach(r=>{
+    if(!visibleDeductions.length)list.append(el("div","status","Нових заявок немає."));
+    visibleDeductions.forEach(r=>{
       const box=item(fmt(r.amount)+" "+coinUnit(), telegramFor(r.user_id)+" · "+new Date(r.created_at).toLocaleString("uk-UA"),r.status);
       if(r.status==="pending"){
         const actions=el("div","row");
@@ -402,8 +412,8 @@ applyLanguage();
       list.append(box);
     });
     const topupList=$("adminTopupRequests");topupList.replaceChildren();
-    if(!topups.length)topupList.append(el("div","status","Нових заявок немає."));
-    topups.forEach(r=>{
+    if(!visibleTopups.length)topupList.append(el("div","status","Нових заявок немає."));
+    visibleTopups.forEach(r=>{
       const box=item("+"+fmt(r.amount)+" "+coinUnit(),telegramFor(r.user_id)+" · "+new Date(r.created_at).toLocaleString("uk-UA"),r.status);
       if(r.status==="pending"){
         const actions=el("div","row");
