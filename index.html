@@ -193,7 +193,8 @@ const savedLanguage=localStorage.getItem("labincoins-language");
 let language=(savedLanguage==="ru"||savedLanguage==="en")?savedLanguage:"en";
 function tr(value){return translations[language]?.[value]||value;}
 function applyLanguage(){
- document.documentElement.lang=language;\n  document.title=language==="ru"?"LABINCOINS — Coins":"LABINCOINS — Coins";
+ document.documentElement.lang=language;
+  document.title="LABINCOINS — Coins";
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
  while((node=walker.nextNode())){if(node.parentElement?.closest("script,style"))continue;if(node.__sourceText===undefined)node.__sourceText=node.nodeValue;const raw=node.__sourceText,trim=raw.trim();if(trim)node.nodeValue=raw.replace(trim,tr(trim));}
  document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(n=>{if(n.dataset.sourcePlaceholder===undefined)n.dataset.sourcePlaceholder=n.placeholder;n.placeholder=tr(n.dataset.sourcePlaceholder);});
@@ -214,7 +215,8 @@ applyLanguage();
   const $ = (id) => document.getElementById(id);
   const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT") && SUPABASE_ANON_KEY.length > 30 && !SUPABASE_ANON_KEY.includes("YOUR_ANON");
   const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
-  let currentUser = null, channel = null, toastTimer = null, availableDemoPoints = 0;\n  const coinUnit=()=>language==="ru"?"Coins":"Coins";
+  let currentUser = null, channel = null, toastTimer = null, availableDemoPoints = 0;
+  const coinUnit=()=>language==="ru"?"монет":"Coins";
 
   function message(id, text, isError=false) { const el=$(id); el.textContent=tr(text); el.style.color=isError?"#ffaaaa":""; }
   function toast(text) { const el=$("toast"); el.textContent=text; el.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add("hidden"),6500); }
