@@ -96,7 +96,7 @@
     <h3>Заявки на додавання демобалів</h3><div id="adminTopupRequests" class="list"><div class="status">Завантаження…</div></div>
     <h3>Нарахувати або списати демобали</h3>
     <div class="row">
-      <label class="field">ID акаунта<input id="targetUser" placeholder="UUID користувача"></label>
+      <label class="field">Telegram username<input id="targetTelegram" placeholder="@username" autocomplete="off"></label>
       <label class="field">Зміна балансу (+ / −)<input id="deltaAmount" type="number" min="-1000000" max="1000000" step="1" placeholder="500 або -100"></label>
     </div>
     <label class="field">Коментар<input id="adminNote" maxlength="120" placeholder="Бонус за тестування"></label>
@@ -194,10 +194,15 @@ applyLanguage();
       supabase.from("demo_topup_requests").select("id,user_id,amount,status,created_at").order("created_at",{ascending:false}).limit(100)
     ]);
     if(error)throw error;if(topupError)throw topupError;
+    const userIds=[...new Set([...(data||[]),...(topups||[])].map(r=>r.user_id))];
+    const profileRes=userIds.length?await supabase.from("demo_profiles").select("user_id,telegram_username").in("user_id",userIds):{data:[],error:null};
+    if(profileRes.error)throw profileRes.error;
+    const telegramByUser=new Map((profileRes.data||[]).map(p=>[p.user_id,p.telegram_username]));
+    const telegramFor=(userId)=>{const name=telegramByUser.get(userId);return name?"@"+name:"Telegram не вказано";};
     const list=$("adminRequests");list.replaceChildren();
     if(!data.length)list.append(el("div","status","Нових заявок немає."));
     data.forEach(r=>{
-      const box=item(fmt(r.amount)+" демобалів", "Акаунт: "+r.user_id+" · "+new Date(r.created_at).toLocaleString("uk-UA"),r.status);
+      const box=item(fmt(r.amount)+" демобалів", telegramFor(r.user_id)+" · "+new Date(r.created_at).toLocaleString("uk-UA"),r.status);
       if(r.status==="pending"){
         const actions=el("div","row");
         const approve=el("button","btn","Схвалити списання");approve.type="button";approve.onclick=()=>reviewRequest(r.id,"approved");
@@ -209,7 +214,7 @@ applyLanguage();
     const topupList=$("adminTopupRequests");topupList.replaceChildren();
     if(!topups.length)topupList.append(el("div","status","Нових заявок немає."));
     topups.forEach(r=>{
-      const box=item("+"+fmt(r.amount)+" демобалів","Акаунт: "+r.user_id+" · "+new Date(r.created_at).toLocaleString("uk-UA"),r.status);
+      const box=item("+"+fmt(r.amount)+" демобалів",telegramFor(r.user_id)+" · "+new Date(r.created_at).toLocaleString("uk-UA"),r.status);
       if(r.status==="pending"){
         const actions=el("div","row");
         const approve=el("button","btn","Схвалити додавання");approve.type="button";approve.onclick=()=>reviewTopupRequest(r.id,"approved");
@@ -243,6 +248,11 @@ applyLanguage();
 
     $("signOutBtn").classList.toggle("hidden",!signed);
     if(signed) $("editTelegramUsername").value=currentUser.user_metadata?.telegram_username ? "@"+String(currentUser.user_metadata.telegram_username).replace(/^@/,"") : "";
+    if(signed && currentUser.user_metadata?.telegram_username){
+      const savedName=String(currentUser.user_metadata.telegram_username).replace(/^@/,"").toLowerCase();
+      const {error:syncError}=await supabase.rpc("set_demo_telegram_username",{p_username:savedName});
+      if(syncError) console.warn("Telegram profile sync failed:",syncError.message);
+    }
     $("userLabel").textContent=signed?("Steam · "+(currentUser.user_metadata?.steam_id||"акаунт")+(currentUser.app_metadata?.role==="admin"?" · ADMIN":"")):"";
     $("authToggle").classList.toggle("hidden",signed);
     $("headerSignOut").classList.toggle("hidden",!signed);
@@ -296,8 +306,10 @@ applyLanguage();
     if(!/^[A-Za-z0-9_]{5,32}$/.test(username)){message("telegramStatus","Вкажи username з 5–32 латинських літер, цифр або _.",true);return;}
     $("saveTelegramBtn").disabled=true;
     const {data,error}=await supabase.auth.updateUser({data:{telegram_username:username}});
+    if(error){$("saveTelegramBtn").disabled=false;message("telegramStatus","Не вдалося зберегти: "+error.message,true);return;}
+    const {error:profileError}=await supabase.rpc("set_demo_telegram_username",{p_username:username});
     $("saveTelegramBtn").disabled=false;
-    if(error){message("telegramStatus","Не вдалося зберегти: "+error.message,true);return;}
+    if(profileError){message("telegramStatus","Профіль оновився, але не вдалося зберегти Telegram для адмін-панелі: "+profileError.message,true);return;}
     currentUser=data.user;
     $("editTelegramUsername").value="@"+username;
     message("telegramStatus","Telegram username збережено.");
@@ -319,18 +331,26 @@ applyLanguage();
     const amount=Number($("topupAmount").value);
     if(!Number.isSafeInteger(amount)||amount<1||amount>1000000){message("topupRequestStatus","Введи ціле число від 1 до 1 000 000.",true);return;}
     $("topupRequestBtn").disabled=true;
-    const {error}=await supabase.rpc("create_demo_topup_request",{p_amount:amount});
-    $("topupRequestBtn").disabled=false;
-    if(error){message("topupRequestStatus",error.message,true);return;}
-    $("topupAmount").value="";message("topupRequestStatus","Заявку на додавання створено. Баланс зміниться після схвалення.");
-    await loadAccount();
+    message("topupRequestStatus","Надсилаємо заявку…");
+    try{
+      const {data,error}=await supabase.rpc("create_demo_topup_request",{p_amount:amount});
+      if(error)throw error;
+      if(!data)throw new Error("База даних не підтвердила створення заявки. Онови сторінку й спробуй ще раз.");
+      $("topupAmount").value="";message("topupRequestStatus","Заявку на додавання створено. Баланс зміниться після схвалення.");
+      await loadAccount();
+      if(currentUser?.app_metadata?.role==="admin")await loadAdmin();
+    }catch(error){message("topupRequestStatus","Не вдалося створити заявку: "+error.message,true);}
+    finally{$("topupRequestBtn").disabled=false;}
   };
   $("adjustBtn").onclick=async()=>{
-    const userId=$("targetUser").value.trim(),delta=Number($("deltaAmount").value),note=$("adminNote").value.trim();
-    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(userId)||!Number.isSafeInteger(delta)||delta===0||Math.abs(delta)>1000000){message("adminStatus","Перевір UUID та суму від -1 000 000 до 1 000 000 (не нуль).",true);return;}
-    const {error}=await supabase.rpc("admin_adjust_demo_balance",{p_user_id:userId,p_delta:delta,p_note:note});
+    const telegram=$("targetTelegram").value.trim().replace(/^@/,"").toLowerCase(),delta=Number($("deltaAmount").value),note=$("adminNote").value.trim();
+    if(!/^[a-z0-9_]{5,32}$/.test(telegram)||!Number.isSafeInteger(delta)||delta===0||Math.abs(delta)>1000000){message("adminStatus","Вкажи коректний Telegram username та суму від -1 000 000 до 1 000 000 (не нуль).",true);return;}
+    const {data:profile,error:lookupError}=await supabase.from("demo_profiles").select("user_id").eq("telegram_username",telegram).maybeSingle();
+    if(lookupError){message("adminStatus",lookupError.message,true);return;}
+    if(!profile){message("adminStatus","Користувача з таким Telegram username не знайдено. Попроси його зберегти username в акаунті.",true);return;}
+    const {error}=await supabase.rpc("admin_adjust_demo_balance",{p_user_id:profile.user_id,p_delta:delta,p_note:note});
     if(error){message("adminStatus",error.message,true);return;}
-    message("adminStatus","Баланс демобалів оновлено.");$("deltaAmount").value="";$("adminNote").value="";
+    message("adminStatus","Баланс демобалів оновлено.");$("targetTelegram").value="";$("deltaAmount").value="";$("adminNote").value="";
   };
   $("adminToggle").onclick=()=>$("adminCard").scrollIntoView({behavior:"smooth"});
   if(configured) {
