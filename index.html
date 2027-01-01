@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b0f">
+  <meta name="theme-color" content="#07090f">
   <title>LABINCOINS — Coins</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,287 +11,332 @@
   <style>
     :root{
       color-scheme:dark;
-      --bg:#090b0f;
-      --bg-2:#0d1017;
-      --panel:#131720;
-      --panel-2:#181d28;
-      --line:rgba(255,255,255,.085);
-      --text:#f5f7fa;
-      --muted:#95a0b0;
-      --accent:#ff6b1a;
-      --accent-2:#ff8c38;
-      --accent-soft:rgba(255,107,26,.14);
-      --accent-glow:rgba(255,107,26,.28);
-      --green:#4ade80;
+      --bg:#07090f;
+      --bg-2:#0b0f18;
+      --panel:#101521;
+      --panel-2:#161c2c;
+      --line:rgba(255,255,255,.08);
+      --text:#f4f6fb;
+      --muted:#919db1;
+      --gold:#f5a623;
+      --gold-2:#ffd166;
+      --gold-deep:#d97706;
+      --gold-soft:rgba(245,166,35,.13);
+      --gold-glow:rgba(245,166,35,.26);
+      --cyan:#38bdf8;
+      --cyan-soft:rgba(56,189,248,.12);
       --red:#ff8585;
     }
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
     body{
       margin:0;min-height:100vh;
       background:
-        radial-gradient(ellipse 60% 45% at 75% 18%,rgba(255,107,26,.14),transparent 65%),
-        radial-gradient(ellipse 45% 40% at 15% 12%,rgba(255,130,45,.07),transparent 60%),
-        linear-gradient(180deg,#090b0f 0%,#0c0f15 55%,#080a0e 100%);
+        radial-gradient(ellipse 55% 45% at 78% 16%,rgba(245,166,35,.12),transparent 65%),
+        radial-gradient(ellipse 50% 45% at 14% 20%,rgba(56,189,248,.075),transparent 62%),
+        linear-gradient(180deg,#07090f 0%,#0a0e17 55%,#06080d 100%);
       color:var(--text);
       font-family:Inter,Arial,sans-serif;
       letter-spacing:.005em;
       overflow-x:hidden;
     }
     body:before{
-      content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;
+      content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.2;
       background-image:
-        radial-gradient(rgba(255,255,255,.22) 1px,transparent 1px),
-        linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
-      background-size:64px 64px,48px 48px,48px 48px;
-      background-position:12px 18px,0 0,0 0;
-      mask-image:linear-gradient(to bottom,black,transparent 82%);
+        linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+      background-size:52px 52px;
+      mask-image:radial-gradient(ellipse 85% 75% at 50% 25%,black,transparent 85%);
     }
 
     /* Header */
     .top{
-      height:74px;
+      height:76px;
       padding:0 max(5%,calc((100% - 1220px)/2));
       display:flex;align-items:center;justify-content:space-between;gap:16px;
       border-bottom:1px solid var(--line);
       position:sticky;top:0;
-      background:rgba(9,11,15,.84);
+      background:rgba(7,9,15,.82);
       backdrop-filter:blur(18px);
       z-index:10;
     }
-    .top-left{display:flex;align-items:center;gap:26px;min-width:0}
     .logo{
-      display:inline-flex;align-items:center;gap:9px;
-      font-size:19px;font-weight:900;letter-spacing:.05em;
+      display:inline-flex;align-items:center;gap:10px;
+      font-size:19px;font-weight:900;letter-spacing:.06em;
       color:#fff;text-decoration:none;white-space:nowrap;
     }
-    .logo-mark{
-      width:30px;height:30px;border-radius:8px;
-      display:grid;place-items:center;
-      background:linear-gradient(135deg,var(--accent-2),#e85207);
-      color:#fff;font-size:16px;font-weight:900;
-      box-shadow:0 4px 16px var(--accent-glow);
+    .logo-hex{
+      width:34px;height:34px;flex:none;display:grid;place-items:center;
+      filter:drop-shadow(0 4px 12px var(--gold-glow));
     }
-    .logo b{color:var(--accent-2)}
-    .nav-links{display:flex;align-items:center;gap:6px}
+    .logo b{
+      background:linear-gradient(135deg,var(--gold-2),var(--gold));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .nav-capsule{
+      display:flex;align-items:center;gap:4px;
+      padding:4px;border-radius:12px;
+      background:rgba(16,21,33,.85);
+      border:1px solid var(--line);
+    }
     .nav-link{
-      padding:9px 14px;border-radius:10px;
-      color:#c3ccd8;font-size:12px;font-weight:700;
+      padding:8px 15px;border-radius:9px;
+      color:#aeb9cc;font-size:12px;font-weight:700;
       text-decoration:none;white-space:nowrap;
-      transition:color .18s,background .18s;
+      transition:color .18s,background .18s,box-shadow .18s;
     }
     .nav-link:hover{color:#fff;background:rgba(255,255,255,.05)}
     .nav-link.active{
-      background:linear-gradient(135deg,var(--accent-2),var(--accent));
-      color:#140a04;font-weight:800;
-      box-shadow:0 4px 18px var(--accent-glow);
+      background:linear-gradient(135deg,var(--gold-2),var(--gold));
+      color:#160f03;font-weight:800;
+      box-shadow:0 3px 14px var(--gold-glow);
     }
     .top-right{display:flex;gap:10px;align-items:center}
 
     /* Buttons */
     .btn{
       border:0;border-radius:10px;min-height:42px;padding:11px 18px;
-      background:linear-gradient(135deg,var(--accent-2),var(--accent));
-      color:#160a03;font-size:12px;font-weight:800;cursor:pointer;
-      box-shadow:0 6px 20px rgba(255,107,26,.22);
+      background:linear-gradient(135deg,var(--gold-2),var(--gold));
+      color:#171002;font-size:12px;font-weight:800;cursor:pointer;
+      box-shadow:0 6px 20px rgba(245,166,35,.22);
       transition:transform .18s,filter .18s,box-shadow .18s;
       display:inline-flex;align-items:center;justify-content:center;gap:8px;
       text-decoration:none;
     }
-    .btn:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 10px 26px rgba(255,107,26,.3)}
+    .btn:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 10px 26px rgba(245,166,35,.3)}
     .btn:active{transform:translateY(0)}
     .btn.secondary{
-      background:#1b202b;color:#eef2f7;
-      border:1px solid rgba(255,255,255,.11);box-shadow:none;
+      background:#151b29;color:#eef2f7;
+      border:1px solid rgba(255,255,255,.1);box-shadow:none;
     }
-    .btn.secondary:hover{background:#232a38;border-color:rgba(255,107,26,.45)}
+    .btn.secondary:hover{background:#1c2436;border-color:rgba(245,166,35,.45)}
     .btn.danger{background:#472b30;color:#ffd9d9;box-shadow:none}
     .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 
-    .language-switch{display:flex;gap:4px;align-items:center;background:#131720;padding:3px;border-radius:9px;border:1px solid var(--line)}
+    .language-switch{display:flex;gap:3px;align-items:center;background:#101521;padding:3px;border-radius:9px;border:1px solid var(--line)}
     .lang-btn{
-      background:transparent;color:#98a4b3;border:0;border-radius:6px;
+      background:transparent;color:#8e9ab0;border:0;border-radius:6px;
       padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer;
       transition:background .15s,color .15s;
     }
-    .lang-btn.active{background:var(--accent);color:#140a04}
+    .lang-btn.active{background:rgba(245,166,35,.18);color:var(--gold-2);border:1px solid rgba(245,166,35,.35)}
 
-    /* Hero Showcase (POPSKIN-style 2-column layout) */
+    /* Hero Showcase */
     .hero{
       max-width:1220px;margin:0 auto;
-      padding:46px 5% 62px;
+      padding:48px 5% 68px;
     }
     .hero-grid{
       display:grid;
-      grid-template-columns:minmax(0,1.04fr) minmax(300px,.96fr);
-      gap:34px;align-items:center;
+      grid-template-columns:minmax(0,1.02fr) minmax(300px,.98fr);
+      gap:38px;align-items:center;
     }
     .eyebrow,small{
-      color:var(--accent-2);font-size:10px;letter-spacing:.18em;font-weight:800;text-transform:uppercase;
+      color:var(--gold-2);font-size:10px;letter-spacing:.18em;font-weight:800;text-transform:uppercase;
     }
     .hero-badge{
       display:inline-flex;align-items:center;gap:9px;
-      padding:7px 13px;border-radius:999px;
-      background:rgba(255,107,26,.1);
-      border:1px solid rgba(255,107,26,.28);
+      padding:7px 14px;border-radius:999px;
+      background:rgba(245,166,35,.09);
+      border:1px solid rgba(245,166,35,.26);
       margin-bottom:16px;
     }
     .hero-badge:before{
       content:"";width:7px;height:7px;border-radius:50%;
-      background:var(--accent-2);box-shadow:0 0 12px var(--accent);
+      background:var(--gold-2);box-shadow:0 0 12px var(--gold);
     }
     .hero-title{
-      font-size:clamp(30px,4vw,44px);line-height:1.06;letter-spacing:-.04em;
-      margin:0 0 10px;font-weight:900;
+      font-size:clamp(32px,4.2vw,48px);line-height:1.04;letter-spacing:-.045em;
+      margin:0 0 12px;font-weight:900;
     }
-    .hero-title em{font-style:normal;color:var(--accent-2)}
-    .hero-sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 22px;max-width:520px}
+    .hero-title em{
+      font-style:normal;
+      background:linear-gradient(135deg,var(--gold-2),var(--gold));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .hero-sub{color:var(--muted);font-size:13px;line-height:1.75;margin:0 0 24px;max-width:520px}
 
-    /* POPSKIN Calculator Card */
-    .calc-card{
-      background:linear-gradient(155deg,rgba(23,28,39,.97),rgba(15,18,26,.98));
+    /* Original Quick Operation Console */
+    .console-card{
+      background:linear-gradient(155deg,rgba(20,26,40,.96),rgba(12,16,26,.98));
       border:1px solid rgba(255,255,255,.09);
       border-radius:20px;padding:24px;
-      box-shadow:0 26px 70px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.04);
+      box-shadow:0 26px 70px rgba(0,0,0,.46),inset 0 1px rgba(255,255,255,.045);
       position:relative;overflow:hidden;
     }
-    .calc-card:before{
+    .console-card:before{
       content:"";position:absolute;top:0;left:0;right:0;height:2px;
-      background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.85;
+      background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent);opacity:.75;
     }
-    .step-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-    .step-num{
-      width:22px;height:22px;border-radius:50%;
-      display:grid;place-items:center;
-      background:var(--accent-soft);border:1px solid rgba(255,107,26,.45);
-      color:var(--accent-2);font-size:11px;font-weight:900;flex:none;
+    .seg-tabs{
+      display:grid;grid-template-columns:1fr 1fr;gap:6px;
+      padding:5px;border-radius:12px;
+      background:#090c14;border:1px solid rgba(255,255,255,.07);
+      margin-bottom:18px;
     }
-    .step-title{font-size:14px;font-weight:800;color:#fff}
-    .step-desc{font-size:11px;color:var(--muted);margin:0 0 12px 32px}
-
+    .seg-btn{
+      border:0;border-radius:9px;padding:11px 12px;
+      background:transparent;color:#93a0b4;font-size:12px;font-weight:700;
+      cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+      transition:background .18s,color .18s,box-shadow .18s;
+    }
+    .seg-btn:hover{color:#fff}
+    .seg-btn.active{
+      background:linear-gradient(135deg,rgba(245,166,35,.2),rgba(245,166,35,.08));
+      color:var(--gold-2);
+      border:1px solid rgba(245,166,35,.38);
+      box-shadow:0 4px 16px rgba(245,166,35,.12);
+    }
+    .console-label{
+      display:flex;justify-content:space-between;align-items:center;
+      font-size:11px;font-weight:700;color:#b8c2d4;margin-bottom:9px;
+    }
+    .console-label span:last-child{color:var(--muted);font-weight:600}
     .amount-box{
       display:flex;align-items:center;gap:10px;
-      background:#0b0e14;border:1px solid rgba(255,255,255,.11);
-      border-radius:12px;padding:8px 12px;
+      background:#080b12;border:1px solid rgba(255,255,255,.1);
+      border-radius:13px;padding:8px 13px;
       transition:border-color .18s,box-shadow .18s;
     }
     .amount-box:focus-within{
-      border-color:rgba(255,107,26,.8);
-      box-shadow:0 0 0 3px rgba(255,107,26,.14);
+      border-color:rgba(245,166,35,.75);
+      box-shadow:0 0 0 3px rgba(245,166,35,.14);
     }
     .amount-box input{
       flex:1;min-width:0;border:0;background:transparent;
-      color:#fff;font:800 22px/1.2 Inter,sans-serif;outline:none;padding:6px 4px;
+      color:#fff;font:800 24px/1.2 Inter,sans-serif;outline:none;padding:6px 4px;
     }
     .unit-pill{
-      padding:8px 12px;border-radius:8px;
-      background:#191f2c;border:1px solid rgba(255,255,255,.09);
-      color:#e6ecf5;font-size:11px;font-weight:800;white-space:nowrap;
+      padding:8px 12px;border-radius:9px;
+      background:var(--gold-soft);border:1px solid rgba(245,166,35,.3);
+      color:var(--gold-2);font-size:11px;font-weight:800;white-space:nowrap;
     }
-    .preset-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 18px}
+    .preset-row{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 18px}
     .preset-btn{
-      padding:6px 11px;border-radius:8px;
-      background:#141923;border:1px solid rgba(255,255,255,.08);
-      color:#b8c2d0;font-size:11px;font-weight:700;cursor:pointer;
+      padding:7px 12px;border-radius:8px;
+      background:#0f1420;border:1px solid rgba(255,255,255,.08);
+      color:#aeb8ca;font-size:11px;font-weight:700;cursor:pointer;
       transition:border-color .15s,color .15s,background .15s;
     }
-    .preset-btn:hover{border-color:rgba(255,107,26,.55);color:#fff}
-    .preset-btn.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)}
+    .preset-btn:hover{border-color:rgba(245,166,35,.5);color:#fff}
+    .preset-btn.active{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-2)}
 
-    .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-    .mode-card{
-      text-align:left;padding:14px;border-radius:13px;cursor:pointer;
-      background:#10141d;border:1px solid rgba(255,255,255,.085);
-      color:var(--text);transition:border-color .18s,background .18s,box-shadow .18s;
+    .preview-strip{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+      padding:13px;border-radius:12px;
+      background:rgba(8,11,18,.78);border:1px solid rgba(255,255,255,.07);
+      margin-bottom:16px;
     }
-    .mode-card:hover{border-color:rgba(255,107,26,.4)}
-    .mode-card.active{
-      background:linear-gradient(145deg,rgba(255,107,26,.14),rgba(19,23,32,.96));
-      border-color:var(--accent);
-      box-shadow:0 0 0 1px rgba(255,107,26,.35),0 10px 26px rgba(255,107,26,.12);
-    }
-    .mode-tag{font-size:10px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;margin-bottom:6px}
-    .mode-card.active .mode-tag{color:var(--accent-2)}
-    .mode-val{font-size:19px;font-weight:900;letter-spacing:-.02em;margin-bottom:4px}
-    .mode-sub{font-size:10px;color:#8e99aa}
+    .preview-cell span{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}
+    .preview-cell strong{font-size:13px;color:#fff;font-weight:800}
+    .preview-cell.highlight strong{color:var(--gold-2)}
 
-    .summary-rows{
-      border-top:1px solid rgba(255,255,255,.075);
-      padding-top:13px;margin-bottom:16px;display:grid;gap:8px;
-    }
-    .summary-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
-    .summary-row strong{color:#fff;font-weight:700}
-    .summary-total{font-size:13px;color:#e5ebf3}
-    .summary-total strong{font-size:20px;font-weight:900;color:var(--accent-2)}
-
-    /* Right Column: Cyber Robot & Live Monitor Showcase */
-    .visual-stage{
+    /* Right Column: Original Cyber Vault Card & Telemetry Showcase */
+    .vault-stage{
       position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
-      min-height:420px;padding:18px 8px;
+      min-height:420px;padding:24px 12px;
     }
-    .visual-glow{
-      position:absolute;width:340px;height:340px;border-radius:50%;
-      background:radial-gradient(circle,rgba(255,107,26,.24),rgba(255,107,26,.04) 55%,transparent 75%);
-      filter:blur(12px);z-index:0;pointer-events:none;
+    .vault-aura{
+      position:absolute;width:360px;height:360px;border-radius:50%;
+      background:
+        radial-gradient(circle at 35% 35%,rgba(245,166,35,.22),transparent 58%),
+        radial-gradient(circle at 70% 70%,rgba(56,189,248,.16),transparent 60%);
+      filter:blur(22px);z-index:0;pointer-events:none;
     }
-    .robot-wrap{
-      position:relative;z-index:1;width:100%;max-width:440px;
-      display:flex;flex-direction:column;align-items:center;
+    .vault-orbit{
+      position:relative;z-index:1;width:100%;max-width:430px;
+      display:flex;flex-direction:column;align-items:center;gap:14px;
     }
-    .robot-svg{
-      width:240px;height:auto;margin-bottom:-36px;z-index:1;
-      filter:drop-shadow(0 18px 34px rgba(0,0,0,.65));
+    .vault-backplate{
+      position:relative;width:100%;
+      border-radius:24px;padding:26px;
+      background:
+        radial-gradient(ellipse at 100% 0%,rgba(245,166,35,.16),transparent 52%),
+        radial-gradient(ellipse at 0% 100%,rgba(56,189,248,.12),transparent 52%),
+        linear-gradient(145deg,#171e30,#0d111c 72%);
+      border:1px solid rgba(245,166,35,.34);
+      box-shadow:
+        0 30px 75px rgba(0,0,0,.62),
+        0 0 42px rgba(245,166,35,.12),
+        inset 0 1px rgba(255,255,255,.12);
+      transform:perspective(900px) rotateY(-4deg) rotateX(2deg);
+      transition:transform .35s ease,box-shadow .35s ease;
     }
-    .monitor-frame{
-      position:relative;z-index:2;width:100%;max-width:390px;
-      background:linear-gradient(155deg,#181d28,#0d1017);
-      border:2px solid rgba(255,107,26,.55);
-      border-radius:18px;padding:20px 22px;
-      box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 36px rgba(255,107,26,.16),inset 0 1px rgba(255,255,255,.08);
+    .vault-backplate:hover{
+      transform:perspective(900px) rotateY(0deg) rotateX(0deg);
+      box-shadow:0 34px 80px rgba(0,0,0,.68),0 0 50px rgba(245,166,35,.18),inset 0 1px rgba(255,255,255,.15);
     }
-    .monitor-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-    .monitor-brand{
-      padding:4px 9px;border-radius:6px;
-      background:var(--accent-soft);border:1px solid rgba(255,107,26,.38);
-      color:var(--accent-2);font-size:10px;font-weight:900;letter-spacing:.1em;
+    .vault-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+    .vault-chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 11px;border-radius:8px;
+      background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.34);
+      color:var(--gold-2);font-size:10px;font-weight:900;letter-spacing:.12em;
     }
-    .monitor-dots{display:flex;gap:5px}
-    .monitor-dots span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18)}
-    .monitor-dots span:first-child{background:var(--accent-2);box-shadow:0 0 8px var(--accent)}
-    .monitor-label{font-size:11px;font-weight:800;letter-spacing:.14em;color:#a5b0c0;text-transform:uppercase}
-    .monitor-amount{
-      font-size:clamp(30px,4vw,40px);font-weight:900;letter-spacing:-.04em;
-      color:#fff;margin:6px 0 8px;
-      text-shadow:0 0 28px rgba(255,107,26,.25);
+    .vault-status{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:5px 10px;border-radius:999px;
+      background:var(--cyan-soft);border:1px solid rgba(56,189,248,.28);
+      color:#7dd3fc;font-size:10px;font-weight:700;
     }
-    .monitor-amount span{color:var(--accent-2)}
-    .monitor-foot{
-      display:flex;justify-content:space-between;align-items:center;
-      font-size:11px;font-weight:700;color:#8c98a8;
-      padding-top:10px;border-top:1px solid rgba(255,255,255,.07);
+    .vault-status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+
+    .vault-center{
+      display:flex;align-items:center;justify-content:space-between;gap:18px;
+      margin-bottom:22px;
     }
-    .monitor-stand{
-      width:110px;height:14px;background:linear-gradient(180deg,#252c3b,#12161f);
-      border-radius:0 0 10px 10px;border:1px solid rgba(255,255,255,.08);border-top:0;
+    .vault-readout small{display:block;color:#98a5ba;margin-bottom:6px}
+    .vault-amount{
+      font-size:clamp(32px,4.2vw,44px);font-weight:900;letter-spacing:-.045em;
+      color:#fff;line-height:1.02;
     }
-    .monitor-base{
-      width:210px;height:8px;background:linear-gradient(90deg,transparent,#2c3445,transparent);
-      border-radius:999px;margin-top:2px;
+    .vault-amount span{
+      background:linear-gradient(135deg,var(--gold-2),var(--gold));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
     }
+    .vault-sub{font-size:11px;color:#9aa7bc;margin-top:8px;font-weight:600}
+
+    .crest-svg{
+      width:96px;height:96px;flex:none;
+      filter:drop-shadow(0 10px 22px rgba(245,166,35,.26));
+    }
+
+    .vault-meter{
+      height:6px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:14px;
+    }
+    .vault-meter-fill{
+      height:100%;width:68%;border-radius:999px;
+      background:linear-gradient(90deg,var(--gold),var(--gold-2),var(--cyan));
+      transition:width .3s ease;
+    }
+    .vault-foot{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      font-size:11px;color:#8c99ae;font-weight:700;
+    }
+
+    .feature-pills{
+      width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+    }
+    .f-pill{
+      padding:11px 12px;border-radius:13px;
+      background:rgba(16,21,33,.86);border:1px solid var(--line);
+      text-align:left;
+    }
+    .f-pill strong{display:block;font-size:12px;color:#fff;margin-bottom:2px}
+    .f-pill span{font-size:10px;color:var(--muted)}
 
     /* Sections & Account Cards */
     .section{
       padding:64px max(5%,calc((100% - 1220px)/2));
-      background:rgba(13,16,23,.78);
+      background:rgba(11,15,24,.78);
       border-top:1px solid var(--line);
     }
     .grid{max-width:1220px;margin:0 auto;display:grid;gap:22px;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);align-items:start}
     .card{
       padding:clamp(20px,3vw,30px);border-radius:18px;
-      background:linear-gradient(145deg,rgba(22,27,37,.96),rgba(14,17,24,.98));
+      background:linear-gradient(145deg,rgba(20,26,39,.96),rgba(12,16,25,.98));
       border:1px solid var(--line);
-      box-shadow:0 22px 65px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035);
+      box-shadow:0 22px 65px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.035);
     }
     h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em;margin:10px 0 16px}
     h3{font-size:15px;letter-spacing:-.015em;margin:28px 0 12px;color:#edf3f8}
@@ -301,38 +346,38 @@
     .field{display:block;color:#c3cdd7;font-size:12px;font-weight:600;margin:13px 0}
     .field input{
       display:block;width:100%;min-height:46px;margin-top:8px;padding:13px 14px;border-radius:10px;
-      background:#0b0e14;border:1px solid #28303e;color:#f5f7fa;font:13px Inter;
+      background:#080b12;border:1px solid #262f42;color:#f5f7fa;font:13px Inter;
       outline:none;transition:border-color .18s,box-shadow .18s,background .18s;
     }
-    .field input:focus{border-color:rgba(255,107,26,.8);box-shadow:0 0 0 3px rgba(255,107,26,.12);background:#0d1118}
+    .field input:focus{border-color:rgba(245,166,35,.8);box-shadow:0 0 0 3px rgba(245,166,35,.12);background:#0b0f18}
     .row{display:flex;gap:10px;align-items:center}
     .row>*{flex:1}
 
     .balance{
       position:relative;overflow:hidden;display:flex;align-items:center;gap:20px;margin-top:20px;padding:24px;
-      border:1px solid rgba(255,107,26,.3);border-radius:15px;
-      background:radial-gradient(ellipse at 100% 0%,rgba(255,107,26,.16),transparent 55%),linear-gradient(125deg,#1d1613,#141822 75%);
+      border:1px solid rgba(245,166,35,.32);border-radius:15px;
+      background:radial-gradient(ellipse at 100% 0%,rgba(245,166,35,.15),transparent 55%),linear-gradient(125deg,#1a1712,#121724 75%);
     }
     .coin{
       width:60px;height:60px;border-radius:50%;display:grid;place-items:center;flex:none;
-      background:linear-gradient(135deg,var(--accent-2),var(--accent));
-      color:#180b04;font-size:30px;font-weight:900;
-      box-shadow:0 0 28px rgba(255,107,26,.25);
+      background:linear-gradient(135deg,var(--gold-2),var(--gold));
+      color:#171002;font-size:30px;font-weight:900;
+      box-shadow:0 0 28px rgba(245,166,35,.25);
     }
     .amount{font-size:clamp(32px,5vw,42px);font-weight:900;letter-spacing:-.05em;margin-top:4px}
-    .amount span{font-size:13px;color:var(--accent-2);letter-spacing:0}
+    .amount span{font-size:13px;color:var(--gold-2);letter-spacing:0}
 
     .list{display:grid;gap:8px}
-    .item{padding:14px;border:1px solid var(--line);border-radius:11px;background:rgba(10,13,19,.78);font-size:11px;line-height:1.7}
+    .item{padding:14px;border:1px solid var(--line);border-radius:11px;background:rgba(8,11,18,.78);font-size:11px;line-height:1.7}
     .item strong{color:#fff}
-    .pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#252c38;color:#d5dde5;font-size:10px;margin-left:6px}
+    .pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#242c3c;color:#d5dde5;font-size:10px;margin-left:6px}
     .pill.pending{background:#3d2f1a;color:#ffd089}
     .pill.approved{background:#1c3825;color:#9ff0b8}
     .pill.rejected{background:#43252a;color:#ffb4b4}
     .hidden{display:none!important}
 
     #authCard{position:relative;overflow:hidden}
-    #authCard:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.8}
+    #authCard:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.8}
     #adminCard,#adminLoginCard{max-width:1220px;margin-inline:auto!important}
 
     .info-grid{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -343,20 +388,21 @@
     }
     .toast{
       position:fixed;right:18px;top:88px;z-index:20;max-width:min(390px,calc(100% - 36px));
-      background:#261a12;border:1px solid var(--accent);color:white;
+      background:#20190f;border:1px solid var(--gold);color:white;
       border-radius:12px;padding:15px;box-shadow:0 12px 35px #000a;backdrop-filter:blur(12px);
     }
 
-    @media(max-width:900px){
-      .hero-grid{grid-template-columns:1fr;gap:28px}
-      .visual-stage{min-height:340px}
-      .nav-links{display:none}
+    @media(max-width:960px){
+      .hero-grid{grid-template-columns:1fr;gap:30px}
+      .vault-stage{min-height:auto;padding:8px 0}
+      .nav-capsule{display:none}
     }
     @media(max-width:760px){
       .top{height:68px;padding:0 4%}.top-right{gap:7px}
-      .hero{padding:32px 5% 46px}
+      .hero{padding:32px 5% 48px}
       .section{padding:46px 5%}
-      .grid,.info-grid,.mode-grid{grid-template-columns:1fr}
+      .grid,.info-grid,.preview-strip,.feature-pills{grid-template-columns:1fr}
+      .vault-backplate{transform:none}
       .row{flex-direction:column;align-items:stretch}
       .footer{padding:24px 5%;flex-direction:column}
     }
@@ -365,17 +411,29 @@
 </head>
 <body>
 <header class="top">
-  <div class="top-left">
-    <a class="logo" href="#">
-      <span class="logo-mark">₵</span>
-      <span>LABIN<b>COINS</b></span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a class="nav-link active" href="#calculator">Coins</a>
-      <a class="nav-link" href="#account">Особистий кабінет</a>
-      <a class="nav-link" href="#about">Про проєкт</a>
-    </nav>
-  </div>
+  <a class="logo" href="#">
+    <span class="logo-hex" aria-hidden="true">
+      <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+        <defs>
+          <linearGradient id="hexGold" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ffd166"/>
+            <stop offset="1" stop-color="#d97706"/>
+          </linearGradient>
+        </defs>
+        <path d="M18 2L32 10V26L18 34L4 26V10L18 2Z" fill="url(#hexGold)"/>
+        <path d="M18 6L28.5 12V24L18 30L7.5 24V12L18 6Z" fill="#0d111a"/>
+        <text x="18" y="23" text-anchor="middle" fill="#ffd166" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="14">₵</text>
+      </svg>
+    </span>
+    <span>LABIN<b>COINS</b></span>
+  </a>
+
+  <nav class="nav-capsule" aria-label="Primary">
+    <a class="nav-link active" href="#console">Консоль</a>
+    <a class="nav-link" href="#account">Особистий кабінет</a>
+    <a class="nav-link" href="#about">Про проєкт</a>
+  </nav>
+
   <div class="top-right">
     <div class="language-switch" aria-label="Language">
       <button class="lang-btn" data-lang="ru" type="button">RU</button>
@@ -388,59 +446,49 @@
   </div>
 </header>
 
-<section class="hero" id="calculator">
+<section class="hero" id="console">
   <div class="hero-grid">
     <div>
       <div class="hero-badge"><span class="eyebrow">LABINCOINS · STEAM ACCOUNT</span></div>
       <h1 class="hero-title">Твій акаунт.<br><em>Твій баланс.</em></h1>
       <p class="hero-sub">Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.</p>
 
-      <div class="calc-card">
-        <div class="step-head">
-          <span class="step-num">1</span>
-          <span class="step-title">Введи кількість Coins</span>
+      <div class="console-card">
+        <div class="seg-tabs" role="tablist" aria-label="Operation mode">
+          <button class="seg-btn active" type="button" id="modeTopupBtn" data-mode="topup">★ Додавання</button>
+          <button class="seg-btn" type="button" id="modeDeductBtn" data-mode="deduct">⚡ Списання</button>
         </div>
-        <p class="step-desc">Вкажи суму для розрахунку або швидкої заявки</p>
+
+        <div class="console-label">
+          <span>Кількість Coins</span>
+          <span>1 — 1 000 000</span>
+        </div>
 
         <div class="amount-box">
-          <input id="calcAmount" type="number" min="1" max="1000000" step="1" value="35" aria-label="Coins amount">
+          <input id="calcAmount" type="number" min="1" max="1000000" step="1" value="100" aria-label="Coins amount">
           <span class="unit-pill">₵ COINS</span>
         </div>
 
         <div class="preset-row">
-          <button class="preset-btn active" type="button" data-preset="35">35</button>
-          <button class="preset-btn" type="button" data-preset="100">100</button>
+          <button class="preset-btn" type="button" data-preset="50">50</button>
+          <button class="preset-btn active" type="button" data-preset="100">100</button>
+          <button class="preset-btn" type="button" data-preset="250">250</button>
           <button class="preset-btn" type="button" data-preset="500">500</button>
           <button class="preset-btn" type="button" data-preset="1000">1 000</button>
         </div>
 
-        <div class="step-head">
-          <span class="step-num">2</span>
-          <span class="step-title">Обери тип операції</span>
-        </div>
-        <p class="step-desc">Швидке оформлення заявки в акаунті</p>
-
-        <div class="mode-grid">
-          <button class="mode-card" type="button" data-mode="deduct" id="modeDeductBtn">
-            <div class="mode-tag">⚡ Списання</div>
-            <div class="mode-val"><span id="modeDeductVal">35</span> ₵</div>
-            <div class="mode-sub">Внутрішня заявка</div>
-          </button>
-          <button class="mode-card active" type="button" data-mode="topup" id="modeTopupBtn">
-            <div class="mode-tag">★ Додавання</div>
-            <div class="mode-val">+<span id="modeTopupVal">35</span> ₵</div>
-            <div class="mode-sub">Після схвалення адміна</div>
-          </button>
-        </div>
-
-        <div class="summary-rows">
-          <div class="summary-row">
-            <span>Комісія сервісу · 0%</span>
-            <strong>0 ₵</strong>
+        <div class="preview-strip">
+          <div class="preview-cell">
+            <span>Тип операції</span>
+            <strong id="previewModeText">Додавання</strong>
           </div>
-          <div class="summary-row summary-total">
-            <span>Разом за заявкою</span>
-            <strong><span id="calcTotalVal">+35</span> Coins</strong>
+          <div class="preview-cell">
+            <span>Комісія</span>
+            <strong>0%</strong>
+          </div>
+          <div class="preview-cell highlight">
+            <span>Результат</span>
+            <strong id="calcTotalVal">+100 Coins</strong>
           </div>
         </div>
 
@@ -448,59 +496,65 @@
       </div>
     </div>
 
-    <div class="visual-stage" aria-hidden="true">
-      <div class="visual-glow"></div>
-      <div class="robot-wrap">
-        <svg class="robot-svg" viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="bodyGrad" x1="40" y1="20" x2="220" y2="200" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#2c3444"/>
-              <stop offset="1" stop-color="#141822"/>
-            </linearGradient>
-            <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ff9447"/>
-              <stop offset="1" stop-color="#ff5e0e"/>
-            </linearGradient>
-          </defs>
-          <!-- Antennae -->
-          <rect x="74" y="14" width="6" height="24" rx="3" fill="#2b3342"/>
-          <circle cx="77" cy="12" r="6" fill="url(#orangeGrad)"/>
-          <rect x="180" y="14" width="6" height="24" rx="3" fill="#2b3342"/>
-          <circle cx="183" cy="12" r="6" fill="url(#orangeGrad)"/>
-          <!-- Side ears -->
-          <rect x="44" y="64" width="16" height="44" rx="8" fill="#1e2430" stroke="#ff6b1a" stroke-width="2"/>
-          <rect x="200" y="64" width="16" height="44" rx="8" fill="#1e2430" stroke="#ff6b1a" stroke-width="2"/>
-          <!-- Head -->
-          <rect x="58" y="34" width="144" height="104" rx="28" fill="url(#bodyGrad)" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
-          <!-- Visor -->
-          <rect x="74" y="54" width="112" height="58" rx="16" fill="#090c12" stroke="#303a4b" stroke-width="2"/>
-          <!-- Glowing eyes -->
-          <rect x="92" y="72" width="22" height="22" rx="7" fill="url(#orangeGrad)"/>
-          <rect x="146" y="72" width="22" height="22" rx="7" fill="url(#orangeGrad)"/>
-          <circle cx="99" cy="79" r="3.5" fill="#fff" fill-opacity="0.85"/>
-          <circle cx="153" cy="79" r="3.5" fill="#fff" fill-opacity="0.85"/>
-          <!-- Shoulders / Torso -->
-          <path d="M40 198C40 162 66 144 130 144C194 144 220 162 220 198" fill="url(#bodyGrad)" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
-          <rect x="108" y="154" width="44" height="12" rx="6" fill="url(#orangeGrad)" fill-opacity="0.9"/>
-          <!-- Hands on monitor top -->
-          <rect x="34" y="176" width="34" height="22" rx="10" fill="#232a38" stroke="#ff6b1a" stroke-width="1.5"/>
-          <rect x="192" y="176" width="34" height="22" rx="10" fill="#232a38" stroke="#ff6b1a" stroke-width="1.5"/>
-        </svg>
-
-        <div class="monitor-frame">
-          <div class="monitor-top">
-            <span class="monitor-brand">LABINCOINS</span>
-            <div class="monitor-dots"><span></span><span></span><span></span></div>
+    <div class="vault-stage" aria-hidden="true">
+      <div class="vault-aura"></div>
+      <div class="vault-orbit">
+        <div class="vault-backplate">
+          <div class="vault-top">
+            <span class="vault-chip">LABINCOINS VAULT</span>
+            <span class="vault-status">STEAM OPENID</span>
           </div>
-          <div class="monitor-label" id="monitorLabel">ТВОЯ ЗАЯВКА</div>
-          <div class="monitor-amount"><span id="monitorVal">+35</span> COINS</div>
-          <div class="monitor-foot">
-            <span id="monitorMode">ДОДАВАННЯ · 0%</span>
-            <span>STEAM · DEMO</span>
+
+          <div class="vault-center">
+            <div class="vault-readout">
+              <small id="vaultLabel">ПОПЕРЕДНІЙ РОЗРАХУНОК</small>
+              <div class="vault-amount"><span id="vaultVal">+100</span> ₵</div>
+              <div class="vault-sub" id="vaultSub">Додавання на демо-баланс</div>
+            </div>
+
+            <svg class="crest-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="crestRim" x1="12" y1="10" x2="98" y2="100" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#ffd166"/>
+                  <stop offset="0.55" stop-color="#f5a623"/>
+                  <stop offset="1" stop-color="#38bdf8"/>
+                </linearGradient>
+                <linearGradient id="crestInner" x1="25" y1="20" x2="85" y2="90" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#1d2538"/>
+                  <stop offset="1" stop-color="#0b0f19"/>
+                </linearGradient>
+              </defs>
+              <circle cx="55" cy="55" r="49" stroke="url(#crestRim)" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <path d="M55 11L93 33V77L55 99L17 77V33L55 11Z" fill="url(#crestInner)" stroke="url(#crestRim)" stroke-width="2.5"/>
+              <path d="M55 21L84 38V72L55 89L26 72V38L55 21Z" fill="#0d121f" stroke="rgba(255,209,102,0.28)" stroke-width="1.2"/>
+              <text x="55" y="66" text-anchor="middle" fill="#ffd166" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="34">₵</text>
+            </svg>
+          </div>
+
+          <div class="vault-meter">
+            <div class="vault-meter-fill" id="vaultMeterFill"></div>
+          </div>
+
+          <div class="vault-foot">
+            <span id="vaultFootLeft">КОМІСІЯ 0% · ВНУТРІШНЯ ЗАЯВКА</span>
+            <span>DEMO LEDGER</span>
           </div>
         </div>
-        <div class="monitor-stand"></div>
-        <div class="monitor-base"></div>
+
+        <div class="feature-pills">
+          <div class="f-pill">
+            <strong>Steam Auth</strong>
+            <span>Без паролів</span>
+          </div>
+          <div class="f-pill">
+            <strong>Telegram Sync</strong>
+            <span>Прив’язка ніку</span>
+          </div>
+          <div class="f-pill">
+            <strong>0% Комісія</strong>
+            <span>Тестові бали</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -580,21 +634,25 @@
 <script>
 const translations={
 ru:{
+  "Консоль":"Консоль",
   "Особистий кабінет":"Личный кабинет",
   "Про проєкт":"О проекте",
-  "Введи кількість Coins":"Введи количество Coins",
-  "Вкажи суму для розрахунку або швидкої заявки":"Укажи сумму для расчёта или быстрой заявки",
-  "Обери тип операції":"Выбери тип операции",
-  "Швидке оформлення заявки в акаунті":"Быстрое оформление заявки в аккаунте",
-  "⚡ Списання":"⚡ Списание",
-  "Внутрішня заявка":"Внутренняя заявка",
   "★ Додавання":"★ Начисление",
-  "Після схвалення адміна":"После одобрения админа",
-  "Комісія сервісу · 0%":"Комиссия сервиса · 0%",
-  "Разом за заявкою":"Итого по заявке",
-  "ТВОЯ ЗАЯВКА":"ТВОЯ ЗАЯВКА",
-  "ДОДАВАННЯ · 0%":"НАЧИСЛЕНИЕ · 0%",
-  "СПИСАННЯ · 0%":"СПИСАНИЕ · 0%",
+  "⚡ Списання":"⚡ Списание",
+  "Кількість Coins":"Количество Coins",
+  "Тип операції":"Тип операции",
+  "Додавання":"Начисление",
+  "Списання":"Списание",
+  "Комісія":"Комиссия",
+  "Результат":"Итог",
+  "ПОПЕРЕДНІЙ РОЗРАХУНОК":"ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ",
+  "Додавання на демо-баланс":"Начисление на демо-баланс",
+  "Списання з демо-балансу":"Списание с демо-баланса",
+  "КОМІСІЯ 0% · ВНУТРІШНЯ ЗАЯВКА":"КОМИССИЯ 0% · ВНУТРЕННЯЯ ЗАЯВКА",
+  "Без паролів":"Без паролей",
+  "Прив’язка ніку":"Привязка ника",
+  "0% Комісія":"0% Комиссия",
+  "Тестові бали":"Тестовые баллы",
   "Безпека акаунта":"Безопасность аккаунта",
   "Оформити заявку":"Отправить заявку",
   "Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Личный кабинет, история операций и управление баллами. Баллы не имеют денежной стоимости.",
@@ -680,21 +738,25 @@ ru:{
   "Увійти як адміністратор":"Войти как администратор"
 },
 en:{
+  "Консоль":"Console",
   "Особистий кабінет":"Account",
   "Про проєкт":"About",
-  "Введи кількість Coins":"Enter Coins amount",
-  "Вкажи суму для розрахунку або швидкої заявки":"Specify an amount to calculate or submit a quick request",
-  "Обери тип операції":"Choose operation type",
-  "Швидке оформлення заявки в акаунті":"Quick request setup in your account",
-  "⚡ Списання":"⚡ Deduction",
-  "Внутрішня заявка":"Internal request",
   "★ Додавання":"★ Top-up",
-  "Після схвалення адміна":"After admin approval",
-  "Комісія сервісу · 0%":"Service fee · 0%",
-  "Разом за заявкою":"Total for request",
-  "ТВОЯ ЗАЯВКА":"YOUR REQUEST",
-  "ДОДАВАННЯ · 0%":"TOP-UP · 0%",
-  "СПИСАННЯ · 0%":"DEDUCTION · 0%",
+  "⚡ Списання":"⚡ Deduction",
+  "Кількість Coins":"Coins amount",
+  "Тип операції":"Operation",
+  "Додавання":"Top-up",
+  "Списання":"Deduction",
+  "Комісія":"Fee",
+  "Результат":"Result",
+  "ПОПЕРЕДНІЙ РОЗРАХУНОК":"LIVE PREVIEW",
+  "Додавання на демо-баланс":"Add to demo balance",
+  "Списання з демо-балансу":"Deduct from demo balance",
+  "КОМІСІЯ 0% · ВНУТРІШНЯ ЗАЯВКА":"0% FEE · INTERNAL REQUEST",
+  "Без паролів":"No passwords",
+  "Прив’язка ніку":"Handle binding",
+  "0% Комісія":"0% Fee",
+  "Тестові бали":"Demo points",
   "Безпека акаунта":"Account security",
   "Оформити заявку":"Submit request",
   "Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Account dashboard, activity history, and Coins balance. Coins have no cash value.",
@@ -799,12 +861,6 @@ function applyLanguage(){
   });
   document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===language));
 }
-document.querySelectorAll(".lang-btn").forEach(btn=>btn.addEventListener("click",()=>{
-  language=btn.dataset.lang==="ru"?"ru":"en";
-  localStorage.setItem("labincoins-language",language);
-  applyLanguage();
-  location.reload();
-}));
 applyLanguage();
 </script>
 
@@ -825,18 +881,20 @@ applyLanguage();
   function el(tag, cls, text) { const node=document.createElement(tag); if(cls)node.className=cls; if(text!==undefined)node.textContent=tr(text); return node; }
   function item(title, detail, status) { const box=el("div","item"); const head=el("div"); head.append(el("strong","",title)); if(status)head.append(el("span","pill "+status," "+statusName(status))); box.append(head,el("div","status",detail)); return box; }
 
-  /* Interactive Calculator & Live Monitor Sync */
+  /* Original Quick Operation Console & Vault Card Sync */
   function updateCalculator() {
     const raw = Math.max(0, Math.min(1000000, Math.floor(Number($("calcAmount").value) || 0)));
     const formatted = fmt(raw);
     const prefix = calcMode === "topup" ? "+" : "-";
-    $("modeDeductVal").textContent = formatted;
-    $("modeTopupVal").textContent = formatted;
-    $("calcTotalVal").textContent = prefix + formatted;
-    $("monitorVal").textContent = prefix + formatted;
-    $("monitorMode").textContent = tr(calcMode === "topup" ? "ДОДАВАННЯ · 0%" : "СПИСАННЯ · 0%");
+    const unit = coinUnit();
+    $("previewModeText").textContent = tr(calcMode === "topup" ? "Додавання" : "Списання");
+    $("calcTotalVal").textContent = prefix + formatted + " " + unit;
+    $("vaultVal").textContent = prefix + formatted;
+    $("vaultSub").textContent = tr(calcMode === "topup" ? "Додавання на демо-баланс" : "Списання з демо-балансу");
     $("modeDeductBtn").classList.toggle("active", calcMode === "deduct");
     $("modeTopupBtn").classList.toggle("active", calcMode === "topup");
+    const ratio = raw <= 0 ? 8 : Math.min(100, Math.max(18, Math.round((Math.log10(raw + 1) / 6) * 100)));
+    $("vaultMeterFill").style.width = ratio + "%";
     document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.preset) === raw));
     $("calcActionBtn").textContent = currentUser ? tr("Оформити заявку") : tr("Продовжити через Steam");
   }
@@ -864,6 +922,16 @@ applyLanguage();
       $("requestBtn").click();
     }
   });
+  document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => {
+    language = btn.dataset.lang === "ru" ? "ru" : "en";
+    localStorage.setItem("labincoins-language", language);
+    if (currentUser) {
+      location.reload();
+    } else {
+      applyLanguage();
+      updateCalculator();
+    }
+  }));
   updateCalculator();
 
   let requestExpiryTimer=null;
