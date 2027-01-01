@@ -114,11 +114,13 @@ export function verifyOAuthState(cookieToken, expectedState, secret) {
 }
 
 export async function adminRequest(supabaseUrl, serviceRoleKey, endpoint, options = {}) {
+  const authHeaders = serviceRoleKey.startsWith("sb_secret_")
+    ? { apikey: serviceRoleKey }
+    : { apikey: serviceRoleKey, authorization: "Bearer " + serviceRoleKey };
   const response = await fetch(supabaseUrl + endpoint, {
     ...options,
     headers: {
-      apikey: serviceRoleKey,
-      authorization: "Bearer " + serviceRoleKey,
+      ...authHeaders,
       "content-type": "application/json",
       ...(options.headers || {})
     }

@@ -1,4 +1,4 @@
-import http from "node:http";
+﻿import http from "node:http";
 import path from "node:path";
 import crypto from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
@@ -8,7 +8,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT || 10000);
 const SITE_URL = (process.env.PUBLIC_SITE_URL || "").replace(/\/$/, "");
 const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
-const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").replace(/\\s+/g, "");
+const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").replace(/\s+/g, "");
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 const STEAM_OPENID = "https://steamcommunity.com/openid/login";
 const nonceCache = new Map();
@@ -66,11 +66,13 @@ async function readBody(req, limit = 4096) {
   return body;
 }
 async function adminRequest(endpoint, options = {}) {
+  const authHeaders = SUPABASE_SERVICE_ROLE_KEY.startsWith("sb_secret_")
+    ? { apikey: SUPABASE_SERVICE_ROLE_KEY }
+    : { apikey: SUPABASE_SERVICE_ROLE_KEY, authorization: "Bearer " + SUPABASE_SERVICE_ROLE_KEY };
   const response = await fetch(SUPABASE_URL + endpoint, {
     ...options,
     headers: {
-      apikey: SUPABASE_SERVICE_ROLE_KEY,
-      authorization: "Bearer " + SUPABASE_SERVICE_ROLE_KEY,
+      ...authHeaders,
       "content-type": "application/json",
       ...(options.headers || {})
     }
