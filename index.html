@@ -455,13 +455,13 @@
 
       <div class="console-card">
         <div class="seg-tabs" role="tablist" aria-label="Operation mode">
-          <button class="seg-btn active" type="button" id="modeTopupBtn" data-mode="topup">★ Додавання</button>
-          <button class="seg-btn" type="button" id="modeDeductBtn" data-mode="deduct">⚡ Списання</button>
+          <button class="seg-btn active" type="button" id="modeTopupBtn" data-mode="topup">★ Заявка на нарахування</button>
+          <button class="seg-btn" type="button" id="modeDeductBtn" data-mode="deduct">⚡ Заявка на списання</button>
         </div>
 
         <div class="console-label">
-          <span>Кількість Coins</span>
-          <span>1 — 1 000 000</span>
+          <span>Кількість Coins у заявці</span>
+          <span>Тільки після схвалення адміна</span>
         </div>
 
         <div class="amount-box">
@@ -479,20 +479,21 @@
 
         <div class="preview-strip">
           <div class="preview-cell">
-            <span>Тип операції</span>
-            <strong id="previewModeText">Додавання</strong>
+            <span>Тип заявки</span>
+            <strong id="previewModeText">Нарахування</strong>
           </div>
           <div class="preview-cell">
-            <span>Комісія</span>
-            <strong>0%</strong>
+            <span>Перевірка</span>
+            <strong>Адміністратор</strong>
           </div>
           <div class="preview-cell highlight">
-            <span>Результат</span>
+            <span>У заявці</span>
             <strong id="calcTotalVal">+100 Coins</strong>
           </div>
         </div>
 
         <button class="btn" id="calcActionBtn" type="button" style="width:100%;min-height:48px;font-size:13px">Продовжити через Steam</button>
+        <p class="muted" style="margin:10px 0 0;font-size:11px;text-align:center">Самостійно видати собі Coins неможливо — баланс змінюється лише після схвалення адміном.</p>
       </div>
     </div>
 
@@ -502,14 +503,14 @@
         <div class="vault-backplate">
           <div class="vault-top">
             <span class="vault-chip">LABINCOINS VAULT</span>
-            <span class="vault-status">STEAM OPENID</span>
+            <span class="vault-status">ADMIN VERIFIED</span>
           </div>
 
           <div class="vault-center">
             <div class="vault-readout">
-              <small id="vaultLabel">ПОПЕРЕДНІЙ РОЗРАХУНОК</small>
+              <small id="vaultLabel">ЗАЯВКА НА ПЕРЕВІРКУ</small>
               <div class="vault-amount"><span id="vaultVal">+100</span> ₵</div>
-              <div class="vault-sub" id="vaultSub">Додавання на демо-баланс</div>
+              <div class="vault-sub" id="vaultSub">Нарахування тільки після схвалення адміна</div>
             </div>
 
             <svg class="crest-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -536,8 +537,8 @@
           </div>
 
           <div class="vault-foot">
-            <span id="vaultFootLeft">КОМІСІЯ 0% · ВНУТРІШНЯ ЗАЯВКА</span>
-            <span>DEMO LEDGER</span>
+            <span id="vaultFootLeft">БАЛАНС ЗАХИЩЕНО · БЕЗ САМОНАРАХУВАННЯ</span>
+            <span>SERVER RLS</span>
           </div>
         </div>
 
@@ -547,12 +548,12 @@
             <span>Без паролів</span>
           </div>
           <div class="f-pill">
-            <strong>Telegram Sync</strong>
-            <span>Прив’язка ніку</span>
+            <strong>Схвалення адміном</strong>
+            <span>Без накрутки балів</span>
           </div>
           <div class="f-pill">
-            <strong>0% Комісія</strong>
-            <span>Тестові бали</span>
+            <strong>Telegram Sync</strong>
+            <span>Прив’язка ніку</span>
           </div>
         </div>
       </div>
@@ -637,22 +638,25 @@ ru:{
   "Консоль":"Консоль",
   "Особистий кабінет":"Личный кабинет",
   "Про проєкт":"О проекте",
-  "★ Додавання":"★ Начисление",
-  "⚡ Списання":"⚡ Списание",
-  "Кількість Coins":"Количество Coins",
-  "Тип операції":"Тип операции",
-  "Додавання":"Начисление",
+  "★ Заявка на нарахування":"★ Заявка на начисление",
+  "⚡ Заявка на списання":"⚡ Заявка на списание",
+  "Кількість Coins у заявці":"Количество Coins в заявке",
+  "Тільки після схвалення адміна":"Только после одобрения админа",
+  "Тип заявки":"Тип заявки",
+  "Нарахування":"Начисление",
   "Списання":"Списание",
-  "Комісія":"Комиссия",
-  "Результат":"Итог",
-  "ПОПЕРЕДНІЙ РОЗРАХУНОК":"ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ",
-  "Додавання на демо-баланс":"Начисление на демо-баланс",
-  "Списання з демо-балансу":"Списание с демо-баланса",
-  "КОМІСІЯ 0% · ВНУТРІШНЯ ЗАЯВКА":"КОМИССИЯ 0% · ВНУТРЕННЯЯ ЗАЯВКА",
+  "Перевірка":"Проверка",
+  "Адміністратор":"Администратор",
+  "У заявці":"В заявке",
+  "Самостійно видати собі Coins неможливо — баланс змінюється лише після схвалення адміном.":"Самостоятельно выдать себе Coins невозможно — баланс меняется только после одобрения админом.",
+  "ЗАЯВКА НА ПЕРЕВІРКУ":"ЗАЯВКА НА ПРОВЕРКУ",
+  "Нарахування тільки після схвалення адміна":"Начисление только после одобрения админа",
+  "Списання тільки після схвалення адміна":"Списание только после одобрения админа",
+  "БАЛАНС ЗАХИЩЕНО · БЕЗ САМОНАРАХУВАННЯ":"БАЛАНС ЗАЩИЩЁН · БЕЗ САМОНАЧИСЛЕНИЯ",
   "Без паролів":"Без паролей",
+  "Схвалення адміном":"Одобрение админом",
+  "Без накрутки балів":"Без накрутки баллов",
   "Прив’язка ніку":"Привязка ника",
-  "0% Комісія":"0% Комиссия",
-  "Тестові бали":"Тестовые баллы",
   "Безпека акаунта":"Безопасность аккаунта",
   "Оформити заявку":"Отправить заявку",
   "Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Личный кабинет, история операций и управление баллами. Баллы не имеют денежной стоимости.",
@@ -741,22 +745,25 @@ en:{
   "Консоль":"Console",
   "Особистий кабінет":"Account",
   "Про проєкт":"About",
-  "★ Додавання":"★ Top-up",
-  "⚡ Списання":"⚡ Deduction",
-  "Кількість Coins":"Coins amount",
-  "Тип операції":"Operation",
-  "Додавання":"Top-up",
+  "★ Заявка на нарахування":"★ Top-up request",
+  "⚡ Заявка на списання":"⚡ Deduction request",
+  "Кількість Coins у заявці":"Coins in request",
+  "Тільки після схвалення адміна":"Admin approval required",
+  "Тип заявки":"Request type",
+  "Нарахування":"Top-up",
   "Списання":"Deduction",
-  "Комісія":"Fee",
-  "Результат":"Result",
-  "ПОПЕРЕДНІЙ РОЗРАХУНОК":"LIVE PREVIEW",
-  "Додавання на демо-баланс":"Add to demo balance",
-  "Списання з демо-балансу":"Deduct from demo balance",
-  "КОМІСІЯ 0% · ВНУТРІШНЯ ЗАЯВКА":"0% FEE · INTERNAL REQUEST",
+  "Перевірка":"Review",
+  "Адміністратор":"Administrator",
+  "У заявці":"Requested",
+  "Самостійно видати собі Coins неможливо — баланс змінюється лише після схвалення адміном.":"You cannot grant Coins to yourself — your balance changes only after admin approval.",
+  "ЗАЯВКА НА ПЕРЕВІРКУ":"PENDING ADMIN REVIEW",
+  "Нарахування тільки після схвалення адміна":"Credited only after admin approval",
+  "Списання тільки після схвалення адміна":"Deducted only after admin approval",
+  "БАЛАНС ЗАХИЩЕНО · БЕЗ САМОНАРАХУВАННЯ":"BALANCE PROTECTED · NO SELF-CREDIT",
   "Без паролів":"No passwords",
+  "Схвалення адміном":"Admin approval",
+  "Без накрутки балів":"No self-minting",
   "Прив’язка ніку":"Handle binding",
-  "0% Комісія":"0% Fee",
-  "Тестові бали":"Demo points",
   "Безпека акаунта":"Account security",
   "Оформити заявку":"Submit request",
   "Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Account dashboard, activity history, and Coins balance. Coins have no cash value.",
@@ -887,10 +894,10 @@ applyLanguage();
     const formatted = fmt(raw);
     const prefix = calcMode === "topup" ? "+" : "-";
     const unit = coinUnit();
-    $("previewModeText").textContent = tr(calcMode === "topup" ? "Додавання" : "Списання");
+    $("previewModeText").textContent = tr(calcMode === "topup" ? "Нарахування" : "Списання");
     $("calcTotalVal").textContent = prefix + formatted + " " + unit;
     $("vaultVal").textContent = prefix + formatted;
-    $("vaultSub").textContent = tr(calcMode === "topup" ? "Додавання на демо-баланс" : "Списання з демо-балансу");
+    $("vaultSub").textContent = tr(calcMode === "topup" ? "Нарахування тільки після схвалення адміна" : "Списання тільки після схвалення адміна");
     $("modeDeductBtn").classList.toggle("active", calcMode === "deduct");
     $("modeTopupBtn").classList.toggle("active", calcMode === "topup");
     const ratio = raw <= 0 ? 8 : Math.min(100, Math.max(18, Math.round((Math.log10(raw + 1) / 6) * 100)));
