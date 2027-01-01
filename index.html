@@ -710,6 +710,7 @@ ru:{
   "Не вдалося завантажити дані: ":"Не удалось загрузить данные: ",
   "Вкажи коректний Telegram username (5–32 символи).":"Укажи корректный Telegram username (5–32 символа).",
   "Перенаправляємо на офіційний Steam…":"Перенаправляем на официальный Steam…",
+  "Завершуємо вхід через Steam…":"Завершаем вход через Steam…",
   "Вкажи username з 5–32 латинських літер, цифр або _.":"Укажи username из 5–32 латинских букв, цифр или _.",
   "Не вдалося зберегти: ":"Не удалось сохранить: ",
   "Telegram username збережено.":"Telegram username сохранён.",
@@ -817,6 +818,7 @@ en:{
   "Не вдалося завантажити дані: ":"Could not load data: ",
   "Вкажи коректний Telegram username (5–32 символи).":"Enter a valid Telegram username (5–32 characters).",
   "Перенаправляємо на офіційний Steam…":"Redirecting to official Steam…",
+  "Завершуємо вхід через Steam…":"Completing Steam sign-in…",
   "Вкажи username з 5–32 латинських літер, цифр або _.":"Enter a username with 5–32 Latin letters, numbers, or underscores.",
   "Не вдалося зберегти: ":"Could not save: ",
   "Telegram username збережено.":"Telegram username saved.",
@@ -1107,6 +1109,9 @@ applyLanguage();
     $("authCard").scrollIntoView({behavior:"smooth"});
     setTimeout(()=>$("telegramUsername")?.focus(),350);
   };
+  window.addEventListener("pageshow", () => {
+    if (configured) $("steamSubmit").disabled = false;
+  });
   $("steamForm").addEventListener("submit",e=>{
     const telegram=$("telegramUsername").value.trim().replace(/^@/,"");
     if(!/^[A-Za-z0-9_]{5,32}$/.test(telegram)){e.preventDefault();message("authStatus","Вкажи коректний Telegram username (5–32 символи).",true);return;}
@@ -1174,6 +1179,7 @@ applyLanguage();
     const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
     if(hash.get("steam_login")==="1" && hash.get("token_hash")) {
       history.replaceState(null,"",location.pathname+location.search);
+      message("authStatus","Завершуємо вхід через Steam…");
       const {error}=await supabase.auth.verifyOtp({token_hash:hash.get("token_hash"),type:"magiclink"});
       if(error) message("authStatus","Steam підтверджено, але сесію не вдалося створити: "+error.message,true);
     }

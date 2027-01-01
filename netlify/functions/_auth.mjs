@@ -43,8 +43,11 @@ export function cookieValue(req, name) {
 }
 
 export function getSiteUrl(req) {
-  const raw = (process.env.PUBLIC_SITE_URL || new URL(req.url).origin || process.env.URL || "").replace(/\/$/, "");
-  return raw;
+  try {
+    const reqUrl = new URL(req.url);
+    if (reqUrl.protocol === "https:") return reqUrl.origin.replace(/\/$/, "");
+  } catch {}
+  return (process.env.PUBLIC_SITE_URL || process.env.URL || "").replace(/\/$/, "");
 }
 
 export function getSupabaseEnv() {
