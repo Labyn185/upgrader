@@ -1,164 +1,509 @@
-<!doctype html>
-<html lang="uk">
+﻿<!doctype html>
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0e12">
-  <title>LABINCOINS — демо-баланс</title>
+  <meta name="theme-color" content="#090b0f">
+  <title>LABINCOINS — Coins</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:dark;--bg:#0b0e12;--panel:#141a21;--line:#28313c;--text:#f2f5f8;--muted:#929eac;--lime:#c8f36b;--red:#ff8585}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
-    .top{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b0e12ed;z-index:4}
-    .logo{font-size:20px;font-weight:900;color:white;text-decoration:none}.logo b{color:var(--lime)}
-    .top-right{display:flex;gap:10px;align-items:center}.btn{border:0;border-radius:8px;padding:12px 17px;background:var(--lime);color:#111;font-size:12px;font-weight:800;cursor:pointer}.btn.secondary{background:#252e38;color:#eef2f5;border:1px solid #35404c}.btn.danger{background:#472b30;color:#ffd9d9}.btn:disabled{opacity:.5;cursor:not-allowed}
-    .hero{padding:86px 9%;background:radial-gradient(ellipse at 80% 50%,#526b2938,transparent 40%),linear-gradient(120deg,#10151b,#0b0e12)}
-    .eyebrow,small{color:var(--lime);font-size:10px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(42px,7vw,74px);line-height:1.02;letter-spacing:-3px;margin:20px 0}.hero em{font-style:normal;color:var(--lime)}.hero p,.muted{max-width:540px;color:var(--muted);font-size:13px;line-height:1.8}
-    .section{padding:58px 9%;background:#10151b;border-block:1px solid var(--line)}h2{font-size:30px;margin:10px 0 14px}h3{font-size:16px;margin:25px 0 10px}
-    .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:23px}.field{display:block;color:#bdc6d0;font-size:11px;margin:13px 0}.field input{display:block;width:100%;margin-top:7px;background:#0e141a;border:1px solid var(--line);border-radius:8px;padding:13px;color:white;font:13px Inter}
-    .row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.balance{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#18221a,#141a21);border:1px solid #3a4c2c;border-radius:12px;padding:22px;margin-top:16px}.coin{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#17200b;font-size:32px;font-weight:900;flex:none}.amount{font-size:35px;font-weight:900;margin-top:6px}.amount span{font-size:12px;color:var(--lime)}
-    .notice{padding:12px 14px;border:1px solid #465334;background:#1a2417;border-radius:8px;color:#d9e9c4;font-size:11px;line-height:1.6;margin-top:12px}.status{color:var(--muted);font-size:12px;line-height:1.7;min-height:20px}.list{display:grid;gap:8px}.item{padding:13px;border:1px solid var(--line);border-radius:9px;background:#10161d;font-size:11px;line-height:1.7}.item strong{color:#fff}.pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#27313c;color:#d5dde5;font-size:10px}.pill.pending{background:#3d351e;color:#ffe39b}.pill.approved{background:#203a26;color:#b8f0c3}.pill.rejected{background:#43272c;color:#ffb9b9}
-    .hidden{display:none!important}.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{flex:1}.footer{padding:26px 9%;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px}
-
-
-    .toast{position:fixed;right:18px;top:88px;z-index:8;max-width:min(390px,calc(100% - 36px));background:#26351b;border:1px solid #9bc94e;color:white;border-radius:10px;padding:15px;box-shadow:0 12px 35px #0009}
-    @media(max-width:760px){.top{padding:0 5%}.hero,.section{padding:50px 6%}.grid{grid-template-columns:1fr}.footer{padding:22px 6%;flex-direction:column}.amount{font-size:29px}.card{padding:18px}.row{flex-direction:column;align-items:stretch}}
-  
-    .language-switch{display:flex;gap:4px;align-items:center}
-    .lang-btn{background:#202832;color:#aeb9c5;border:1px solid #35404c;border-radius:6px;padding:8px 9px;font-size:10px;font-weight:800;cursor:pointer}
-    .lang-btn.active{background:var(--lime);color:#111;border-color:var(--lime)}
-
-  
-    /* LABINCOINS premium visual refresh */
     :root{
-      --bg:#080b0f;--panel:#111820;--line:#26313d;--text:#f4f7fa;
-      --muted:#9aa8b6;--lime:#c8f36b;--red:#ff8585;
+      color-scheme:dark;
+      --bg:#090b0f;
+      --bg-2:#0d1017;
+      --panel:#131720;
+      --panel-2:#181d28;
+      --line:rgba(255,255,255,.085);
+      --text:#f5f7fa;
+      --muted:#95a0b0;
+      --accent:#ff6b1a;
+      --accent-2:#ff8c38;
+      --accent-soft:rgba(255,107,26,.14);
+      --accent-glow:rgba(255,107,26,.28);
+      --green:#4ade80;
+      --red:#ff8585;
     }
+    *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:90px}
     body{
-      min-height:100vh;
+      margin:0;min-height:100vh;
       background:
-        radial-gradient(ellipse at 12% 8%,rgba(200,243,107,.075),transparent 32rem),
-        radial-gradient(ellipse at 90% 42%,rgba(88,130,170,.08),transparent 34rem),
-        linear-gradient(180deg,#090d12 0%,#0b1016 55%,#080b0f 100%);
-      color:var(--text);letter-spacing:.005em
+        radial-gradient(ellipse 60% 45% at 75% 18%,rgba(255,107,26,.14),transparent 65%),
+        radial-gradient(ellipse 45% 40% at 15% 12%,rgba(255,130,45,.07),transparent 60%),
+        linear-gradient(180deg,#090b0f 0%,#0c0f15 55%,#080a0e 100%);
+      color:var(--text);
+      font-family:Inter,Arial,sans-serif;
+      letter-spacing:.005em;
+      overflow-x:hidden;
     }
     body:before{
-      content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;
-      background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-      background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 78%)
+      content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;
+      background-image:
+        radial-gradient(rgba(255,255,255,.22) 1px,transparent 1px),
+        linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+      background-size:64px 64px,48px 48px,48px 48px;
+      background-position:12px 18px,0 0,0 0;
+      mask-image:linear-gradient(to bottom,black,transparent 82%);
     }
+
+    /* Header */
     .top{
-      height:76px;padding:0 max(6%,calc((100% - 1180px)/2));
-      background:rgba(8,12,17,.82);backdrop-filter:blur(18px);
-      border-bottom:1px solid rgba(255,255,255,.075)
+      height:74px;
+      padding:0 max(5%,calc((100% - 1220px)/2));
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      border-bottom:1px solid var(--line);
+      position:sticky;top:0;
+      background:rgba(9,11,15,.84);
+      backdrop-filter:blur(18px);
+      z-index:10;
     }
-    .logo{font-size:21px;letter-spacing:.06em}
-    .top-right{gap:12px}
-    .hero{
-      position:relative;isolation:isolate;overflow:hidden;
-      max-width:1180px;margin:0 auto;padding:112px 5% 104px;
-      background:transparent
+    .top-left{display:flex;align-items:center;gap:26px;min-width:0}
+    .logo{
+      display:inline-flex;align-items:center;gap:9px;
+      font-size:19px;font-weight:900;letter-spacing:.05em;
+      color:#fff;text-decoration:none;white-space:nowrap;
     }
-    .hero:after{
-      content:"₵";position:absolute;z-index:-1;right:7%;top:4%;
-      font-size:clamp(230px,35vw,440px);line-height:1;font-weight:900;
-      color:rgba(200,243,107,.045);transform:rotate(-12deg);pointer-events:none
+    .logo-mark{
+      width:30px;height:30px;border-radius:8px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent-2),#e85207);
+      color:#fff;font-size:16px;font-weight:900;
+      box-shadow:0 4px 16px var(--accent-glow);
     }
-    .eyebrow,small{color:var(--lime);letter-spacing:.18em}
-    .hero .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 13px;border:1px solid rgba(200,243,107,.22);border-radius:999px;background:rgba(200,243,107,.055)}
-    .hero .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime)}
-    .hero h1{max-width:760px;font-size:clamp(48px,8vw,88px);line-height:.99;letter-spacing:-.065em;margin:27px 0 22px}
-    .hero em{color:var(--lime);text-shadow:0 0 35px rgba(200,243,107,.13)}
-    .hero p{max-width:590px;font-size:15px;line-height:1.85;color:#aab5c0}
-    .hero .btn{margin-top:24px!important;padding:15px 22px}
-    .section{
-      padding:76px max(6%,calc((100% - 1180px)/2));
-      background:rgba(13,19,26,.76);border-block:1px solid rgba(255,255,255,.065)
+    .logo b{color:var(--accent-2)}
+    .nav-links{display:flex;align-items:center;gap:6px}
+    .nav-link{
+      padding:9px 14px;border-radius:10px;
+      color:#c3ccd8;font-size:12px;font-weight:700;
+      text-decoration:none;white-space:nowrap;
+      transition:color .18s,background .18s;
     }
-    .section:nth-of-type(2){background:linear-gradient(180deg,rgba(14,20,27,.9),rgba(10,15,21,.94))}
-    .grid{max-width:1180px;margin:0 auto;gap:22px;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr)}
-    .card{
-      padding:clamp(20px,3vw,32px);border-radius:18px;
-      background:linear-gradient(145deg,rgba(21,30,40,.96),rgba(14,20,28,.97));
-      border:1px solid rgba(255,255,255,.085);
-      box-shadow:0 22px 65px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035)
+    .nav-link:hover{color:#fff;background:rgba(255,255,255,.05)}
+    .nav-link.active{
+      background:linear-gradient(135deg,var(--accent-2),var(--accent));
+      color:#140a04;font-weight:800;
+      box-shadow:0 4px 18px var(--accent-glow);
     }
-    h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.045em;margin:13px 0 18px}
-    h3{font-size:15px;letter-spacing:-.015em;margin:30px 0 12px;color:#edf3f8}
-    .muted,.status{color:#9aa8b6}
-    .balance{
-      position:relative;overflow:hidden;gap:20px;margin-top:22px;padding:25px;
-      border:1px solid rgba(200,243,107,.23);border-radius:15px;
-      background:radial-gradient(ellipse at 100% 0%,rgba(200,243,107,.13),transparent 55%),linear-gradient(125deg,#17231b,#131c23 75%)
-    }
-    .balance:after{content:"";position:absolute;right:-35px;bottom:-85px;width:190px;height:190px;border:1px solid rgba(200,243,107,.1);border-radius:50%;box-shadow:0 0 0 22px rgba(200,243,107,.025),0 0 0 44px rgba(200,243,107,.018)}
-    .coin{width:62px;height:62px;font-size:31px;box-shadow:0 0 30px rgba(200,243,107,.18)}
-    .amount{font-size:clamp(34px,5vw,44px);letter-spacing:-.055em}
-    .amount span{font-size:13px;letter-spacing:0}
-    .field{color:#c3cdd7;font-size:12px;font-weight:600}
-    .field input{
-      min-height:46px;margin-top:9px;padding:13px 14px;border-radius:9px;
-      background:#0b1118;border:1px solid #2b3744;color:#f5f7fa;
-      outline:none;transition:border-color .18s,box-shadow .18s,background .18s
-    }
-    .field input:focus{border-color:rgba(200,243,107,.75);box-shadow:0 0 0 3px rgba(200,243,107,.1);background:#0d151c}
+    .top-right{display:flex;gap:10px;align-items:center}
+
+    /* Buttons */
     .btn{
-      min-height:44px;padding:13px 18px;border-radius:9px;
-      background:linear-gradient(135deg,#d7ff83,#b9e95a);color:#11180b;
-      box-shadow:0 5px 18px rgba(200,243,107,.12);
-      transition:transform .18s,filter .18s,box-shadow .18s
+      border:0;border-radius:10px;min-height:42px;padding:11px 18px;
+      background:linear-gradient(135deg,var(--accent-2),var(--accent));
+      color:#160a03;font-size:12px;font-weight:800;cursor:pointer;
+      box-shadow:0 6px 20px rgba(255,107,26,.22);
+      transition:transform .18s,filter .18s,box-shadow .18s;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      text-decoration:none;
     }
-    .btn:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 8px 24px rgba(200,243,107,.18)}
+    .btn:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 10px 26px rgba(255,107,26,.3)}
     .btn:active{transform:translateY(0)}
-    .btn.secondary{background:#202b36;color:#e8eef4;border:1px solid #354453;box-shadow:none}
-    .btn.secondary:hover{background:#293744;border-color:#506174}
-    .btn.danger{background:#472b30;color:#ffd9d9}
-    .lang-btn{padding:9px 11px;border-radius:7px}
-    .lang-btn.active{box-shadow:0 0 18px rgba(200,243,107,.13)}
-    .notice{border-radius:10px}
-    .item{padding:15px;border-radius:11px;background:rgba(9,14,20,.72);border-color:rgba(255,255,255,.08)}
-    .pill{padding:5px 10px}
-    .tabs{gap:10px}
-    .footer{
-      max-width:1180px;margin:auto;padding:30px 5%;
-      color:#7f8c99;letter-spacing:.02em
+    .btn.secondary{
+      background:#1b202b;color:#eef2f7;
+      border:1px solid rgba(255,255,255,.11);box-shadow:none;
     }
+    .btn.secondary:hover{background:#232a38;border-color:rgba(255,107,26,.45)}
+    .btn.danger{background:#472b30;color:#ffd9d9;box-shadow:none}
+    .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+    .language-switch{display:flex;gap:4px;align-items:center;background:#131720;padding:3px;border-radius:9px;border:1px solid var(--line)}
+    .lang-btn{
+      background:transparent;color:#98a4b3;border:0;border-radius:6px;
+      padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer;
+      transition:background .15s,color .15s;
+    }
+    .lang-btn.active{background:var(--accent);color:#140a04}
+
+    /* Hero Showcase (POPSKIN-style 2-column layout) */
+    .hero{
+      max-width:1220px;margin:0 auto;
+      padding:46px 5% 62px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.04fr) minmax(300px,.96fr);
+      gap:34px;align-items:center;
+    }
+    .eyebrow,small{
+      color:var(--accent-2);font-size:10px;letter-spacing:.18em;font-weight:800;text-transform:uppercase;
+    }
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:9px;
+      padding:7px 13px;border-radius:999px;
+      background:rgba(255,107,26,.1);
+      border:1px solid rgba(255,107,26,.28);
+      margin-bottom:16px;
+    }
+    .hero-badge:before{
+      content:"";width:7px;height:7px;border-radius:50%;
+      background:var(--accent-2);box-shadow:0 0 12px var(--accent);
+    }
+    .hero-title{
+      font-size:clamp(30px,4vw,44px);line-height:1.06;letter-spacing:-.04em;
+      margin:0 0 10px;font-weight:900;
+    }
+    .hero-title em{font-style:normal;color:var(--accent-2)}
+    .hero-sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 22px;max-width:520px}
+
+    /* POPSKIN Calculator Card */
+    .calc-card{
+      background:linear-gradient(155deg,rgba(23,28,39,.97),rgba(15,18,26,.98));
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:20px;padding:24px;
+      box-shadow:0 26px 70px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.04);
+      position:relative;overflow:hidden;
+    }
+    .calc-card:before{
+      content:"";position:absolute;top:0;left:0;right:0;height:2px;
+      background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.85;
+    }
+    .step-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    .step-num{
+      width:22px;height:22px;border-radius:50%;
+      display:grid;place-items:center;
+      background:var(--accent-soft);border:1px solid rgba(255,107,26,.45);
+      color:var(--accent-2);font-size:11px;font-weight:900;flex:none;
+    }
+    .step-title{font-size:14px;font-weight:800;color:#fff}
+    .step-desc{font-size:11px;color:var(--muted);margin:0 0 12px 32px}
+
+    .amount-box{
+      display:flex;align-items:center;gap:10px;
+      background:#0b0e14;border:1px solid rgba(255,255,255,.11);
+      border-radius:12px;padding:8px 12px;
+      transition:border-color .18s,box-shadow .18s;
+    }
+    .amount-box:focus-within{
+      border-color:rgba(255,107,26,.8);
+      box-shadow:0 0 0 3px rgba(255,107,26,.14);
+    }
+    .amount-box input{
+      flex:1;min-width:0;border:0;background:transparent;
+      color:#fff;font:800 22px/1.2 Inter,sans-serif;outline:none;padding:6px 4px;
+    }
+    .unit-pill{
+      padding:8px 12px;border-radius:8px;
+      background:#191f2c;border:1px solid rgba(255,255,255,.09);
+      color:#e6ecf5;font-size:11px;font-weight:800;white-space:nowrap;
+    }
+    .preset-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 18px}
+    .preset-btn{
+      padding:6px 11px;border-radius:8px;
+      background:#141923;border:1px solid rgba(255,255,255,.08);
+      color:#b8c2d0;font-size:11px;font-weight:700;cursor:pointer;
+      transition:border-color .15s,color .15s,background .15s;
+    }
+    .preset-btn:hover{border-color:rgba(255,107,26,.55);color:#fff}
+    .preset-btn.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)}
+
+    .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+    .mode-card{
+      text-align:left;padding:14px;border-radius:13px;cursor:pointer;
+      background:#10141d;border:1px solid rgba(255,255,255,.085);
+      color:var(--text);transition:border-color .18s,background .18s,box-shadow .18s;
+    }
+    .mode-card:hover{border-color:rgba(255,107,26,.4)}
+    .mode-card.active{
+      background:linear-gradient(145deg,rgba(255,107,26,.14),rgba(19,23,32,.96));
+      border-color:var(--accent);
+      box-shadow:0 0 0 1px rgba(255,107,26,.35),0 10px 26px rgba(255,107,26,.12);
+    }
+    .mode-tag{font-size:10px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;margin-bottom:6px}
+    .mode-card.active .mode-tag{color:var(--accent-2)}
+    .mode-val{font-size:19px;font-weight:900;letter-spacing:-.02em;margin-bottom:4px}
+    .mode-sub{font-size:10px;color:#8e99aa}
+
+    .summary-rows{
+      border-top:1px solid rgba(255,255,255,.075);
+      padding-top:13px;margin-bottom:16px;display:grid;gap:8px;
+    }
+    .summary-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+    .summary-row strong{color:#fff;font-weight:700}
+    .summary-total{font-size:13px;color:#e5ebf3}
+    .summary-total strong{font-size:20px;font-weight:900;color:var(--accent-2)}
+
+    /* Right Column: Cyber Robot & Live Monitor Showcase */
+    .visual-stage{
+      position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      min-height:420px;padding:18px 8px;
+    }
+    .visual-glow{
+      position:absolute;width:340px;height:340px;border-radius:50%;
+      background:radial-gradient(circle,rgba(255,107,26,.24),rgba(255,107,26,.04) 55%,transparent 75%);
+      filter:blur(12px);z-index:0;pointer-events:none;
+    }
+    .robot-wrap{
+      position:relative;z-index:1;width:100%;max-width:440px;
+      display:flex;flex-direction:column;align-items:center;
+    }
+    .robot-svg{
+      width:240px;height:auto;margin-bottom:-36px;z-index:1;
+      filter:drop-shadow(0 18px 34px rgba(0,0,0,.65));
+    }
+    .monitor-frame{
+      position:relative;z-index:2;width:100%;max-width:390px;
+      background:linear-gradient(155deg,#181d28,#0d1017);
+      border:2px solid rgba(255,107,26,.55);
+      border-radius:18px;padding:20px 22px;
+      box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 36px rgba(255,107,26,.16),inset 0 1px rgba(255,255,255,.08);
+    }
+    .monitor-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .monitor-brand{
+      padding:4px 9px;border-radius:6px;
+      background:var(--accent-soft);border:1px solid rgba(255,107,26,.38);
+      color:var(--accent-2);font-size:10px;font-weight:900;letter-spacing:.1em;
+    }
+    .monitor-dots{display:flex;gap:5px}
+    .monitor-dots span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18)}
+    .monitor-dots span:first-child{background:var(--accent-2);box-shadow:0 0 8px var(--accent)}
+    .monitor-label{font-size:11px;font-weight:800;letter-spacing:.14em;color:#a5b0c0;text-transform:uppercase}
+    .monitor-amount{
+      font-size:clamp(30px,4vw,40px);font-weight:900;letter-spacing:-.04em;
+      color:#fff;margin:6px 0 8px;
+      text-shadow:0 0 28px rgba(255,107,26,.25);
+    }
+    .monitor-amount span{color:var(--accent-2)}
+    .monitor-foot{
+      display:flex;justify-content:space-between;align-items:center;
+      font-size:11px;font-weight:700;color:#8c98a8;
+      padding-top:10px;border-top:1px solid rgba(255,255,255,.07);
+    }
+    .monitor-stand{
+      width:110px;height:14px;background:linear-gradient(180deg,#252c3b,#12161f);
+      border-radius:0 0 10px 10px;border:1px solid rgba(255,255,255,.08);border-top:0;
+    }
+    .monitor-base{
+      width:210px;height:8px;background:linear-gradient(90deg,transparent,#2c3445,transparent);
+      border-radius:999px;margin-top:2px;
+    }
+
+    /* Sections & Account Cards */
+    .section{
+      padding:64px max(5%,calc((100% - 1220px)/2));
+      background:rgba(13,16,23,.78);
+      border-top:1px solid var(--line);
+    }
+    .grid{max-width:1220px;margin:0 auto;display:grid;gap:22px;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);align-items:start}
+    .card{
+      padding:clamp(20px,3vw,30px);border-radius:18px;
+      background:linear-gradient(145deg,rgba(22,27,37,.96),rgba(14,17,24,.98));
+      border:1px solid var(--line);
+      box-shadow:0 22px 65px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035);
+    }
+    h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em;margin:10px 0 16px}
+    h3{font-size:15px;letter-spacing:-.015em;margin:28px 0 12px;color:#edf3f8}
+    .muted,.status{color:var(--muted);font-size:12px;line-height:1.7}
+    .status{min-height:20px}
+
+    .field{display:block;color:#c3cdd7;font-size:12px;font-weight:600;margin:13px 0}
+    .field input{
+      display:block;width:100%;min-height:46px;margin-top:8px;padding:13px 14px;border-radius:10px;
+      background:#0b0e14;border:1px solid #28303e;color:#f5f7fa;font:13px Inter;
+      outline:none;transition:border-color .18s,box-shadow .18s,background .18s;
+    }
+    .field input:focus{border-color:rgba(255,107,26,.8);box-shadow:0 0 0 3px rgba(255,107,26,.12);background:#0d1118}
+    .row{display:flex;gap:10px;align-items:center}
+    .row>*{flex:1}
+
+    .balance{
+      position:relative;overflow:hidden;display:flex;align-items:center;gap:20px;margin-top:20px;padding:24px;
+      border:1px solid rgba(255,107,26,.3);border-radius:15px;
+      background:radial-gradient(ellipse at 100% 0%,rgba(255,107,26,.16),transparent 55%),linear-gradient(125deg,#1d1613,#141822 75%);
+    }
+    .coin{
+      width:60px;height:60px;border-radius:50%;display:grid;place-items:center;flex:none;
+      background:linear-gradient(135deg,var(--accent-2),var(--accent));
+      color:#180b04;font-size:30px;font-weight:900;
+      box-shadow:0 0 28px rgba(255,107,26,.25);
+    }
+    .amount{font-size:clamp(32px,5vw,42px);font-weight:900;letter-spacing:-.05em;margin-top:4px}
+    .amount span{font-size:13px;color:var(--accent-2);letter-spacing:0}
+
+    .list{display:grid;gap:8px}
+    .item{padding:14px;border:1px solid var(--line);border-radius:11px;background:rgba(10,13,19,.78);font-size:11px;line-height:1.7}
+    .item strong{color:#fff}
+    .pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#252c38;color:#d5dde5;font-size:10px;margin-left:6px}
+    .pill.pending{background:#3d2f1a;color:#ffd089}
+    .pill.approved{background:#1c3825;color:#9ff0b8}
+    .pill.rejected{background:#43252a;color:#ffb4b4}
+    .hidden{display:none!important}
+
     #authCard{position:relative;overflow:hidden}
-    #authCard:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--lime),transparent);opacity:.7}
-    #adminCard,#adminLoginCard{max-width:1180px;margin-inline:auto!important}
-    .toast{border-radius:12px;backdrop-filter:blur(12px)}
+    #authCard:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.8}
+    #adminCard,#adminLoginCard{max-width:1220px;margin-inline:auto!important}
+
+    .info-grid{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .footer{
+      max-width:1220px;margin:auto;padding:28px 5%;
+      display:flex;justify-content:space-between;gap:20px;
+      color:#7f8c99;font-size:11px;border-top:1px solid var(--line);
+    }
+    .toast{
+      position:fixed;right:18px;top:88px;z-index:20;max-width:min(390px,calc(100% - 36px));
+      background:#261a12;border:1px solid var(--accent);color:white;
+      border-radius:12px;padding:15px;box-shadow:0 12px 35px #000a;backdrop-filter:blur(12px);
+    }
+
+    @media(max-width:900px){
+      .hero-grid{grid-template-columns:1fr;gap:28px}
+      .visual-stage{min-height:340px}
+      .nav-links{display:none}
+    }
     @media(max-width:760px){
-      .top{height:68px;padding:0 5%}.top-right{gap:7px}
-      .hero{padding:82px 6% 76px}.hero:after{right:-14%;top:15%;font-size:260px}
-      .hero h1{letter-spacing:-.06em}
-      .section{padding:52px 5%}
-      .grid{grid-template-columns:1fr}
-      .card{border-radius:15px}
-      .balance{padding:19px}
-      .footer{padding:25px 5%}
+      .top{height:68px;padding:0 4%}.top-right{gap:7px}
+      .hero{padding:32px 5% 46px}
+      .section{padding:46px 5%}
+      .grid,.info-grid,.mode-grid{grid-template-columns:1fr}
+      .row{flex-direction:column;align-items:stretch}
+      .footer{padding:24px 5%;flex-direction:column}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-
   </style>
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="#">LABIN<b>COINS</b></a>
-  <div class="top-right"><div class="language-switch" aria-label="Language"><button class="lang-btn" data-lang="ru" type="button">RU</button><button class="lang-btn" data-lang="en" type="button">EN</button></div>
+  <div class="top-left">
+    <a class="logo" href="#">
+      <span class="logo-mark">₵</span>
+      <span>LABIN<b>COINS</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link active" href="#calculator">Coins</a>
+      <a class="nav-link" href="#account">Особистий кабінет</a>
+      <a class="nav-link" href="#about">Про проєкт</a>
+    </nav>
+  </div>
+  <div class="top-right">
+    <div class="language-switch" aria-label="Language">
+      <button class="lang-btn" data-lang="ru" type="button">RU</button>
+      <button class="lang-btn" data-lang="en" type="button">EN</button>
+    </div>
     <span id="userLabel" class="status"></span>
     <button class="btn secondary hidden" id="adminToggle">Адмін</button>
     <button class="btn secondary hidden" id="headerSignOut">Вийти</button>
     <button class="btn" id="authToggle">Увійти</button>
   </div>
 </header>
-<section class="hero">
-  <div class="eyebrow">LABINCOINS · STEAM ACCOUNT</div>
-  <h1>Твій акаунт.<br><em>Твій баланс.</em></h1>
-  <p>Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.</p>
-  <a class="btn" href="#account" style="display:inline-block;text-decoration:none;margin-top:18px">Відкрити кабінет ↓</a>
+
+<section class="hero" id="calculator">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge"><span class="eyebrow">LABINCOINS · STEAM ACCOUNT</span></div>
+      <h1 class="hero-title">Твій акаунт.<br><em>Твій баланс.</em></h1>
+      <p class="hero-sub">Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.</p>
+
+      <div class="calc-card">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <span class="step-title">Введи кількість Coins</span>
+        </div>
+        <p class="step-desc">Вкажи суму для розрахунку або швидкої заявки</p>
+
+        <div class="amount-box">
+          <input id="calcAmount" type="number" min="1" max="1000000" step="1" value="35" aria-label="Coins amount">
+          <span class="unit-pill">₵ COINS</span>
+        </div>
+
+        <div class="preset-row">
+          <button class="preset-btn active" type="button" data-preset="35">35</button>
+          <button class="preset-btn" type="button" data-preset="100">100</button>
+          <button class="preset-btn" type="button" data-preset="500">500</button>
+          <button class="preset-btn" type="button" data-preset="1000">1 000</button>
+        </div>
+
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <span class="step-title">Обери тип операції</span>
+        </div>
+        <p class="step-desc">Швидке оформлення заявки в акаунті</p>
+
+        <div class="mode-grid">
+          <button class="mode-card" type="button" data-mode="deduct" id="modeDeductBtn">
+            <div class="mode-tag">⚡ Списання</div>
+            <div class="mode-val"><span id="modeDeductVal">35</span> ₵</div>
+            <div class="mode-sub">Внутрішня заявка</div>
+          </button>
+          <button class="mode-card active" type="button" data-mode="topup" id="modeTopupBtn">
+            <div class="mode-tag">★ Додавання</div>
+            <div class="mode-val">+<span id="modeTopupVal">35</span> ₵</div>
+            <div class="mode-sub">Після схвалення адміна</div>
+          </button>
+        </div>
+
+        <div class="summary-rows">
+          <div class="summary-row">
+            <span>Комісія сервісу · 0%</span>
+            <strong>0 ₵</strong>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Разом за заявкою</span>
+            <strong><span id="calcTotalVal">+35</span> Coins</strong>
+          </div>
+        </div>
+
+        <button class="btn" id="calcActionBtn" type="button" style="width:100%;min-height:48px;font-size:13px">Продовжити через Steam</button>
+      </div>
+    </div>
+
+    <div class="visual-stage" aria-hidden="true">
+      <div class="visual-glow"></div>
+      <div class="robot-wrap">
+        <svg class="robot-svg" viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bodyGrad" x1="40" y1="20" x2="220" y2="200" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#2c3444"/>
+              <stop offset="1" stop-color="#141822"/>
+            </linearGradient>
+            <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff9447"/>
+              <stop offset="1" stop-color="#ff5e0e"/>
+            </linearGradient>
+          </defs>
+          <!-- Antennae -->
+          <rect x="74" y="14" width="6" height="24" rx="3" fill="#2b3342"/>
+          <circle cx="77" cy="12" r="6" fill="url(#orangeGrad)"/>
+          <rect x="180" y="14" width="6" height="24" rx="3" fill="#2b3342"/>
+          <circle cx="183" cy="12" r="6" fill="url(#orangeGrad)"/>
+          <!-- Side ears -->
+          <rect x="44" y="64" width="16" height="44" rx="8" fill="#1e2430" stroke="#ff6b1a" stroke-width="2"/>
+          <rect x="200" y="64" width="16" height="44" rx="8" fill="#1e2430" stroke="#ff6b1a" stroke-width="2"/>
+          <!-- Head -->
+          <rect x="58" y="34" width="144" height="104" rx="28" fill="url(#bodyGrad)" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+          <!-- Visor -->
+          <rect x="74" y="54" width="112" height="58" rx="16" fill="#090c12" stroke="#303a4b" stroke-width="2"/>
+          <!-- Glowing eyes -->
+          <rect x="92" y="72" width="22" height="22" rx="7" fill="url(#orangeGrad)"/>
+          <rect x="146" y="72" width="22" height="22" rx="7" fill="url(#orangeGrad)"/>
+          <circle cx="99" cy="79" r="3.5" fill="#fff" fill-opacity="0.85"/>
+          <circle cx="153" cy="79" r="3.5" fill="#fff" fill-opacity="0.85"/>
+          <!-- Shoulders / Torso -->
+          <path d="M40 198C40 162 66 144 130 144C194 144 220 162 220 198" fill="url(#bodyGrad)" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+          <rect x="108" y="154" width="44" height="12" rx="6" fill="url(#orangeGrad)" fill-opacity="0.9"/>
+          <!-- Hands on monitor top -->
+          <rect x="34" y="176" width="34" height="22" rx="10" fill="#232a38" stroke="#ff6b1a" stroke-width="1.5"/>
+          <rect x="192" y="176" width="34" height="22" rx="10" fill="#232a38" stroke="#ff6b1a" stroke-width="1.5"/>
+        </svg>
+
+        <div class="monitor-frame">
+          <div class="monitor-top">
+            <span class="monitor-brand">LABINCOINS</span>
+            <div class="monitor-dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="monitor-label" id="monitorLabel">ТВОЯ ЗАЯВКА</div>
+          <div class="monitor-amount"><span id="monitorVal">+35</span> COINS</div>
+          <div class="monitor-foot">
+            <span id="monitorMode">ДОДАВАННЯ · 0%</span>
+            <span>STEAM · DEMO</span>
+          </div>
+        </div>
+        <div class="monitor-stand"></div>
+        <div class="monitor-base"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="section" id="account">
@@ -215,113 +560,249 @@
     <button class="btn" id="adjustBtn">Застосувати зміну</button><div id="adminStatus" class="status" aria-live="polite"></div>
   </div>
 </section>
-<section class="section">
-  <small>ПРО ПРОЄКТ</small><h2>Тільки демобали</h2>
-  <p class="muted">Цей сайт не продає й не обмінює предмети, не приймає платежі та не підтримує грошове виведення. Баланси й заявки зберігаються на сервері після підключення бази даних.</p>
+
+<section class="section" id="about">
+  <div class="info-grid">
+    <div class="card">
+      <small>ПРО ПРОЄКТ</small><h2>Тільки демобали</h2>
+      <p class="muted">Цей сайт не продає й не обмінює предмети, не приймає платежі та не підтримує грошове виведення. Баланси й заявки зберігаються на сервері після підключення бази даних.</p>
+    </div>
+    <div class="card">
+      <small>STEAM · БЕЗПЕЧНИЙ ВХІД</small><h2>Безпека акаунта</h2>
+      <p class="muted">Ми ніколи не просимо пароль Steam. Авторизація відбувається лише на офіційному сайті Steam.</p>
+    </div>
+  </div>
 </section>
+
 <footer class="footer"><b>LABINCOINS</b><span>Демонстраційний проєкт. Не пов’язаний із Valve або Steam.</span></footer>
 <div id="toast" class="toast hidden" role="status"></div>
+
 <script>
 const translations={
-ru:{"Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Личный кабинет, история операций и управление тестовыми баллами. Все баллы демонстрационные и не имеют денежной стоимости.","Увійди через Steam, щоб переглянути особистий баланс.":"Войди через Steam, чтобы посмотреть баланс.","Це лише внутрішня демонстраційна операція. Вона не переводить гроші або предмети.":"Это только внутренняя демонстрационная операция. Она не переводит деньги или предметы.","Ми ніколи не просимо пароль Steam. Авторизація відбувається лише на офіційному сайті Steam.":"Мы никогда не просим пароль Steam. Авторизация происходит только на официальном сайте Steam.","Вхід до панелі доступний тільки Steam-акаунту з роллю admin у Supabase. Усі дії з балами записуються в історію.":"Панель доступна только Steam-аккаунту с ролью admin в Supabase. Все операции с баллами записываются в историю.","Цей сайт не продає й не обмінює предмети, не приймає платежі та не підтримує грошове виведення. Баланси й заявки зберігаються на сервері після підключення бази даних.":"Сайт не продаёт и не обменивает предметы, не принимает платежи и не поддерживает вывод денег. Балансы и заявки хранятся на сервере после подключения базы данных.","Демонстраційний проєкт. Не пов’язаний із Valve або Steam.":"Демонстрационный проект. Не связан с Valve или Steam.","Увійти":"Войти","Вийти":"Выйти","Адмін":"Админ","Твій акаунт.":"Твой аккаунт.","Твій баланс.":"Твой баланс.","Відкрити кабінет ↓":"Открыть кабинет ↓","ОСОБИСТИЙ КАБІНЕТ":"ЛИЧНЫЙ КАБИНЕТ","Мій баланс":"Мой баланс","ДОСТУПНО":"ДОСТУПНО","балів":"баллов","Нова заявка на списання демобалів":"Новая заявка на списание демобаллов","Кількість балів":"Количество баллов","Створити заявку":"Создать заявку","Мої заявки":"Мои заявки","Історія балів":"История баллов","Поки немає заявок.":"Пока нет заявок.","Поки немає операцій.":"Пока нет операций.","Увійти через Steam":"Войти через Steam","Твій Telegram username":"Твой Telegram username","Продовжити через Steam":"Продолжить через Steam","Панель адміністратора":"Панель администратора","Нові заявки":"Новые заявки","Завантаження…":"Загрузка…","Нарахувати або списати демобали":"Начислить или списать демобаллы","ID акаунта":"ID аккаунта","Зміна балансу (+ / −)":"Изменение баланса (+ / −)","Коментар":"Комментарий","Застосувати зміну":"Применить изменение","ПРО ПРОЄКТ":"О ПРОЕКТЕ","Тільки демобали":"Только демобаллы","Очікує":"Ожидает","Схвалено":"Одобрено","Відхилено":"Отклонено","Нових заявок немає.":"Новых заявок нет.","Схвалити списання":"Одобрить списание","Відхилити":"Отклонить","Заявку створено. Це лише операція з демобалами.":"Заявка создана. Это только операция с демобаллами.","Баланс демобалів оновлено.":"Баланс демобаллов обновлён.","Зарезервовано в заявках: 0":"Зарезервировано в заявках: 0","балів":"баллов","Telegram username":"Telegram username","Мій Telegram username":"Мой Telegram username","Зберегти":"Сохранить","Збережено":"Сохранено","Заявку оновлено.":"Заявка обновлена.","Обробка…":"Обработка…","Не вдалося завантажити дані: ":"Не удалось загрузить данные: ","Вкажи коректний Telegram username (5–32 символи).":"Укажи корректный Telegram username (5–32 символа).","Перенаправляємо на офіційний Steam…":"Перенаправляем на официальный Steam…","Вкажи username з 5–32 латинських літер, цифр або _.":"Укажи username из 5–32 латинских букв, цифр или _.","Не вдалося зберегти: ":"Не удалось сохранить: ","Telegram username збережено.":"Telegram username сохранён.","Введи ціле число від 1 до 1 000 000.":"Введи целое число от 1 до 1 000 000.","Недостатньо доступних демобалів. Зменш суму заявки.":"Недостаточно доступных демобаллов. Уменьши сумму заявки.","Акаунт: ":"Аккаунт: ","Заявку оновлено.":"Заявка обновлена.","Перевір UUID та суму від -1 000 000 до 1 000 000 (не нуль).":"Проверь UUID и сумму от -1 000 000 до 1 000 000 (не ноль).","Зарезервовано в заявках: ":"Зарезервировано в заявках: ","Steam · акаунт":"Steam · аккаунт","Вийти з акаунта":"Выйти из аккаунта","Увійти через Steam":"Войти через Steam","Панель адміністратора":"Панель администратора","Нові заявки":"Новые заявки","Нарахувати або списати демобали":"Начислить или списать демобаллы","ID акаунта":"ID аккаунта","Зміна балансу (+ / −)":"Изменение баланса (+ / −)","Коментар":"Комментарий","Застосувати зміну":"Применить изменение","Мій Telegram username":"Мой Telegram username","ДОСТУПНО":"ДОСТУПНО","Заявка на списання демобалів":"Заявка на списание демобаллов","ПРО ПРОЄКТ":"О ПРОЕКТЕ","Тільки демобали":"Только демобаллы","LABINCOINS · STEAM ACCOUNT":"LABINCOINS · STEAM ACCOUNT","STEAM · БЕЗПЕЧНИЙ ВХІД":"STEAM · БЕЗОПАСНЫЙ ВХОД","ADMIN CONTROL CENTER":"ПАНЕЛЬ АДМИНИСТРАТОРА","Мій баланс":"Мой баланс","ДОСТУПНО":"ДОСТУПНО"},
-en:{"Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Account dashboard, activity history, and demo-point management. All points are for demonstration only and have no cash value.","Увійди через Steam, щоб переглянути особистий баланс.":"Sign in with Steam to view your balance.","Це лише внутрішня демонстраційна операція. Вона не переводить гроші або предмети.":"This is an internal demo operation only. It does not transfer money or items.","Ми ніколи не просимо пароль Steam. Авторизація відбувається лише на офіційному сайті Steam.":"We never ask for your Steam password. Authentication takes place only on the official Steam website.","Вхід до панелі доступний тільки Steam-акаунту з роллю admin у Supabase. Усі дії з балами записуються в історію.":"Only Steam accounts with the admin role in Supabase can access this panel. All point operations are recorded.","Цей сайт не продає й не обмінює предмети, не приймає платежі та не підтримує грошове виведення. Баланси й заявки зберігаються на сервері після підключення бази даних.":"This site does not sell or trade items, accept payments, or support cash withdrawals. Balances and requests are stored on the server when the database is connected.","Демонстраційний проєкт. Не пов’язаний із Valve або Steam.":"Demo project. Not affiliated with Valve or Steam.","Увійти":"Sign in","Вийти":"Sign out","Адмін":"Admin","Твій акаунт.":"Your account.","Твій баланс.":"Your balance.","Відкрити кабінет ↓":"Open account ↓","ОСОБИСТИЙ КАБІНЕТ":"ACCOUNT","Мій баланс":"My balance","ДОСТУПНО":"AVAILABLE","балів":"points","Нова заявка на списання демобалів":"New demo-point deduction request","Кількість балів":"Points amount","Створити заявку":"Create request","Мої заявки":"My requests","Історія балів":"Points history","Поки немає заявок.":"No requests yet.","Поки немає операцій.":"No activity yet.","Увійти через Steam":"Sign in with Steam","Твій Telegram username":"Your Telegram username","Продовжити через Steam":"Continue with Steam","Панель адміністратора":"Admin panel","Нові заявки":"New requests","Завантаження…":"Loading…","Нарахувати або списати демобали":"Add or deduct demo points","ID акаунта":"Account ID","Зміна балансу (+ / −)":"Balance adjustment (+ / −)","Коментар":"Note","Застосувати зміну":"Apply change","ПРО ПРОЄКТ":"ABOUT","Тільки демобали":"Demo points only","Очікує":"Pending","Схвалено":"Approved","Відхилено":"Rejected","Нових заявок немає.":"No new requests.","Схвалити списання":"Approve deduction","Відхилити":"Reject","Заявку створено. Це лише операція з демобалами.":"Request created. Demo points only.","Баланс демобалів оновлено.":"Demo-point balance updated.","Зарезервовано в заявках: 0":"Reserved in requests: 0","балів":"points","Telegram username":"Telegram username","Мій Telegram username":"My Telegram username","Зберегти":"Save","Збережено":"Saved","Заявку оновлено.":"Request updated.","Обробка…":"Processing…","Не вдалося завантажити дані: ":"Could not load data: ","Вкажи коректний Telegram username (5–32 символи).":"Enter a valid Telegram username (5–32 characters).","Перенаправляємо на офіційний Steam…":"Redirecting to official Steam…","Вкажи username з 5–32 латинських літер, цифр або _.":"Enter a username with 5–32 Latin letters, numbers, or underscores.","Не вдалося зберегти: ":"Could not save: ","Telegram username збережено.":"Telegram username saved.","Введи ціле число від 1 до 1 000 000.":"Enter a whole number from 1 to 1,000,000.","Недостатньо доступних демобалів. Зменш суму заявки.":"Not enough available demo points. Reduce the request amount.","Акаунт: ":"Account: ","Перевір UUID та суму від -1 000 000 до 1 000 000 (не нуль).":"Check the UUID and enter an amount from -1,000,000 to 1,000,000 (not zero).","Зарезервовано в заявках: ":"Reserved in requests: ","Steam · акаунт":"Steam · account","Вийти з акаунта":"Sign out","Увійти через Steam":"Sign in with Steam","Панель адміністратора":"Admin panel","Нові заявки":"New requests","Нарахувати або списати демобали":"Add or deduct demo points","ID акаунта":"Account ID","Зміна балансу (+ / −)":"Balance adjustment (+ / −)","Коментар":"Note","Застосувати зміну":"Apply change","Мій Telegram username":"My Telegram username","ДОСТУПНО":"AVAILABLE","Заявка на списання демобалів":"Demo-point deduction request","ПРО ПРОЄКТ":"ABOUT THE PROJECT","Тільки демобали":"Demo points only","LABINCOINS · STEAM ACCOUNT":"LABINCOINS · STEAM ACCOUNT","STEAM · БЕЗПЕЧНИЙ ВХІД":"STEAM · SECURE SIGN-IN","ADMIN CONTROL CENTER":"ADMIN CONTROL CENTER","Мій баланс":"My balance","ДОСТУПНО":"AVAILABLE"}
+ru:{
+  "Особистий кабінет":"Личный кабинет",
+  "Про проєкт":"О проекте",
+  "Введи кількість Coins":"Введи количество Coins",
+  "Вкажи суму для розрахунку або швидкої заявки":"Укажи сумму для расчёта или быстрой заявки",
+  "Обери тип операції":"Выбери тип операции",
+  "Швидке оформлення заявки в акаунті":"Быстрое оформление заявки в аккаунте",
+  "⚡ Списання":"⚡ Списание",
+  "Внутрішня заявка":"Внутренняя заявка",
+  "★ Додавання":"★ Начисление",
+  "Після схвалення адміна":"После одобрения админа",
+  "Комісія сервісу · 0%":"Комиссия сервиса · 0%",
+  "Разом за заявкою":"Итого по заявке",
+  "ТВОЯ ЗАЯВКА":"ТВОЯ ЗАЯВКА",
+  "ДОДАВАННЯ · 0%":"НАЧИСЛЕНИЕ · 0%",
+  "СПИСАННЯ · 0%":"СПИСАНИЕ · 0%",
+  "Безпека акаунта":"Безопасность аккаунта",
+  "Оформити заявку":"Отправить заявку",
+  "Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Личный кабинет, история операций и управление баллами. Баллы не имеют денежной стоимости.",
+  "Увійди через Steam, щоб переглянути особистий баланс.":"Войди через Steam, чтобы посмотреть баланс.",
+  "Це лише внутрішня демонстраційна операція. Вона не переводить гроші або предмети.":"Это внутренняя операция с баллами сайта. Она не переводит деньги или предметы.",
+  "Ми ніколи не просимо пароль Steam. Авторизація відбувається лише на офіційному сайті Steam.":"Мы никогда не просим пароль Steam. Авторизация происходит только на официальном сайте Steam.",
+  "Цей сайт не продає й не обмінює предмети, не приймає платежі та не підтримує грошове виведення. Баланси й заявки зберігаються на сервері після підключення бази даних.":"Сайт не продаёт и не обменивает предметы, не принимает платежи и не поддерживает вывод денег. Балансы и заявки хранятся на сервере после подключения базы данных.",
+  "Демонстраційний проєкт. Не пов’язаний із Valve або Steam.":"Проект не связан с Valve или Steam.",
+  "Увійти":"Войти",
+  "Вийти":"Выйти",
+  "Адмін":"Админ",
+  "Твій акаунт.":"Твой аккаунт.",
+  "Твій баланс.":"Твой баланс.",
+  "ОСОБИСТИЙ КАБІНЕТ":"ЛИЧНЫЙ КАБИНЕТ",
+  "Мій баланс":"Мой баланс",
+  "ДОСТУПНО":"ДОСТУПНО",
+  "балів":"баллов",
+  "Нова заявка на списання демобалів":"Новая заявка на списание монет",
+  "Кількість балів":"Количество баллов",
+  "Створити заявку":"Создать заявку",
+  "Мої заявки":"Мои заявки",
+  "Історія балів":"История баллов",
+  "Поки немає заявок.":"Пока нет заявок.",
+  "Поки немає операцій.":"Пока нет операций.",
+  "Увійти через Steam":"Войти через Steam",
+  "Твій Telegram username":"Твой Telegram username",
+  "Продовжити через Steam":"Продолжить через Steam",
+  "Панель адміністратора":"Панель администратора",
+  "Нові заявки":"Новые заявки",
+  "Завантаження…":"Загрузка…",
+  "Нарахувати або списати демобали":"Начислить или списать Coins",
+  "Зміна балансу (+ / −)":"Изменение баланса (+ / −)",
+  "Коментар":"Комментарий",
+  "Застосувати зміну":"Применить изменение",
+  "ПРО ПРОЄКТ":"О ПРОЕКТЕ",
+  "Тільки демобали":"Только Coins",
+  "Очікує":"Ожидает",
+  "Схвалено":"Одобрено",
+  "Відхилено":"Отклонено",
+  "Нових заявок немає.":"Новых заявок нет.",
+  "Схвалити списання":"Одобрить списание",
+  "Відхилити":"Отклонить",
+  "Заявку створено. Це лише операція з демобалами.":"Заявка создана. Это внутренняя операция с Coins.",
+  "Баланс демобалів оновлено.":"Баланс Coins обновлён.",
+  "Зарезервовано в заявках: 0":"Зарезервировано в заявках: 0",
+  "Telegram username":"Telegram username",
+  "Мій Telegram username":"Мой Telegram username",
+  "Зберегти":"Сохранить",
+  "Заявку оновлено.":"Заявка обновлена.",
+  "Обробка…":"Обработка…",
+  "Не вдалося завантажити дані: ":"Не удалось загрузить данные: ",
+  "Вкажи коректний Telegram username (5–32 символи).":"Укажи корректный Telegram username (5–32 символа).",
+  "Перенаправляємо на офіційний Steam…":"Перенаправляем на официальный Steam…",
+  "Вкажи username з 5–32 латинських літер, цифр або _.":"Укажи username из 5–32 латинских букв, цифр или _.",
+  "Не вдалося зберегти: ":"Не удалось сохранить: ",
+  "Telegram username збережено.":"Telegram username сохранён.",
+  "Введи ціле число від 1 до 1 000 000.":"Введи целое число от 1 до 1 000 000.",
+  "Недостатньо доступних демобалів. Зменш суму заявки.":"Недостаточно Coins. Уменьши сумму заявки.",
+  "Зарезервовано в заявках: ":"Зарезервировано в заявках: ",
+  "Вийти з акаунта":"Выйти из аккаунта",
+  "LABINCOINS · STEAM ACCOUNT":"LABINCOINS · STEAM ACCOUNT",
+  "STEAM · БЕЗПЕЧНИЙ ВХІД":"STEAM · БЕЗОПАСНЫЙ ВХОД",
+  "ADMIN CONTROL CENTER":"ПАНЕЛЬ АДМИНИСТРАТОРА",
+  "Заявка на додавання демобалів":"Заявка на начисление монет",
+  "Вкажи кількість тестових балів. Адміністратор перегляне заявку; баланс зміниться лише після схвалення.":"Укажи количество Coins. Администратор рассмотрит заявку; баланс изменится после одобрения.",
+  "Кількість демобалів":"Количество Coins",
+  "Запросити додавання":"Запросить начисление",
+  "Мої заявки на додавання":"Мои заявки на начисление",
+  "Заявки на додавання демобалів":"Заявки на начисление Coins",
+  "Схвалити додавання":"Одобрить начисление",
+  "Заявку на додавання створено. Баланс зміниться після схвалення.":"Заявка на начисление создана. Баланс изменится после одобрения.",
+  "Доступ захищено окремим паролем адміністратора. Усі дії з демобалами записуються в історію.":"Доступ защищён отдельным паролем администратора. Все операции с Coins записываются в историю.",
+  "Нова заявка на списання: ":"Новая заявка на списание: ",
+  "Нова заявка на додавання: ":"Новая заявка на начисление: ",
+  "Наприклад, 100":"Например, 100",
+  "Наприклад, 500":"Например, 500",
+  "500 або -100":"500 или -100",
+  "Бонус за тестування":"Бонус за тестирование",
+  "Вхід адміністратора":"Вход администратора",
+  "Увійди через свій звичайний акаунт, потім введи окремий пароль адміністратора.":"Войди через свой обычный аккаунт, затем введи отдельный пароль администратора.",
+  "Пароль адміністратора":"Пароль администратора",
+  "Введи пароль":"Введи пароль",
+  "Увійти як адміністратор":"Войти как администратор"
+},
+en:{
+  "Особистий кабінет":"Account",
+  "Про проєкт":"About",
+  "Введи кількість Coins":"Enter Coins amount",
+  "Вкажи суму для розрахунку або швидкої заявки":"Specify an amount to calculate or submit a quick request",
+  "Обери тип операції":"Choose operation type",
+  "Швидке оформлення заявки в акаунті":"Quick request setup in your account",
+  "⚡ Списання":"⚡ Deduction",
+  "Внутрішня заявка":"Internal request",
+  "★ Додавання":"★ Top-up",
+  "Після схвалення адміна":"After admin approval",
+  "Комісія сервісу · 0%":"Service fee · 0%",
+  "Разом за заявкою":"Total for request",
+  "ТВОЯ ЗАЯВКА":"YOUR REQUEST",
+  "ДОДАВАННЯ · 0%":"TOP-UP · 0%",
+  "СПИСАННЯ · 0%":"DEDUCTION · 0%",
+  "Безпека акаунта":"Account security",
+  "Оформити заявку":"Submit request",
+  "Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Account dashboard, activity history, and Coins balance. Coins have no cash value.",
+  "Увійди через Steam, щоб переглянути особистий баланс.":"Sign in with Steam to view your balance.",
+  "Це лише внутрішня демонстраційна операція. Вона не переводить гроші або предмети.":"This is an internal site-points operation. It does not transfer money or items.",
+  "Ми ніколи не просимо пароль Steam. Авторизація відбувається лише на офіційному сайті Steam.":"We never ask for your Steam password. Authentication takes place only on the official Steam website.",
+  "Цей сайт не продає й не обмінює предмети, не приймає платежі та не підтримує грошове виведення. Баланси й заявки зберігаються на сервері після підключення бази даних.":"This site does not sell or trade items, accept payments, or support cash withdrawals. Balances and requests are stored on the server when the database is connected.",
+  "Демонстраційний проєкт. Не пов’язаний із Valve або Steam.":"Not affiliated with Valve or Steam.",
+  "Увійти":"Sign in",
+  "Вийти":"Sign out",
+  "Адмін":"Admin",
+  "Твій акаунт.":"Your account.",
+  "Твій баланс.":"Your balance.",
+  "ОСОБИСТИЙ КАБІНЕТ":"ACCOUNT",
+  "Мій баланс":"My balance",
+  "ДОСТУПНО":"AVAILABLE",
+  "балів":"points",
+  "Нова заявка на списання демобалів":"New Coins deduction request",
+  "Кількість балів":"Points amount",
+  "Створити заявку":"Create request",
+  "Мої заявки":"My requests",
+  "Історія балів":"Points history",
+  "Поки немає заявок.":"No requests yet.",
+  "Поки немає операцій.":"No activity yet.",
+  "Увійти через Steam":"Sign in with Steam",
+  "Твій Telegram username":"Your Telegram username",
+  "Продовжити через Steam":"Continue with Steam",
+  "Панель адміністратора":"Admin panel",
+  "Нові заявки":"New requests",
+  "Завантаження…":"Loading…",
+  "Нарахувати або списати демобали":"Add or deduct Coins",
+  "Зміна балансу (+ / −)":"Balance change (+ / −)",
+  "Коментар":"Comment",
+  "Застосувати зміну":"Apply change",
+  "ПРО ПРОЄКТ":"ABOUT THE PROJECT",
+  "Тільки демобали":"Coins only",
+  "Очікує":"Pending",
+  "Схвалено":"Approved",
+  "Відхилено":"Rejected",
+  "Нових заявок немає.":"No new requests.",
+  "Схвалити списання":"Approve deduction",
+  "Відхилити":"Reject",
+  "Заявку створено. Це лише операція з демобалами.":"Request created. This is an internal Coins operation.",
+  "Баланс демобалів оновлено.":"Coins balance updated.",
+  "Зарезервовано в заявках: 0":"Reserved in requests: 0",
+  "Telegram username":"Telegram username",
+  "Мій Telegram username":"My Telegram username",
+  "Зберегти":"Save",
+  "Заявку оновлено.":"Request updated.",
+  "Обробка…":"Processing…",
+  "Не вдалося завантажити дані: ":"Could not load data: ",
+  "Вкажи коректний Telegram username (5–32 символи).":"Enter a valid Telegram username (5–32 characters).",
+  "Перенаправляємо на офіційний Steam…":"Redirecting to official Steam…",
+  "Вкажи username з 5–32 латинських літер, цифр або _.":"Enter a username with 5–32 Latin letters, numbers, or underscores.",
+  "Не вдалося зберегти: ":"Could not save: ",
+  "Telegram username збережено.":"Telegram username saved.",
+  "Введи ціле число від 1 до 1 000 000.":"Enter a whole number from 1 to 1,000,000.",
+  "Недостатньо доступних демобалів. Зменш суму заявки.":"Not enough Coins. Reduce the request amount.",
+  "Зарезервовано в заявках: ":"Reserved in requests: ",
+  "Вийти з акаунта":"Sign out",
+  "LABINCOINS · STEAM ACCOUNT":"LABINCOINS · STEAM ACCOUNT",
+  "STEAM · БЕЗПЕЧНИЙ ВХІД":"STEAM · SECURE SIGN-IN",
+  "ADMIN CONTROL CENTER":"ADMIN CONTROL CENTER",
+  "Заявка на додавання демобалів":"Coins top-up request",
+  "Вкажи кількість тестових балів. Адміністратор перегляне заявку; баланс зміниться лише після схвалення.":"Enter the number of Coins. An administrator will review the request; your balance changes after approval.",
+  "Кількість демобалів":"Coins amount",
+  "Запросити додавання":"Request top-up",
+  "Мої заявки на додавання":"My top-up requests",
+  "Заявки на додавання демобалів":"Coins top-up requests",
+  "Схвалити додавання":"Approve top-up",
+  "Заявку на додавання створено. Баланс зміниться після схвалення.":"Coins request submitted. Your balance changes after approval.",
+  "Доступ захищено окремим паролем адміністратора. Усі дії з демобалами записуються в історію.":"Access is protected by a separate administrator password. All Coins operations are recorded.",
+  "Нова заявка на списання: ":"New deduction request: ",
+  "Нова заявка на додавання: ":"New top-up request: ",
+  "Наприклад, 100":"For example, 100",
+  "Наприклад, 500":"For example, 500",
+  "500 або -100":"500 or -100",
+  "Бонус за тестування":"Testing bonus",
+  "Вхід адміністратора":"Admin sign-in",
+  "Увійди через свій звичайний акаунт, потім введи окремий пароль адміністратора.":"Sign in with your regular account, then enter the separate administrator password.",
+  "Пароль адміністратора":"Admin password",
+  "Введи пароль":"Enter password",
+  "Увійти як адміністратор":"Sign in as admin"
+}
 };
-Object.assign(translations.ru,{
-"Заявка на додавання демобалів":"Заявка на добавление демобаллов",
-"Вкажи кількість тестових балів. Адміністратор перегляне заявку; баланс зміниться лише після схвалення.":"Укажи количество тестовых баллов. Администратор рассмотрит заявку; баланс изменится только после одобрения.",
-"Кількість демобалів":"Количество Coins","Запросити додавання":"Запросить начисление","Мої заявки на додавання":"Мои заявки на начисление",
-"Заявки на додавання демобалів":"Заявки на начисление демобаллов","Схвалити додавання":"Одобрить начисление",
-"Заявку на додавання створено. Баланс зміниться після схвалення.":"Заявка на начисление создана. Баланс изменится после одобрения."
-});
-Object.assign(translations.en,{
-"Заявка на додавання демобалів":"Request demo-point top-up",
-"Вкажи кількість тестових балів. Адміністратор перегляне заявку; баланс зміниться лише після схвалення.":"Enter the number of demo points. An administrator will review the request; your balance changes only after approval.",
-"Кількість демобалів":"Coins amount","Запросити додавання":"Request top-up","Мої заявки на додавання":"My top-up requests",
-"Заявки на додавання демобалів":"Demo-point top-up requests","Схвалити додавання":"Approve top-up",
-"Заявку на додавання створено. Баланс зміниться після схвалення.":"Top-up request submitted. Your balance changes after approval."
-});
-Object.assign(translations.ru,{
- "LABINCOINS — демо-баланс":"LABINCOINS — Coins",
- "Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Личный кабинет, история операций и управление баллами. Баллы не имеют денежной стоимости.",
- "Це лише внутрішня демонстраційна операція. Вона не переводить гроші або предмети.":"Это внутренняя операция с баллами сайта. Она не переводит деньги или предметы.",
- "Нова заявка на списання демобалів":"Новая заявка на списание монет",
- "Заявка на додавання демобалів":"Заявка на начисление монет",
- "Кількість демобалів":"Количество Coins",
- "ПРО ПРОЄКТ":"О ПРОЕКТЕ",
- "Тільки демобали":"Только Coins",
- "Заявки на додавання демобалів":"Заявки на начисление Coins",
- "Нарахувати або списати демобали":"Начислить или списать Coins",
- "Заявка на списання демобалів":"Заявка на списание Coins",
- "Заявку створено. Це лише операція з демобалами.":"Заявка создана. Это внутренняя операция с Coins.",
- "Баланс демобалів оновлено.":"Баланс Coins обновлён.",
- "Недостатньо доступних демобалів. Зменш суму заявки.":"Недостаточно доступных Coins. Уменьши сумму заявки.",
- "Усі дії з демобалами записуються в історію.":"Все операции с Coins записываются в историю.",
- "Твій акаунт.":"Твой аккаунт.",
- "Твій баланс.":"Твой баланс."
-});
-Object.assign(translations.en,{
- "LABINCOINS — демо-баланс":"LABINCOINS — Coins",
- "Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Account dashboard, activity history, and Coins balance. Coins have no cash value.",
- "Це лише внутрішня демонстраційна операція. Вона не переводить гроші або предмети.":"This is an internal site-points operation. It does not transfer money or items.",
- "Нова заявка на списання демобалів":"New Coins deduction request",
- "Заявка на додавання демобалів":"Coins top-up request",
- "Кількість демобалів":"Coins amount",
- "ПРО ПРОЄКТ":"ABOUT THE PROJECT",
- "Тільки демобали":"Coins only",
- "Заявки на додавання демобалів":"Coins top-up requests",
- "Нарахувати або списати демобали":"Add or deduct Coins",
- "Заявка на списання демобалів":"Coins deduction request",
- "Заявку створено. Це лише операція з демобалами.":"Request created. This is an internal Coins operation.",
- "Баланс демобалів оновлено.":"Coins balance updated.",
- "Недостатньо доступних демобалів. Зменш суму заявки.":"Not enough available Coins. Reduce the request amount.",
- "Усі дії з демобалами записуються в історію.":"All Coins operations are recorded in the activity history.",
- "Твій акаунт.":"Your account.",
- "Твій баланс.":"Your balance."
-});
-Object.assign(translations.ru,{ "Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Личный кабинет, история операций и управление баллами. Баллы не имеют денежной стоимости.",
- "Доступ захищено окремим паролем адміністратора. Усі дії з демобалами записуються в історію.":"Доступ защищён отдельным паролем администратора. Все операции с Coins записываются в историю.",
- "Вкажи кількість тестових балів. Адміністратор перегляне заявку; баланс зміниться лише після схвалення.":"Укажи количество Coins. Администратор рассмотрит заявку; баланс изменится после одобрения.",
- "Демонстраційний проєкт. Не пов’язаний із Valve або Steam.":"Проект не связан с Valve или Steam.",
- "Заявку на додавання створено. Баланс зміниться після схвалення.":"Заявка на начисление создана. Баланс изменится после одобрения.",
- "Заявку створено. Це лише операція з демобалами.":"Заявка создана. Это внутренняя операция с Coins.",
- "Баланс демобалів оновлено.":"Баланс Coins обновлён.",
- "Недостатньо доступних демобалів. Зменш суму заявки.":"Недостаточно Coins. Уменьши сумму заявки.",
- "Нова заявка на списання: ":"Новая заявка на списание: ",
- "Нова заявка на додавання: ":"Новая заявка на начисление: ",
- "Тільки демобали":"Только Coins",
- "Coins":"монет"});
-Object.assign(translations.ru,{"Наприклад, 100":"Например, 100"});
-Object.assign(translations.en,{"Наприклад, 100":"For example, 100"});
-Object.assign(translations.ru,{"Зміна балансу (+ / −)":"Изменение баланса (+ / −)","500 або -100":"500 или -100","Коментар":"Комментарий","Бонус за тестування":"Бонус за тестирование"});
-Object.assign(translations.en,{"Зміна балансу (+ / −)":"Balance change (+ / −)","500 або -100":"500 or -100","Коментар":"Comment","Бонус за тестування":"Testing bonus"});
-Object.assign(translations.ru,{"Наприклад, 500":"Например, 500"});
-Object.assign(translations.en,{"Наприклад, 500":"For example, 500"});
-Object.assign(translations.en,{ "Особистий кабінет, історія операцій і керування тестовими балами. Усі бали демонстраційні та не мають грошової вартості.":"Account dashboard, activity history, and Coins balance. Coins have no cash value.",
- "Доступ захищено окремим паролем адміністратора. Усі дії з демобалами записуються в історію.":"Access is protected by a separate administrator password. All Coins operations are recorded.",
- "Вкажи кількість тестових балів. Адміністратор перегляне заявку; баланс зміниться лише після схвалення.":"Enter the number of Coins. An administrator will review the request; your balance changes after approval.",
- "Демонстраційний проєкт. Не пов’язаний із Valve або Steam.":"Not affiliated with Valve or Steam.",
- "Заявку на додавання створено. Баланс зміниться після схвалення.":"Coins request submitted. Your balance changes after approval.",
- "Заявку створено. Це лише операція з демобалами.":"Request created. This is an internal Coins operation.",
- "Баланс демобалів оновлено.":"Coins balance updated.",
- "Недостатньо доступних демобалів. Зменш суму заявки.":"Not enough Coins. Reduce the request amount.",
- "Нова заявка на списання: ":"New deduction request: ",
- "Нова заявка на додавання: ":"New top-up request: ",
- "Тільки демобали":"Coins only"});
 const savedLanguage=localStorage.getItem("labincoins-language");
 let language=(savedLanguage==="ru"||savedLanguage==="en")?savedLanguage:"en";
 function tr(value){return translations[language]?.[value]||value;}
 function applyLanguage(){
- document.documentElement.lang=language;
+  document.documentElement.lang=language;
   document.title="LABINCOINS — Coins";
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
- while((node=walker.nextNode())){if(node.parentElement?.closest("script,style"))continue;if(node.__sourceText===undefined)node.__sourceText=node.nodeValue;const raw=node.__sourceText,trim=raw.trim();if(trim)node.nodeValue=raw.replace(trim,tr(trim));}
- document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(n=>{if(n.dataset.sourcePlaceholder===undefined)n.dataset.sourcePlaceholder=n.placeholder;n.placeholder=tr(n.dataset.sourcePlaceholder);});
- document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===language));
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+  while((node=walker.nextNode())){
+    if(node.parentElement?.closest("script,style"))continue;
+    if(node.__sourceText===undefined)node.__sourceText=node.nodeValue;
+    const raw=node.__sourceText,trim=raw.trim();
+    if(trim)node.nodeValue=raw.replace(trim,tr(trim));
+  }
+  document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(n=>{
+    if(n.dataset.sourcePlaceholder===undefined)n.dataset.sourcePlaceholder=n.placeholder;
+    n.placeholder=tr(n.dataset.sourcePlaceholder);
+  });
+  document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===language));
 }
 document.querySelectorAll(".lang-btn").forEach(btn=>btn.addEventListener("click",()=>{
- language=btn.dataset.lang==="ru"?"ru":"en";
- localStorage.setItem("labincoins-language",language);
- applyLanguage();
+  language=btn.dataset.lang==="ru"?"ru":"en";
+  localStorage.setItem("labincoins-language",language);
+  applyLanguage();
   location.reload();
 }));
 applyLanguage();
@@ -334,7 +815,7 @@ applyLanguage();
   const $ = (id) => document.getElementById(id);
   const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT") && SUPABASE_ANON_KEY.length > 30 && !SUPABASE_ANON_KEY.includes("YOUR_ANON");
   const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
-  let currentUser = null, channel = null, toastTimer = null, availableDemoPoints = 0;
+  let currentUser = null, channel = null, toastTimer = null, availableDemoPoints = 0, calcMode = "topup";
   const coinUnit=()=>language==="ru"?"монет":"Coins";
 
   function message(id, text, isError=false) { const el=$(id); el.textContent=tr(text); el.style.color=isError?"#ffaaaa":""; }
@@ -343,6 +824,48 @@ applyLanguage();
   function statusName(s) { return tr(({pending:"Очікує",approved:"Схвалено",rejected:"Відхилено"})[s]||s); }
   function el(tag, cls, text) { const node=document.createElement(tag); if(cls)node.className=cls; if(text!==undefined)node.textContent=tr(text); return node; }
   function item(title, detail, status) { const box=el("div","item"); const head=el("div"); head.append(el("strong","",title)); if(status)head.append(el("span","pill "+status," "+statusName(status))); box.append(head,el("div","status",detail)); return box; }
+
+  /* Interactive Calculator & Live Monitor Sync */
+  function updateCalculator() {
+    const raw = Math.max(0, Math.min(1000000, Math.floor(Number($("calcAmount").value) || 0)));
+    const formatted = fmt(raw);
+    const prefix = calcMode === "topup" ? "+" : "-";
+    $("modeDeductVal").textContent = formatted;
+    $("modeTopupVal").textContent = formatted;
+    $("calcTotalVal").textContent = prefix + formatted;
+    $("monitorVal").textContent = prefix + formatted;
+    $("monitorMode").textContent = tr(calcMode === "topup" ? "ДОДАВАННЯ · 0%" : "СПИСАННЯ · 0%");
+    $("modeDeductBtn").classList.toggle("active", calcMode === "deduct");
+    $("modeTopupBtn").classList.toggle("active", calcMode === "topup");
+    document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.preset) === raw));
+    $("calcActionBtn").textContent = currentUser ? tr("Оформити заявку") : tr("Продовжити через Steam");
+  }
+  $("calcAmount").addEventListener("input", updateCalculator);
+  document.querySelectorAll(".preset-btn").forEach(btn => btn.addEventListener("click", () => {
+    $("calcAmount").value = btn.dataset.preset;
+    updateCalculator();
+  }));
+  $("modeDeductBtn").addEventListener("click", () => { calcMode = "deduct"; updateCalculator(); });
+  $("modeTopupBtn").addEventListener("click", () => { calcMode = "topup"; updateCalculator(); });
+  $("calcActionBtn").addEventListener("click", () => {
+    if (!currentUser) {
+      $("authCard").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => $("telegramUsername")?.focus(), 350);
+      return;
+    }
+    const val = Math.max(1, Math.min(1000000, Math.floor(Number($("calcAmount").value) || 0)));
+    if (calcMode === "topup") {
+      $("topupAmount").value = val;
+      $("topupAmount").scrollIntoView({ behavior: "smooth", block: "center" });
+      $("topupRequestBtn").click();
+    } else {
+      $("requestAmount").value = val;
+      $("requestAmount").scrollIntoView({ behavior: "smooth", block: "center" });
+      $("requestBtn").click();
+    }
+  });
+  updateCalculator();
+
   let requestExpiryTimer=null;
   function scheduleRequestExpiry(rows) {
     clearTimeout(requestExpiryTimer);
@@ -458,13 +981,9 @@ applyLanguage();
       const {data:profile,error:profileError}=await supabase.from("demo_profiles").select("telegram_username").eq("user_id",currentUser.id).maybeSingle();
       if(profileError) console.warn("Telegram profile lookup failed:",profileError.message);
       telegramProfile=profile;
-      // The saved database profile is canonical. Auth metadata can contain a
-      // username typed during a later Steam login and must not overwrite it.
       const telegram=profile?.telegram_username || currentUser.user_metadata?.telegram_username || "";
       $("editTelegramUsername").value=telegram?"@"+String(telegram).replace(/^@/,""):"";
     }
-    // Only initialize a profile from auth metadata when no profile exists yet.
-    // Existing profiles must not be rebound on every login.
     if(signed && !telegramProfile?.telegram_username && $("editTelegramUsername").value){
       const savedName=String($("editTelegramUsername").value).replace(/^@/,"").toLowerCase();
       const {error:syncError}=await supabase.rpc("set_demo_telegram_username",{p_username:savedName});
@@ -478,6 +997,7 @@ applyLanguage();
     $("authCard").classList.toggle("hidden",signed);
     $("adminLoginCard").classList.toggle("hidden",!signed || isAdmin);
     $("adminCard").classList.toggle("hidden",!signed || !isAdmin);
+    updateCalculator();
     if(channel){await supabase.removeChannel(channel);channel=null;}
     if(!signed)return;
     try{await loadAccount();}catch(e){message("authStatus","Не вдалося завантажити дані: "+e.message,true);}
@@ -489,8 +1009,6 @@ applyLanguage();
         .subscribe();
     }
   }
-
-
 
   $("adminUnlockBtn").onclick=async()=>{
     const password=$("adminPasswordInput").value;
@@ -510,7 +1028,10 @@ applyLanguage();
     finally{$("adminUnlockBtn").disabled=false;}
   };
 
-  $("authToggle").onclick=()=>{$("authCard").scrollIntoView({behavior:"smooth"});};
+  $("authToggle").onclick=()=>{
+    $("authCard").scrollIntoView({behavior:"smooth"});
+    setTimeout(()=>$("telegramUsername")?.focus(),350);
+  };
   $("steamForm").addEventListener("submit",e=>{
     const telegram=$("telegramUsername").value.trim().replace(/^@/,"");
     if(!/^[A-Za-z0-9_]{5,32}$/.test(telegram)){e.preventDefault();message("authStatus","Вкажи коректний Telegram username (5–32 символи).",true);return;}
@@ -589,7 +1110,6 @@ applyLanguage();
     const {data:{session}}=await supabase.auth.getSession();await onSession(session);
     supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>onSession(session),0);});
   }
-
 </script>
 </body>
 </html>
