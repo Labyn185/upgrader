@@ -3,6 +3,23 @@ import crypto from "node:crypto";
 export const STEAM_OPENID = "https://steamcommunity.com/openid/login";
 const DEFAULT_SUPABASE_URL = "https://evwfemhqhvgstiskmnxi.supabase.co";
 
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+export function authErrorPage(status, body, headers = {}) {
+  const html = `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LABINCOINS</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#06080e;color:#f5f7fc;font-family:Inter,Arial,sans-serif}.box{max-width:460px;width:100%;padding:28px;border-radius:20px;background:linear-gradient(155deg,#131a2b,#0b0f19);border:1px solid rgba(245,166,35,.32);box-shadow:0 24px 60px rgba(0,0,0,.55)}h1{margin:0 0 10px;font-size:20px}p{margin:0 0 20px;color:#929fb4;font-size:13px;line-height:1.6}a{display:inline-block;padding:12px 18px;border-radius:10px;background:linear-gradient(135deg,#ffd166,#f5a623);color:#171002;font-size:12px;font-weight:800;text-decoration:none}</style></head><body><div class="box"><h1>Помилка авторизації</h1><p>${escapeHtml(body)}</p><a href="/">Повернутися на сайт</a></div></body></html>`;
+  return new Response(html, {
+    status,
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      ...headers
+    }
+  });
+}
+
 export function textResponse(status, body, headers = {}) {
   return new Response(body, {
     status,

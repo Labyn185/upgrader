@@ -1,10 +1,10 @@
 import {
   STEAM_OPENID,
   authConfig,
+  authErrorPage,
   cookieValue,
   createSupabaseLoginLink,
   findOrCreateSteamUser,
-  textResponse,
   verifyOAuthState
 } from "./_auth.mjs";
 
@@ -19,7 +19,7 @@ export default async function (req) {
     const savedToken = cookieValue(req, "steam_oauth_state");
     const telegram = verifyOAuthState(savedToken, state, cfg.serviceRoleKey);
     if (!telegram) {
-      return textResponse(400, "Помилка перевірки запиту або сесія входу застаріла. Повернись на сайт і повтори вхід.", {
+      return authErrorPage(400, "Помилка перевірки запиту або сесія входу застаріла. Повернись на сайт і повтори вхід.", {
         "set-cookie": clearCookie
       });
     }
@@ -31,25 +31,25 @@ export default async function (req) {
     expectedReturn.searchParams.set("state", state);
 
     if (params["openid.return_to"] !== expectedReturn.toString()) {
-      return textResponse(400, "Steam повернув некоректну адресу авторизації.", { "set-cookie": clearCookie });
+      return authErrorPage(400, "Steam повернув некоректну адресу авторизації.", { "set-cookie": clearCookie });
     }
     if (params["openid.op_endpoint"] !== STEAM_OPENID) {
-      return textResponse(400, "Невідомий OpenID-сервер.", { "set-cookie": clearCookie });
+      return authErrorPage(400, "Невідомий OpenID-сервер.", { "set-cookie": clearCookie });
     }
     const match = /^https?:\/\/steamcommunity\.com\/openid\/id\/(\d{17})$/.exec(claimed);
     if (!match || identity !== claimed) {
-      return textResponse(400, "Не вдалося визначити SteamID.", { "set-cookie": clearCookie });
+      return authErrorPage(400, "Не вдалося визначити SteamID.", { "set-cookie": clearCookie });
     }
     const signed = new Set(String(params["openid.signed"] || "").split(","));
     for (const required of ["claimed_id", "identity", "return_to", "response_nonce", "op_endpoint"]) {
       if (!signed.has(required)) {
-        return textResponse(400, "Steam-відповідь не пройшла перевірку підпису.", { "set-cookie": clearCookie });
+        return authErrorPage(400, "Steam-відповідь не пройшла перевірку підпису.", { "set-cookie": clearCookie });
       }
     }
     const nonce = params["openid.response_nonce"] || "";
     const nonceTime = Date.parse(nonce.slice(0, 20));
     if (!nonce || !Number.isFinite(nonceTime) || Math.abs(Date.now() - nonceTime) > 10 * 60 * 1000) {
-      return textResponse(400, "Steam-відповідь застаріла. Повтори вхід.", { "set-cookie": clearCookie });
+      return authErrorPage(400, "Steam-відповідь застаріла. Повтори вхід.", { "set-cookie": clearCookie });
     }
 
     const verify = new URLSearchParams();
@@ -64,11 +64,11 @@ export default async function (req) {
     });
     const verifiedText = await verifiedResponse.text();
     if (!verifiedResponse.ok || !/^is_valid:true\s*$/m.test(verifiedText)) {
-      return textResponse(401, "Steam не підтвердив авторизацію. Спробуй ще раз.", { "set-cookie": clearCookie });
+      return authErrorPage(401, "Steam не підтвердив авторизацію. Спробуй ще раз.", { "set-cookie": clearCookie });
     }
 
     if (!/^[A-Za-z0-9_]{5,32}$/.test(telegram)) {
-      return textResponse(400, "Telegram username не пройшов перевірку.", { "set-cookie": clearCookie });
+      return authErrorPage(400, "Telegram username не пройшов перевірку.", { "set-cookie": clearCookie });
     }
 
     const steamId = match[1];
@@ -87,7 +87,7 @@ export default async function (req) {
     });
   } catch (error) {
     console.error("Steam callback failed:", error);
-    return textResponse(500, "Внутрішня помилка сервера.", { "set-cookie": clearCookie });
+    return authErrorPage(500, "Внутрішня помилка сервера.", { "set-cookie": clearCookie });
   }
 }
 

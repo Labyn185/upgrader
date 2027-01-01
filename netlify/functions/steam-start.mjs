@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { STEAM_OPENID, authConfig, signOAuthState, textResponse } from "./_auth.mjs";
+import { STEAM_OPENID, authConfig, authErrorPage, signOAuthState } from "./_auth.mjs";
 
 export default async function (req) {
   try {
@@ -10,7 +10,7 @@ export default async function (req) {
     const payload = Object.fromEntries(new URLSearchParams(rawBody));
     const telegram = String(payload.telegram_username || "").trim().replace(/^@/, "");
     if (!/^[A-Za-z0-9_]{5,32}$/.test(telegram)) {
-      return textResponse(400, "Вкажи Telegram username: 5–32 символи, латинські літери, цифри або _.");
+      return authErrorPage(400, "Вкажи Telegram username: 5–32 символи, латинські літери, цифри або _.");
     }
 
     const state = crypto.randomBytes(24).toString("hex");
@@ -37,7 +37,7 @@ export default async function (req) {
     });
   } catch (error) {
     console.error("Steam start failed:", error);
-    return textResponse(500, "Внутрішня помилка сервера.");
+    return authErrorPage(500, "Внутрішня помилка сервера.");
   }
 }
 
